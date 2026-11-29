@@ -16,7 +16,7 @@ export default function HistoryPage() {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
 
-  const levels: string[] = ["Minimal", "Mild", "Moderate", "Moderately Severe", "Severe"];
+  const levels: string[] = ["Minimal", "Mild", "Moderate", "Severe"];
 
   useEffect(() => {
     const stored = localStorage.getItem("history");

@@ -155,15 +155,6 @@ export default function Dashboard() {
       };
     }
 
-    if (score <= 19) {
-      return {
-        label: "Moderately severe",
-        message: "Please consider talking to a professional soon 🤍",
-        color: "border-orange-500",
-        bg: "bg-orange-50",
-      };
-    }
-
     return {
       label: "Severe",
       message: "You deserve support. Try breathing or talk to someone 🫂",
@@ -304,7 +295,7 @@ export default function Dashboard() {
         <h2 className="font-bold">{status.label}</h2>
         <p className="text-sm text-gray-700 mt-1">{status.message}</p>
 
-        {(status.label === "Severe" || status.label === "Moderately severe") && (
+        {status.label === "Severe" && (
           <Link
             href="/breathing"
             className="inline-block mt-3 text-bg-[#518D701A] underline text-sm"

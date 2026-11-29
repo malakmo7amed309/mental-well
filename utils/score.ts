@@ -18,14 +18,15 @@ export const calculateGad = (answers: Answers) => sum(answers, gadQuestions.map(
 // kept for older callers: the depression (PHQ-9) score
 export const calculateScore = calculatePhq;
 
+// Four levels for both tests: Minimal 0-4, Mild 5-9, Moderate 10-14, Severe 15 and above
 export const phqLevel = (s: number) =>
-  s <= 4 ? "Minimal" : s <= 9 ? "Mild" : s <= 14 ? "Moderate" : s <= 19 ? "Moderately Severe" : "Severe";
+  s <= 4 ? "Minimal" : s <= 9 ? "Mild" : s <= 14 ? "Moderate" : "Severe";
 
 export const gadLevel = (s: number) =>
   s <= 4 ? "Minimal" : s <= 9 ? "Mild" : s <= 14 ? "Moderate" : "Severe";
 
 export const levelColor = (level: string) =>
-  ({ Minimal: "#22c55e", Mild: "#3b82f6", Moderate: "#f59e0b", "Moderately Severe": "#f97316", Severe: "#ef4444" } as Record<string, string>)[level] ?? "#518D70";
+  ({ Minimal: "#22c55e", Mild: "#3b82f6", Moderate: "#f59e0b", Severe: "#ef4444" } as Record<string, string>)[level] ?? "#518D70";
 
 // 0 to 100 combined severity of both questionnaires (not a clinical risk probability)
 export const overallIndex = (phq: number, gad: number) =>
