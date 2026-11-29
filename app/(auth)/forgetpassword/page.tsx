@@ -52,37 +52,9 @@ const ForgetPasswordScheme = z.object({
 
 
 
-    const handleForgetPassword = async (data: any) => {
-        try {
-        const response = await fetch(
-        "https://mentallwell.runasp.net/api/auth/",
-        {
-            method: "POST",
-            headers: {
-            "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
-        }
-        );
-    
-    
-        const result = await response.json();
-    
-    
-        if (!response.ok) {
-        throw new Error(result.message || result.Message);
-        }
-    
-        console.log(result);
-    
-        // toast.success("Logined Successfully",{position:"top-center"});
-        // Route.push("/")
-    } catch (error: any) {
-        console.log(error);
-    
-    
-        // toast.error(error.message,{position:"top-center"});
-    }
+    const handleForgetPassword = async (_data: any) => {
+        // The server has no password-reset endpoint yet, so be honest instead of failing silently.
+        toast.info("Password reset is not available yet. Please contact support.", { position: "top-center" });
     };
     return (
     <div className='flex min-h-screen items-center justify-center space-y-12 flex-col 

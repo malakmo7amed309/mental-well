@@ -2,6 +2,7 @@ import "./globals.css";
 import { Encode_Sans, Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Navbar } from "./_Component/Navbar/page";
+import { Toaster } from "@/components/ui/sonner";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -20,6 +21,7 @@ export default function RootLayout({
       <body className={Encode_SansFont.className}>
       <Navbar />
         {children}
+        <Toaster richColors position="top-center" />
       </body>
     </html>
   );

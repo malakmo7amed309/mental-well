@@ -6,6 +6,9 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { getSession, endSession, type Session } from '@/lib/auth';
 
 import {
   Field,
@@ -43,6 +46,8 @@ type PasswordFormData = z.infer<typeof passwordSchema>;
 
 export default function Profile() {
   const [avatarPreview, setAvatarPreview] = useState('/logo/icon.jpeg');
+  const [sessionInfo, setSessionInfo] = useState<Session | null | undefined>(undefined);
+  const router = useRouter();
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -66,6 +71,9 @@ export default function Profile() {
   /* ---------------- LOAD FROM LOCALSTORAGE ---------------- */
 
   useEffect(() => {
+    const sess = getSession();
+    setSessionInfo(sess);
+    if (sess) profileForm.reset({ fullName: sess.name, email: sess.email } as any);
     const saved = localStorage.getItem('profile');
 
     if (saved) {
@@ -125,16 +133,34 @@ export default function Profile() {
 
   const onPasswordSubmit = (data: PasswordFormData) => {
     console.log(data);
-    toast.success('Password updated (demo only)');
+    toast.info('Changing the password is not available yet on the server.');
     passwordForm.reset();
   };
 
   /* ---------------- UI ---------------- */
 
+  if (sessionInfo === undefined) return null;
+
+  if (sessionInfo === null) {
+    return (
+      <div className="mx-auto max-w-md p-10 text-center space-y-4">
+        <h1 className="text-2xl font-bold">Sign in to see your profile</h1>
+        <p className="text-gray-600">Your profile is linked to your account.</p>
+        <div className="flex justify-center gap-3">
+          <Link href="/login" className="rounded-full bg-[#518D70] px-5 py-2 font-semibold text-white">Sign in</Link>
+          <Link href="/register" className="rounded-full border border-[#518D70] px-5 py-2 font-semibold text-[#2f6048]">Sign up</Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-8">
 
-      <h1 className="text-3xl font-bold">My Profile</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">My Profile</h1>
+        <Button variant="outline" onClick={() => { endSession(); router.push('/'); }}>Log out</Button>
+      </div>
 
       {/* ---------------- AVATAR ---------------- */}
       <div className="bg-white shadow rounded-xl p-6 space-y-4">

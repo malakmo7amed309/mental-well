@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
+import { getSession, endSession, type Session } from "@/lib/auth"
 import { Menu, X } from "lucide-react"
 
 const links = [
@@ -15,15 +16,33 @@ const links = [
   { path: "/assessment/result", label: "Result" },
 ]
 
-const authLinks = [
+const guestLinks = [
   { path: "/login", label: "Sign in" },
   { path: "/register", label: "Sign up" },
-  { path: "/profile", label: "Profile" },
 ]
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const router = useRouter()
+  const [session, setSession] = useState<Session | null>(null)
+
+  useEffect(() => {
+    const sync = () => setSession(getSession())
+    sync()
+    window.addEventListener("session-change", sync)
+    window.addEventListener("storage", sync)
+    return () => {
+      window.removeEventListener("session-change", sync)
+      window.removeEventListener("storage", sync)
+    }
+  }, [])
+
+  const logout = () => {
+    endSession()
+    setOpen(false)
+    router.push("/")
+  }
 
   const item = (l: { path: string; label: string }) => {
     const active = pathname === l.path
@@ -39,6 +58,17 @@ export function Navbar() {
     )
   }
 
+  const authItems = session ? (
+    <>
+      <Link href="/profile" onClick={() => setOpen(false)} className={`rounded-md px-3 py-2 text-sm font-medium hover:bg-white/15 ${pathname === "/profile" ? "bg-white/20" : ""}`}>
+        Hi, {session.name}
+      </Link>
+      <button onClick={logout} className="rounded-md px-3 py-2 text-left text-sm font-medium hover:bg-white/15">Log out</button>
+    </>
+  ) : (
+    <>{guestLinks.map(item)}</>
+  )
+
   return (
     <header className="sticky top-0 z-50 bg-[#518D70] text-white shadow-lg">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
@@ -48,7 +78,7 @@ export function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">{links.map(item)}</div>
-        <div className="hidden items-center gap-1 md:flex">{authLinks.map(item)}</div>
+        <div className="hidden items-center gap-1 md:flex">{authItems}</div>
 
         <button
           className="rounded-md p-2 hover:bg-white/15 md:hidden"
@@ -64,7 +94,7 @@ export function Navbar() {
         <div className="flex flex-col gap-1 border-t border-white/20 px-4 pb-4 pt-2 md:hidden">
           {links.map(item)}
           <div className="my-1 h-px bg-white/20" />
-          {authLinks.map(item)}
+          {authItems}
         </div>
       )}
     </header>

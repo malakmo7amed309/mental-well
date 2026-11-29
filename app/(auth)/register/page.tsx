@@ -20,6 +20,7 @@ import z from "zod"
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
+import { apiPost } from '@/lib/auth';
 import { useRouter } from 'next/navigation';
 import { useState } from "react";
 
@@ -51,36 +52,14 @@ const RegisterSchema = z.object({
 
 
     const handleRegister = async (data: any) => {
-    try {
-    const response = await fetch(
-    "https://mentallwell.runasp.net/api/auth/register",
-    {
-        method: "POST",
-        headers: {
-        "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    }
-    );
-
-
-    const result = await response.json();
-
-
-    if (!response.ok) {
-    throw new Error(result.message || result.Message);
-    }
-
-    console.log(result);
-
-    toast.success("Registered Successfully",{position:"top-center"});
-} catch (error: any) {
-    console.log(error);
-
-
-    toast.error(error.message,{position:"top-center"});
-}
-};
+        const r = await apiPost("register", data, "The server could not create your account right now. Please try again in a moment.");
+        if (!r.ok) {
+            toast.error(r.error, { position: "top-center" });
+            return;
+        }
+        toast.success("Account created. Please sign in.", { position: "top-center" });
+        Route.push("/login");
+    };
     return (
     <div className='flex min-h-screen items-center justify-center space-y-12 flex-col 
     bg-gradient-to-b from-[#E6ECE7] via-[#C4CBC5] to-[#7F9B88]'>

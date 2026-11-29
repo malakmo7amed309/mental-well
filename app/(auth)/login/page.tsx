@@ -21,6 +21,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
+import { apiPost, startSession } from '@/lib/auth';
 import { useState } from "react";
 import  Link  from 'next/link';
 
@@ -56,36 +57,14 @@ const LoginSchema = z.object({
 
 
     const handleLogin = async (data: any) => {
-        try {
-        const response = await fetch(
-        "https://mentallwell.runasp.net/api/auth/login",
-        {
-            method: "POST",
-            headers: {
-            "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
+        const r = await apiPost("login", data, "The server could not sign you in right now. Please try again in a moment.");
+        if (!r.ok) {
+            toast.error(r.error, { position: "top-center" });
+            return;
         }
-        );
-    
-    
-        const result = await response.json();
-    
-    
-        if (!response.ok) {
-        throw new Error(result.message || result.Message);
-        }
-    
-        console.log(result);
-    
-        toast.success("Logined Successfully",{position:"top-center"});
-        Route.push("/")
-    } catch (error: any) {
-        console.log(error);
-    
-    
-        toast.error(error.message,{position:"top-center"});
-    }
+        const s = startSession(data.email ?? data.Email ?? "", r.data);
+        toast.success(`Welcome back, ${s.name}`, { position: "top-center" });
+        Route.push("/");
     };
     return (
     <div className='flex min-h-screen items-center justify-center space-y-12 flex-col 
