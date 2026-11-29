@@ -1,0 +1,491 @@
+"use client";
+import { useEffect, useState } from "react";
+import MoodTracker from "@/components/MoodTracker";
+import { mentalHealthTips } from "@/data/tips";
+import { motivationalQuotes } from "@/data/quotes";
+import { getDashboardInsight } from "@/utils/dashboardInsights";
+import { getAIDashboardInsight } from "../../utils/aiDashboard";
+import Link from "next/link";
+import confetti from "canvas-confetti";
+import { motion } from "framer-motion";
+
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
+
+export default function Dashboard() {
+  const [history, setHistory] = useState<any[]>([]);
+  const [randomTip, setRandomTip] = useState("");
+  const [randomQuote, setRandomQuote] = useState("");
+  const [mounted, setMounted] = useState(false);
+  const [lastBreathingMood,setLastBreathingMood]=useState<string | null>(null);
+  const [visitedBreathing, setVisitedBreathing] = useState(false);
+  const [visitedResources, setVisitedResources] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const [aiInsight, setAiInsight] = useState<any>(null);
+  const [moodHistory,setMoodHistory] = useState<any[]>([]);
+  const [hasMood,setHasMood] = useState<boolean>(false);
+
+
+ 
+
+ 
+
+  
+  useEffect(() => {
+    
+    const mood = localStorage.getItem("lastBreathingMood");
+    setLastBreathingMood(mood); 
+
+
+    const savedMoodHistory = localStorage.getItem("moodHistory");
+    if (savedMoodHistory) {
+    setMoodHistory(JSON.parse(savedMoodHistory));
+    }
+    
+
+    // LOAD DATA
+    const saved = localStorage.getItem("history");
+    const parsed = saved ? JSON.parse(saved) : [];
+
+    setHistory(parsed);
+
+    setRandomTip(
+      mentalHealthTips[Math.floor(Math.random() * mentalHealthTips.length)]
+    );
+
+    setRandomQuote(
+      motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)]
+    );
+
+    setHasMood(!!localStorage.getItem("todayMood"));
+    setVisitedBreathing(localStorage.getItem("visitedBreathing") === "true");
+    setVisitedResources(localStorage.getItem("visitedResources") === "true");
+
+    const lastVisit = localStorage.getItem("lastVisit");
+    const today = new Date().toDateString();
+
+    let savedStreak = Number(localStorage.getItem("streak") || "0");
+
+    if (lastVisit !== today) {
+      savedStreak += 1;
+      localStorage.setItem("streak", String(savedStreak));
+      localStorage.setItem("lastVisit", today);
+    }
+
+    setStreak(savedStreak);
+    setMounted(true);
+  }, []);
+
+
+
+  // AI INSIGHT
+  useEffect(() => {
+    if (history.length > 0) {
+      setAiInsight(getAIDashboardInsight(history));
+    }
+  }, [history]);
+
+
+
+  // CONFETTI
+  useEffect(() => {
+    if (!mounted || !aiInsight) return;
+
+    if (aiInsight?.mood === "positive") {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+      });
+    }
+  }, [mounted, aiInsight]);
+
+  if (!mounted) return null;
+
+  const safeHistory = history ?? [];
+
+  const avg =
+    safeHistory.reduce((acc, h) => acc + (h?.score || 0), 0) /
+    (safeHistory.length || 1);
+
+  const latest = safeHistory[safeHistory.length - 1];
+  const previous = safeHistory[safeHistory.length - 2];
+
+  const insight = getDashboardInsight(
+    latest?.score || 0,
+    previous?.score || 0
+  );
+
+  
+
+  
+  //  DYNAMIC STATUS CARD
+  const getStatus = (score: number) => {
+    if (score <= 4) {
+      return {
+        label: "Minimal",
+        message: "You’re doing okay, keep checking in 💙",
+        color: "border-green-500",
+        bg: "bg-green-50",
+      };
+    }
+
+    if (score <= 9) {
+      return {
+        label: "Mild",
+        message: "You’re improving, small steps matter 🌱",
+        color: "border-blue-500",
+        bg: "bg-blue-50",
+      };
+    }
+
+    if (score <= 14) {
+      return {
+        label: "Moderate",
+        message: "Take care of yourself, you’re not alone 🤍",
+        color: "border-yellow-500",
+        bg: "bg-yellow-50",
+      };
+    }
+
+    return {
+      label: "Severe",
+      message: "You deserve support. Try breathing or talk to someone 🫂",
+      color: "border-red-500",
+      bg: "bg-red-50",
+    };
+  };
+
+
+
+  const status = getStatus(latest?.score || 0);
+
+
+  const moodCounts = moodHistory.reduce(
+    (acc: any, item: any) => {
+      acc[item.mood] = (acc[item.mood] || 0) + 1;
+      return acc;
+    },
+    {}
+  );
+  
+  const moodValueMap: any = {
+    "Very Bad": 1,
+    Bad: 2,
+    Okay: 3,
+    Good: 4,
+    Great: 5,
+  };
+  
+
+  const moodChartData = moodHistory.map((item: any) => ({
+    date: item.date,
+    mood: moodValueMap[item.mood] || 3,
+  }));
+
+  
+  const lastMood =
+    moodHistory.length > 0
+      ? moodHistory[moodHistory.length - 1].mood
+      : "No mood yet";
+  
+
+
+  const mostCommonMood =
+    Object.keys(moodCounts).length > 0
+      ? Object.keys(moodCounts).reduce((a, b) =>
+          moodCounts[a] > moodCounts[b] ? a : b
+        )
+      : "No data";
+
+
+
+
+      const moodColors: any = {
+        Great: "bg-green-100 text-green-700",
+        Good: "bg-emerald-100 text-emerald-700",
+        Okay: "bg-yellow-100 text-yellow-700",
+        Bad: "bg-orange-100 text-orange-700",
+        "Very Bad": "bg-red-100 text-red-700",
+      };
+      
+      const moodEmoji: any = {
+        Great: "😊",
+        Good: "🙂",
+        Okay: "😐",
+        Bad: "☹️",
+        "Very Bad": "😞",
+      };
+      
+      const currentMoodColor =
+        moodColors[lastMood] || "bg-gray-100 text-gray-700";
+
+
+
+        const moodBgMap: any = {
+          Great: "bg-gradient-to-r from-green-50 to-emerald-100",
+          Good: "bg-gradient-to-r from-emerald-50 to-green-100",
+          Okay: "bg-gradient-to-r from-yellow-50 to-orange-100",
+          Bad: "bg-gradient-to-r from-orange-50 to-red-100",
+          "Very Bad": "bg-gradient-to-r from-red-50 to-rose-100",
+        };
+
+
+
+
+       
+
+
+        const baseCard = "bg-white p-4 rounded-xl shadow border-l-4 border-green-400"
+
+
+
+        
+
+
+    
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+
+      {/* TITLE */}
+      <motion.h1 className="text-2xl font-bold mb-6">
+        Mental Health Dashboard
+      </motion.h1>
+
+      {/* STREAK */}
+      <div className="bg-[#518D701A] p-4 rounded-2xl shadow mb-6">
+        <p className="font-bold"> Streak🔥: {streak} days</p>
+        <p className="text-sm text-gray-600">
+          Keep checking in daily to maintain progress
+        </p>
+      </div>
+
+      {/* STATS */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="bg-white p-4 rounded-xl shadow">
+          <p>Total Assessments</p>
+          <p className="text-2xl font-bold">{safeHistory.length}</p>
+        </div>
+
+        <div className="bg-white p-4 rounded-xl shadow">
+          <p>Average Score</p>
+          <p className="text-2xl font-bold">{avg.toFixed(1)}</p>
+        </div>
+
+        <div className="bg-white p-4 rounded-xl shadow">
+          <p>Latest Score</p>
+          <p className="text-2xl font-bold">{latest?.score || 0}</p>
+        </div>
+      </div>
+
+      
+
+
+
+
+      {/*  DYNAMIC STATUS CARD */}
+      <div className={`p-5 rounded-2xl shadow mb-6 border-l-4 ${status.color} ${status.bg}`}>
+        <h2 className="font-bold">{status.label}</h2>
+        <p className="text-sm text-gray-700 mt-1">{status.message}</p>
+
+        {status.label === "Severe" && (
+          <Link
+            href="/breathing"
+            className="inline-block mt-3 text-bg-[#518D701A] underline text-sm"
+          >
+            Start breathing exercise →
+          </Link>
+        )}
+      </div>
+
+      {/* AI INSIGHT */}
+      <div className="bg-white p-5 rounded-2xl shadow mb-6">
+        <h2 className="font-bold">
+          {aiInsight?.title || "AI Insight"}
+        </h2>
+        <p className="text-sm text-gray-600 mt-1">
+          {aiInsight?.message || "Keep going💙"}
+        </p>
+      </div>
+
+
+
+      {/* QUOTE + TIP */}
+      <div className="grid md:grid-cols-2 gap-4 mb-6">
+        <div className="bg-white p-5 rounded-2xl shadow">
+          <h2>💬 Daily Quote</h2>
+          <p className="italic text-gray-600">"{randomQuote}"</p>
+        </div>
+
+        <div className="bg-white p-5 rounded-2xl shadow">
+          <h2> 💡Tip</h2>
+          <p>{randomTip}</p>
+        </div>
+      </div>
+
+      {/* BREATHING */}
+      <div className="bg-white p-5 rounded-2xl shadow mb-6">
+        <h2>Relaxation Exercise</h2>
+
+        <Link
+          href="/breathing"
+          className="inline-block mt-2 px-5 py-2 bg-[#518d70] text-white rounded-xl"
+        >
+          Start Breathing
+        </Link>
+      </div>
+
+
+
+       
+      {lastBreathingMood && (
+  <div className={baseCard}>
+    <p className="text-sm text-gray-500">
+      After Breathing Session
+    </p>
+
+    <p className="text-2xl font-bold mt-2">
+      {lastBreathingMood === "better" && "😊 Better"}
+      {lastBreathingMood === "same" && "😐 Same"}
+      {lastBreathingMood === "worse" && "😔 Worse"}
+    </p>
+
+    <p className="text-xs text-gray-400 mt-1">
+      Based on your last session
+    </p>
+  </div>
+)}
+
+<br></br>
+
+
+
+
+
+      {/* INSIGHT */}
+      <div className="bg-white p-5 rounded-2xl shadow mb-6">
+        <h2> Insight📈</h2>
+        <p>{insight}</p>
+      </div>
+
+
+     {/* CHARTS */}
+<div className="space-y-6">
+
+
+{/* Anexity Over Time */}
+<div className="bg-white p-6 rounded-[30px] shadow-md">
+  <h2 className="text-xl font-semibold mb-4 text-gray-700">
+    Anexity Over Time
+  </h2>
+
+  <ResponsiveContainer width="100%" height={280}>
+    <AreaChart data={safeHistory}>
+      <defs>
+        <linearGradient id="energyGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="5%" stopColor="#7EA5AE" stopOpacity={0.6} />
+          <stop offset="95%" stopColor="#7EA5AE" stopOpacity={0} />
+        </linearGradient>
+      </defs>
+
+      <CartesianGrid stroke="#f1f5f9" />
+
+      <XAxis
+        dataKey="date"
+        tick={{ fontSize: 12 }}
+      />
+
+      <YAxis hide />
+
+      <Tooltip />
+
+      <Area
+        type="monotone"
+        dataKey="risk"
+        stroke="#7EA5AE"
+        strokeWidth={3}
+        fill="url(#energyGradient)"
+      />
+    </AreaChart>
+  </ResponsiveContainer>
+</div>
+
+
+
+{/* mood journey */}
+<div className="bg-white p-6 rounded-[30px] shadow-md mt-6">
+
+  <h2 className="text-xl font-semibold mb-4 text-gray-700">
+    Mood Journey 😊
+  </h2>
+
+  {/* CHART (SAME AS ANXIETY - CLEAN) */}
+  <ResponsiveContainer width="100%" height={280}>
+    <AreaChart data={moodChartData}>
+      <defs>
+        <linearGradient id="moodGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="5%" stopColor="#7EA5AE" stopOpacity={0.6} />
+          <stop offset="95%" stopColor="#7EA5AE" stopOpacity={0} />
+        </linearGradient>
+      </defs>
+
+      <CartesianGrid stroke="#f1f5f9" />
+      <XAxis dataKey="date" />
+      <YAxis hide />
+      <Tooltip />
+
+      <Area
+        type="monotone"
+        dataKey="mood"
+        stroke="#7EA5AE"
+        strokeWidth={3}
+        fill="url(#moodGradient)"
+      />
+    </AreaChart>
+  </ResponsiveContainer>
+
+  {/* CARDS ONLY (CLEAN INSIGHT) */}
+  <div className="grid grid-cols-2 gap-4 mt-5">
+
+    {/* LAST MOOD */}
+    <motion.div
+      whileHover={{ scale: 1.03, y: -3 }}
+      transition={{ type: "spring", stiffness: 200 }}
+      className={`p-4 rounded-xl shadow bg-white ${currentMoodColor}`}
+    >
+      <p className="text-sm opacity-70">Last Mood</p>
+      <p className="font-bold text-lg flex items-center gap-2">
+        {moodEmoji[lastMood]} {lastMood}
+      </p>
+    </motion.div>
+
+    {/* MOST COMMON MOOD */}
+    <motion.div
+      whileHover={{ scale: 1.03, y: -3 }}
+      transition={{ type: "spring", stiffness: 200 }}
+      className="p-4 rounded-xl shadow bg-white"
+    >
+      <p className="text-sm text-gray-500">Most Common Mood</p>
+      <p className="font-bold text-lg flex items-center gap-2">
+        {moodEmoji[mostCommonMood]} {mostCommonMood}
+      </p>
+    </motion.div>
+
+  </div>
+
+</div>
+
+<br></br>
+
+</div>
+      <MoodTracker />
+    </div>
+  );
+}
