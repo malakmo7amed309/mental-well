@@ -20,7 +20,7 @@ import z from "zod"
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
-import { apiPost } from '@/lib/auth';
+import { apiPost, startSession } from '@/lib/auth';
 import { useRouter } from 'next/navigation';
 import { useState } from "react";
 
@@ -57,8 +57,14 @@ const RegisterSchema = z.object({
             toast.error(r.error, { position: "top-center" });
             return;
         }
-        toast.success("Account created. Please sign in.", { position: "top-center" });
-        Route.push("/login");
+        if (r.data && typeof r.data === "object" && r.data.token) {
+            const s = startSession(data.email ?? "", r.data);
+            toast.success(`Account created. Welcome, ${s.name}`, { position: "top-center" });
+            Route.push("/");
+        } else {
+            toast.success("Account created. Please sign in.", { position: "top-center" });
+            Route.push("/login");
+        }
     };
     return (
     <div className='flex min-h-screen items-center justify-center space-y-12 flex-col 

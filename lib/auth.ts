@@ -1,7 +1,7 @@
 export const API = "https://mentallwell.runasp.net/api/auth";
 const KEY = "session";
 
-export type Session = { email: string; name: string; token?: string; loggedInAt: string };
+export type Session = { email: string; name: string; token?: string; id?: string; expiresAt?: string; loggedInAt: string };
 export type ApiResult = { ok: boolean; status: number; data: any; error?: string };
 
 /** Turn any server reply into one short, friendly sentence. Never shows stack traces. */
@@ -56,14 +56,31 @@ function dig(obj: any, keys: string[]): string | undefined {
 export function startSession(email: string, response: any) {
   const name = dig(response, ["fullName", "name", "userName", "username", "displayName"]) || email.split("@")[0];
   const token = dig(response, ["token", "accessToken", "access_token", "jwt", "jwtToken"]);
-  const s: Session = { email: dig(response, ["email"]) || email, name, token, loggedInAt: new Date().toISOString() };
+  const s: Session = {
+    email: dig(response, ["email"]) || email,
+    name,
+    token,
+    id: dig(response, ["id", "userId"]),
+    expiresAt: dig(response, ["expiration", "expiresAt", "expires"]),
+    loggedInAt: new Date().toISOString(),
+  };
   localStorage.setItem(KEY, JSON.stringify(s));
   window.dispatchEvent(new Event("session-change"));
   return s;
 }
 
 export function getSession(): Session | null {
-  try { const raw = localStorage.getItem(KEY); return raw ? (JSON.parse(raw) as Session) : null; } catch { return null; }
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw) as Session;
+    // The server token lasts one hour. After that the session is over.
+    if (s.expiresAt && new Date(s.expiresAt.endsWith("Z") || /[+-]\d\d:\d\d$/.test(s.expiresAt) ? s.expiresAt : s.expiresAt + "Z").getTime() < Date.now()) {
+      localStorage.removeItem(KEY);
+      return null;
+    }
+    return s;
+  } catch { return null; }
 }
 
 export function endSession() {
