@@ -1,78 +1,53 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { phqQuestions } from "@/data/questions";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { allQuestions } from "@/data/questions";
+import { isComplete } from "@/utils/score";
 
 export default function ReviewPage() {
   const router = useRouter();
+  const [answers, setAnswers] = useState<Record<number, string>>({});
 
-  const [answers] = useState(() => {
+  useEffect(() => {
     const saved = localStorage.getItem("answers");
-    return saved ? JSON.parse(saved) : {};
-  });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setAnswers(saved ? JSON.parse(saved) : {});
+  }, []);
 
-  const allAnswered = phqQuestions.every(
-    (q) => answers[q.id]
-  );
-
-  const handleSubmit = () => {
-    if (!allAnswered) return;
-
-    const score = Object.values(answers).length * 2; // temporary if no calc util
-
-    router.push(`/assessment/result?score=${score}`);
-  };
-
-  const goToQuestion = (index: number) => {
-    router.push(`/assessment/test?go=${index}`);
-  };
+  const allAnswered = isComplete(answers);
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-[calc(100vh-64px)] bg-gradient-to-br from-gray-50 via-green-50 to-blue-50 px-4 py-8">
+      <div className="mx-auto max-w-2xl">
+        <h1 className="mb-1 text-2xl font-extrabold text-gray-800">Review your answers</h1>
+        <p className="mb-6 text-sm text-gray-500">Tap any answer to change it.</p>
 
-      <h1 className="text-2xl font-bold mb-6">
-        Review Your Answers
-      </h1>
+        <div className="space-y-3">
+          {allQuestions.map((q, index) => (
+            <motion.button
+              key={q.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: Math.min(index * 0.02, 0.3) }}
+              onClick={() => router.push(`/assessment/test?go=${index}`)}
+              className={`w-full rounded-xl border p-4 text-left transition hover:shadow ${answers[q.id] ? "border-gray-200 bg-white" : "border-red-400 bg-red-50"}`}
+            >
+              <p className="text-sm font-semibold text-gray-800">{index + 1}. {q.question}</p>
+              <p className={`mt-1 text-sm ${answers[q.id] ? "text-[#518D70]" : "text-red-500"}`}>{answers[q.id] || "Not answered"}</p>
+            </motion.button>
+          ))}
+        </div>
 
-      <div className="space-y-4">
-        {phqQuestions.map((q, index) => (
-          <div
-            key={q.id}
-            onClick={() => goToQuestion(index)}
-            className={`p-4 rounded-xl border cursor-pointer transition
-              ${
-                answers[q.id]
-                  ? "bg-white border-gray-200"
-                  : "bg-red-50 border-red-400"
-              }
-            `}
-          >
-            <p className="font-semibold">
-              {q.question}
-            </p>
-
-            <p className="text-sm text-gray-500 mt-1">
-              {answers[q.id] || "Not answered ❌"}
-            </p>
-          </div>
-        ))}
+        <button
+          onClick={() => allAnswered && router.push("/assessment/result")}
+          disabled={!allAnswered}
+          className="mt-8 w-full rounded-xl bg-[#518D70] p-3.5 font-semibold text-white shadow transition hover:bg-[#447a60] disabled:cursor-not-allowed disabled:bg-gray-400"
+        >
+          See my results
+        </button>
       </div>
-
-      <button
-        onClick={handleSubmit}
-        disabled={!allAnswered}
-        className={`mt-8 w-full p-3 rounded-xl text-white font-semibold
-          ${
-            allAnswered
-              ? "bg-green-500 hover:bg-green-600"
-              : "bg-gray-400 cursor-not-allowed"
-          }
-        `}
-      >
-        Submit Assessment
-      </button>
-
     </div>
   );
 }

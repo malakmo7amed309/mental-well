@@ -14,7 +14,7 @@ export default function AboutPage() {
 
         <p className="text-gray-600 max-w-2xl mx-auto text-lg">
           We are dedicated to helping people understand and improve their mental well-being
-          through accessible assessments and AI-powered insights.
+          through accessible assessments and smart insights.
         </p>
       
 
@@ -75,7 +75,7 @@ export default function AboutPage() {
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
-            <h3 className="font-bold text-xl mb-2">AI Insights</h3>
+            <h3 className="font-bold text-xl mb-2">Smart Insights</h3>
             <p className="text-gray-600">
               Receive personalized feedback and recommendations based on your responses.
             </p>
@@ -122,7 +122,7 @@ export default function AboutPage() {
       </div>
 
       <h3 className="font-semibold text-xl mb-2">
-        Get AI Insights
+        Get Smart Insights
       </h3>
 
       <p className="text-gray-600">
@@ -166,7 +166,7 @@ export default function AboutPage() {
           </div>
 
           <div className="bg-[rgba(81,141,112,0.1)] p-4 rounded-xl">
-             AI-Powered Analysis
+             Smart Analysis
           </div>
 
           <div className="bg-[rgba(81,141,112,0.1)] p-4 rounded-xl">
@@ -231,7 +231,7 @@ export default function AboutPage() {
 
     <div className="bg-white p-6 rounded-xl shadow">
       <p className="text-gray-600 Encode Sans">
-        "Simple, easy to use, and the AI insights were very helpful."
+        "Simple, easy to use, and the smart insights were very helpful."
       </p>
     </div>
 

@@ -1,31 +1,24 @@
-export function getAIInsights(score: number, risk: number) {
-    if (score <= 4) {
-      return {
-        title: "Stable Mental State",
-        message: "Your responses show healthy emotional balance.",
-        action: "Keep your routine and stay active.",
-      };
-    }
-  
-    if (score <= 9) {
-      return {
-        title: "Mild Stress Detected",
-        message: "You may be under mild psychological pressure.",
-        action: "Try improving sleep and reducing stress.",
-      };
-    }
-  
-    if (score <= 14) {
-      return {
-        title: "Moderate Concern",
-        message: "Symptoms suggest noticeable emotional strain.",
-        action: "Talking to someone may help significantly.",
-      };
-    }
-  
-    return {
-      title: "High Risk Detected",
-      message: "Your responses indicate strong distress signals.",
-      action: "Professional support is strongly recommended.",
-    };
-  }
+import { phqLevel, gadLevel } from "./score";
+
+const ACTIONS: Record<string, string> = {
+  Minimal: "Keep your routine, stay active and keep checking in with yourself.",
+  Mild: "Try improving sleep, moving every day and talking to someone you trust.",
+  Moderate: "Talking to a counselor or doctor could help. Try the breathing exercise too.",
+  "Moderately Severe": "Professional support is recommended. Please consider booking an appointment soon.",
+  Severe: "Please reach out to a mental health professional soon. You do not have to handle this alone.",
+};
+
+export function getInsights(phq: number, gad: number) {
+  const p = phqLevel(phq);
+  const g = gadLevel(gad);
+  const worst = ["Minimal", "Mild", "Moderate", "Moderately Severe", "Severe"];
+  const top = worst[Math.max(worst.indexOf(p), worst.indexOf(g))];
+  return {
+    title: top === "Minimal" ? "Stable mood" : `${top} symptoms`,
+    message: `Your answers suggest ${p.toLowerCase()} depression symptoms and ${g.toLowerCase()} anxiety symptoms over the last 2 weeks.`,
+    action: ACTIONS[top],
+  };
+}
+
+// backward compatible name
+export const getAIInsights = (score: number) => getInsights(score, 0);

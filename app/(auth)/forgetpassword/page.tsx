@@ -14,7 +14,7 @@ FieldTitle,
 } from "@/components/ui/field"
 
 import { Input } from '@/components/ui/input';
-import { Button } from 'image/components/ui/button';
+import { Button } from '@/components/ui/button';
 import  Image  from 'next/image';
 import z from "zod"
 import { Controller, useForm } from 'react-hook-form';
@@ -89,7 +89,7 @@ const ForgetPasswordScheme = z.object({
     bg-gradient-to-b from-[#E6ECE7] via-[#C4CBC5] to-[#7F9B88]'>
         
         <Image className='mx-auto mb-6 w-50'
-        src={"/logo.png"}
+        src={"/logo/icon.jpeg"}
         alt="mental well logo"
         width={100}
         height={100}/>

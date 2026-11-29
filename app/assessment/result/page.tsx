@@ -1,180 +1,154 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import confetti from "canvas-confetti";
+import { Download, Phone, Wind, Stethoscope, BookOpen } from "lucide-react";
 
-import { calculateScore } from "@/utils/score";
-import { getAIInsights } from "../../../utils/ailnsights";
+import { calculatePhq, calculateGad, phqLevel, gadLevel, levelColor, overallIndex, needsCrisisNotice, isComplete } from "@/utils/score";
+import { getInsights } from "@/utils/ailnsights";
 import { generateReport } from "@/utils/generateReport";
 
+type Result = { phq: number; gad: number; crisis: boolean };
+
+function Ring({ label, value, max, level }: { label: string; value: number; max: number; level: string }) {
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  const color = levelColor(level);
+  return (
+    <div className="flex flex-col items-center">
+      <div className="relative h-36 w-36">
+        <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
+          <circle cx="60" cy="60" r={r} fill="none" stroke="#e5e7eb" strokeWidth="10" />
+          <motion.circle
+            cx="60" cy="60" r={r} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round"
+            strokeDasharray={c}
+            initial={{ strokeDashoffset: c }}
+            animate={{ strokeDashoffset: c - (value / max) * c }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+          />
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-3xl font-extrabold text-gray-800">{value}</span>
+          <span className="text-xs text-gray-400">out of {max}</span>
+        </div>
+      </div>
+      <p className="mt-3 font-bold text-gray-800">{label}</p>
+      <span className="mt-1 rounded-full px-3 py-0.5 text-sm font-semibold text-white" style={{ background: color }}>{level}</span>
+    </div>
+  );
+}
+
 export default function ResultPage() {
-  const [phqScore, setPhqScore] = useState(0);
-  const [gadScore, setGadScore] = useState(0);
-  const [animatedScore, setAnimatedScore] = useState(0);
-
-  const [level, setLevel] = useState("Minimal");
-  const [risk, setRisk] = useState(0);
-
-
-
-  
-
-  const savedRef = useState(false)[0];
+  const [res, setRes] = useState<Result | null | "none">(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-  
     const saved = localStorage.getItem("answers");
     const answers = saved ? JSON.parse(saved) : {};
-  
-    const phq = calculateScore(answers);
-    const gad = Math.floor(phq * 0.6);
-  
-    const computedLevel = getLevel(phq);
-    const computedRisk = Math.round(((phq + gad) / 54) * 100);
-  
-    setPhqScore(phq);
-    setGadScore(gad);
-    setLevel(computedLevel);
-    setRisk(computedRisk);
-  
-    // animation
-    let i = 0;
-    const interval = setInterval(() => {
-      i++;
-      setAnimatedScore(i);
-      if (i >= phq) clearInterval(interval);
-    }, 20);
-  
-    // 🔥 HISTORY SAVE (FIXED)
-    const newEntry = {
+    if (!isComplete(answers)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setRes("none");
+      return;
+    }
+    const phq = calculatePhq(answers);
+    const gad = calculateGad(answers);
+    const crisis = needsCrisisNotice(answers, phq, gad);
+    setRes({ phq, gad, crisis });
+
+    const date = new Date().toLocaleDateString();
+    const entry = {
       id: Date.now(),
       score: phq,
       phq,
       gad,
-      risk: computedRisk,
-      level: computedLevel,
-      date: new Date().toLocaleDateString(),
+      risk: overallIndex(phq, gad),
+      level: phqLevel(phq),
+      result: phqLevel(phq),
+      gadLevel: gadLevel(gad),
+      date,
     };
-  
     const old = JSON.parse(localStorage.getItem("history") || "[]");
-  
-    // منع التكرار (مهم جدًا)
-    const alreadyExists = old.some(
-      (item: any) =>
-        item.score === newEntry.score &&
-        item.date === newEntry.date
-    );
-  
-    if (!alreadyExists) {
-      localStorage.setItem(
-        "history",
-        JSON.stringify([newEntry, ...old])
-      );
+    const submitted = sessionStorage.getItem("lastSavedAnswers") === saved;
+    if (!submitted) {
+      localStorage.setItem("history", JSON.stringify([entry, ...old]));
+      sessionStorage.setItem("lastSavedAnswers", saved ?? "");
     }
-  
-    return () => clearInterval(interval);
+    if (phq <= 4 && gad <= 4) confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
   }, []);
 
-  const getLevel = (score: number) => {
-    if (score <= 4) return "Minimal";
-    if (score <= 9) return "Mild";
-    if (score <= 14) return "Moderate";
-    return "Severe";
-  };
+  if (res === null) return null;
 
-  const getColor = () => {
-    if (phqScore <= 4) return "#22c55e";
-    if (phqScore <= 9) return "#3b82f6";
-    if (phqScore <= 14) return "#f59e0b";
-    return "#ef4444";
-  };
+  if (res === "none") {
+    return (
+      <div className="grid min-h-[calc(100vh-64px)] place-items-center bg-gradient-to-br from-green-50 to-blue-100 p-6">
+        <div className="max-w-md rounded-3xl bg-white/80 p-8 text-center shadow-xl">
+          <h1 className="text-xl font-bold text-gray-800">No results yet</h1>
+          <p className="mt-2 text-gray-600">Take the short check-in first and your results will appear here.</p>
+          <Link href="/assessment/test" className="mt-6 inline-block rounded-xl bg-[#518D70] px-6 py-3 font-semibold text-white">Start assessment</Link>
+        </div>
+      </div>
+    );
+  }
 
-  const normalizedScore = Math.round((phqScore / 27) * 100);
-  const riskPercentage = Math.round(((phqScore + gadScore) / 54) * 100);
-
-  const ai = getAIInsights(phqScore, riskPercentage);
+  const pl = phqLevel(res.phq);
+  const gl = gadLevel(res.gad);
+  const ins = getInsights(res.phq, res.gad);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-green-50 to-blue-100 p-6">
+    <div className="min-h-[calc(100vh-64px)] bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 px-4 py-10">
+      <div className="mx-auto max-w-3xl">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="rounded-3xl bg-white/85 p-6 shadow-xl ring-1 ring-black/5 backdrop-blur sm:p-10">
+          <h1 className="text-center text-2xl font-extrabold text-gray-800">Your results</h1>
+          <p className="mt-1 text-center text-sm text-gray-500">Based on your answers for the last 2 weeks</p>
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="bg-white/70 backdrop-blur-xl p-8 rounded-3xl shadow-xl w-full max-w-md text-center"
-      >
-
-        <h1 className="text-xl font-bold">
-          Mental Health Result
-        </h1>
-
-        {/* SCORE */}
-        <div className="mt-6 flex justify-center">
-          <div
-            className="w-32 h-32 rounded-full border-8 flex items-center justify-center"
-            style={{ borderColor: getColor() }}
-          >
-            <span className="text-3xl font-bold">
-              {animatedScore}
-            </span>
-          </div>
-        </div>
-
-        <p className="mt-4 text-lg font-semibold">
-          {level}
-        </p>
-
-        {/* METRICS */}
-        <div className="mt-6 space-y-2 text-sm text-gray-700">
-
-          <div className="flex justify-between">
-            <span>PHQ Score</span>
-            <span className="font-bold">{phqScore}</span>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            <Ring label="Depression (PHQ-9)" value={res.phq} max={27} level={pl} />
+            <Ring label="Anxiety (GAD-7)" value={res.gad} max={21} level={gl} />
           </div>
 
-          <div className="flex justify-between">
-            <span>GAD Score</span>
-            <span className="font-bold">{gadScore}</span>
+          {res.crisis && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }} role="alert" className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-5">
+              <div className="flex items-center gap-2 font-bold text-red-700"><Phone size={18} /> You do not have to handle this alone</div>
+              <p className="mt-2 text-sm text-red-800">
+                Some of your answers show you may be going through a hard time. If you are thinking about hurting yourself or feel unsafe, please contact emergency services now (in Egypt: ambulance 123) or the mental health hotline 16328, or tell someone you trust right away.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href="/doctors" className="inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700"><Stethoscope size={16} /> Talk to a professional</Link>
+                <Link href="/support" className="inline-flex items-center gap-2 rounded-full border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700">Chat with the support guide</Link>
+                <a href="tel:16328" className="inline-flex items-center gap-2 rounded-full border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700"><Phone size={16} /> Call 16328</a>
+                <a href="tel:123" className="inline-flex items-center gap-2 rounded-full border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700"><Phone size={16} /> Emergency 123</a>
+              </div>
+            </motion.div>
+          )}
+
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mt-8 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+            <h2 className="font-bold text-gray-800">{ins.title}</h2>
+            <p className="mt-1 text-sm text-gray-600">{ins.message}</p>
+            <p className="mt-2 text-sm font-medium text-[#2f6048]">{ins.action}</p>
+          </motion.div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <Link href="/breathing" className="flex items-center gap-2 rounded-xl bg-[#518D70]/10 p-3 text-sm font-semibold text-[#2f6048] transition hover:bg-[#518D70]/20"><Wind size={18} /> Breathing exercise</Link>
+            <Link href="/doctors" className="flex items-center gap-2 rounded-xl bg-[#518D70]/10 p-3 text-sm font-semibold text-[#2f6048] transition hover:bg-[#518D70]/20"><Stethoscope size={18} /> Talk to a professional</Link>
+            <Link href="/resources" className="flex items-center gap-2 rounded-xl bg-[#518D70]/10 p-3 text-sm font-semibold text-[#2f6048] transition hover:bg-[#518D70]/20"><BookOpen size={18} /> Helpful resources</Link>
           </div>
 
-          <div className="flex justify-between">
-            <span>Normalized</span>
-            <span className="font-bold">{normalizedScore}%</span>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button
+              onClick={() => generateReport({ phq: res.phq, gad: res.gad, phqLevel: pl, gadLevel: gl, recommendation: ins.action })}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#518D70] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#447a60]"
+            >
+              <Download size={18} /> Download PDF report
+            </button>
+            <Link href="/history" className="rounded-xl border border-gray-300 bg-white px-6 py-3 font-semibold text-gray-700 transition hover:bg-gray-50">See history</Link>
           </div>
 
-          <div className="flex justify-between">
-            <span>Risk</span>
-            <span className="font-bold text-red-500">
-              {riskPercentage}%
-            </span>
-          </div>
-
-        </div>
-
-        {/* AI INSIGHTS */}
-        <div className="mt-6 p-4 bg-white rounded-xl shadow text-left">
-          <h3 className="font-bold text-sm">{ai.title}</h3>
-          <p className="text-xs text-gray-600 mt-1">{ai.message}</p>
-          <p className="text-xs text-green-600 mt-2">{ai.action}</p>
-        </div>
-
-        {/* PDF BUTTON */}
-        <button
-          onClick={() =>
-            generateReport({
-              score: phqScore,
-              level,
-              risk,
-              recommendation: ai.action,
-            })
-          }
-          className="mt-6 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition"
-        >
-          Download PDF Report
-        </button>
-
-      </motion.div>
-
+          <p className="mt-8 text-center text-xs text-gray-500">
+            This is a screening aid, not a medical diagnosis. Only a qualified professional can diagnose a condition.
+          </p>
+        </motion.div>
+      </div>
     </div>
   );
 }

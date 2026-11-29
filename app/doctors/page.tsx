@@ -10,6 +10,10 @@ export default function DoctorsPage() {
         <h1 className="text-4xl font-bold text-center text-[#518d70] mb-12">
           Our Doctors
         </h1>
+        <p className="text-center -mt-8 mb-4"><a href="/support" className="inline-block rounded-full bg-[#518d70] px-5 py-2 text-sm font-semibold text-white">Not ready to talk to a doctor? Try the support guide</a></p>
+        <p className="text-center text-sm text-gray-500 mb-10">
+          Demo directory: the doctors listed here are sample profiles, not real practitioners.
+        </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 

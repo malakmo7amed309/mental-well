@@ -92,7 +92,7 @@ const LoginSchema = z.object({
     bg-gradient-to-b from-[#E6ECE7] via-[#C4CBC5] to-[#7F9B88]'>
         
         <Image className='mx-auto mb-6 w-50'
-        src={"/logo.png"}
+        src={"/logo/icon.jpeg"}
         alt="mental well logo"
         width={100}
         height={100}/>
@@ -155,7 +155,7 @@ const LoginSchema = z.object({
     
 </FieldGroup>
 </FieldSet>
-<Link href="/forgetPassword" className='m-3 text-[#42534e] font-extrabold '>Forget Password</Link>
+<Link href="/forgetpassword" className='m-3 text-[#42534e] font-extrabold '>Forget Password</Link>
     <Field orientation="vertical">
         <Button type='submit' className='mt-4 bg-[#518D70] font-width w-full max-w-md h-12 px-4 rounded-xl border '>
         Sign In

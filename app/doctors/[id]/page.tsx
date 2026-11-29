@@ -2,6 +2,12 @@ import { doctors } from "@/data/doctors";
 import Image from "next/image";
 import Link from "next/link";
 
+export function generateStaticParams() {
+  return doctors.map((d) => ({ id: String(d.id) }));
+}
+
+export const dynamicParams = false;
+
 export default async function DoctorDetailsPage({
   params,
 }: {

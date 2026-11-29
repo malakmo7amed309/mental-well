@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 
 type HistoryItem = {
   id: number;
-  result?: "Normal" | "Mild" | "Moderate" | "Severe";
-  risk?: string;
+  result?: string;
+  phq?: number;
+  gad?: number;
+  risk?: number;
   score?: number;
   date?: string;
 };
@@ -14,7 +16,7 @@ export default function HistoryPage() {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
 
-  const levels: string[] = ["Normal", "Mild", "Moderate", "Severe"];
+  const levels: string[] = ["Minimal", "Mild", "Moderate", "Moderately Severe", "Severe"];
 
   useEffect(() => {
     const stored = localStorage.getItem("history");
@@ -84,7 +86,7 @@ export default function HistoryPage() {
                 </h3>
 
                 <p className="text-sm text-gray-500">
-                  Risk: {item?.risk ?? "-"} • Score: {item?.score ?? 0}
+                  Mood (PHQ-9): {item?.phq ?? item?.score ?? 0}/27, Anxiety (GAD-7): {item?.gad ?? "-"}/21
                 </p>
               </div>
 

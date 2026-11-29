@@ -85,7 +85,7 @@ export default function Dashboard() {
 
 
 
-  // AI INSIGHT
+  // SMART INSIGHT
   useEffect(() => {
     if (history.length > 0) {
       setAiInsight(getAIDashboardInsight(history));
@@ -152,6 +152,15 @@ export default function Dashboard() {
         message: "Take care of yourself, you’re not alone 🤍",
         color: "border-yellow-500",
         bg: "bg-yellow-50",
+      };
+    }
+
+    if (score <= 19) {
+      return {
+        label: "Moderately severe",
+        message: "Please consider talking to a professional soon 🤍",
+        color: "border-orange-500",
+        bg: "bg-orange-50",
       };
     }
 
@@ -275,12 +284,12 @@ export default function Dashboard() {
         </div>
 
         <div className="bg-white p-4 rounded-xl shadow">
-          <p>Average Score</p>
+          <p>Average mood score (PHQ-9, 0-27)</p>
           <p className="text-2xl font-bold">{avg.toFixed(1)}</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl shadow">
-          <p>Latest Score</p>
+          <p>Latest mood score (PHQ-9, 0-27)</p>
           <p className="text-2xl font-bold">{latest?.score || 0}</p>
         </div>
       </div>
@@ -295,7 +304,7 @@ export default function Dashboard() {
         <h2 className="font-bold">{status.label}</h2>
         <p className="text-sm text-gray-700 mt-1">{status.message}</p>
 
-        {status.label === "Severe" && (
+        {(status.label === "Severe" || status.label === "Moderately severe") && (
           <Link
             href="/breathing"
             className="inline-block mt-3 text-bg-[#518D701A] underline text-sm"
@@ -305,10 +314,10 @@ export default function Dashboard() {
         )}
       </div>
 
-      {/* AI INSIGHT */}
+      {/* SMART INSIGHT */}
       <div className="bg-white p-5 rounded-2xl shadow mb-6">
         <h2 className="font-bold">
-          {aiInsight?.title || "AI Insight"}
+          {aiInsight?.title || "Smart insight"}
         </h2>
         <p className="text-sm text-gray-600 mt-1">
           {aiInsight?.message || "Keep going💙"}
@@ -380,10 +389,10 @@ export default function Dashboard() {
 <div className="space-y-6">
 
 
-{/* Anexity Over Time */}
+{/* Anxiety Over Time */}
 <div className="bg-white p-6 rounded-[30px] shadow-md">
   <h2 className="text-xl font-semibold mb-4 text-gray-700">
-    Anexity Over Time
+    Anxiety Over Time
   </h2>
 
   <ResponsiveContainer width="100%" height={280}>
@@ -408,10 +417,19 @@ export default function Dashboard() {
 
       <Area
         type="monotone"
-        dataKey="risk"
-        stroke="#7EA5AE"
+        dataKey="phq"
+        name="Mood (PHQ-9)"
+        stroke="#4f8a6e"
         strokeWidth={3}
         fill="url(#energyGradient)"
+      />
+      <Area
+        type="monotone"
+        dataKey="gad"
+        name="Anxiety (GAD-7)"
+        stroke="#6b8ccf"
+        strokeWidth={3}
+        fillOpacity={0}
       />
     </AreaChart>
   </ResponsiveContainer>

@@ -1,86 +1,84 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import { ClipboardCheck, LineChart, Wind, HeartHandshake } from "lucide-react";
 
+const features = [
+  { icon: ClipboardCheck, title: "Guided Assessment", desc: "Nine short questions based on the PHQ-9 screening questionnaire, one at a time, with a review step before you submit." },
+  { icon: LineChart, title: "Clear Results", desc: "See your score, your level and simple next steps right after the test, and keep your history on your own device." },
+  { icon: Wind, title: "Breathing Exercise", desc: "A calm guided breathing timer you can use any time you feel overwhelmed." },
+  { icon: HeartHandshake, title: "Support & Resources", desc: "Helpful articles, videos and a list of mental health professionals when you want to talk to someone." },
+];
+
+const steps = [
+  { n: "1", title: "Answer", desc: "Take the short questionnaire in about two minutes." },
+  { n: "2", title: "Understand", desc: "Get your level with a plain explanation." },
+  { n: "3", title: "Improve", desc: "Follow tips, breathe, and track your progress." },
+];
 
 export default function Landing() {
-  const router = useRouter();
-
-
-
-
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50">
-
-      {/* HERO */}
-      <div className="flex flex-col items-center justify-center text-center px-6 pt-24">
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-5xl font-bold text-gray-800"
-        >
-          Understand Your Mental Health
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="mt-4 text-gray-600 max-w-xl"
-        >
-          A smart assessment system that analyzes your mental well-being
-          and gives you personalized insights instantly.
-        </motion.p>
-
-        {/* CTA */}
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => router.push("/assessment/test")}
-          className="mt-8 px-6 py-3 bg-[#518d70]  text-white rounded-xl shadow-lg"
-        >
-          Start Assessment
-        </motion.button>
-      </div>
-
-      {/* FEATURES */}
-      <div className="mt-20 grid md:grid-cols-3 gap-6 px-10">
-
-        {[
-          {
-            title: "Smart Analysis",
-            desc: "AI-powered scoring system based on PHQ & GAD models.",
-          },
-          {
-            title: "Instant Results",
-            desc: "Get your mental health insights immediately after test.",
-          },
-          {
-            title: "Progress Tracking",
-            desc: "Track your emotional trends over time easily.",
-          },
-        ].map((f, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.2 }}
-            className="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow"
-          >
-            <h3 className="font-bold text-lg mb-2">{f.title}</h3>
-            <p className="text-gray-600 text-sm">{f.desc}</p>
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-14 md:grid-cols-2 md:pt-20">
+        <div className="text-center md:text-left">
+          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-3 inline-block rounded-full bg-[#518D70]/10 px-4 py-1 text-sm font-semibold text-[#518D70]">
+            Free and private
+          </motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-4xl font-extrabold leading-tight text-gray-800 md:text-5xl">
+            Understand your mental health, one step at a time
+          </motion.h1>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mt-4 max-w-xl text-lg text-gray-600 md:mx-0">
+            A simple screening tool that helps you check in with yourself, understand your results and find support.
+          </motion.p>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+            <Link href="/assessment/test" className="rounded-xl bg-[#518D70] px-7 py-3 font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-[#447a60]">
+              Start Assessment
+            </Link>
+            <Link href="/about" className="rounded-xl border border-[#518D70]/40 bg-white/70 px-7 py-3 font-semibold text-[#518D70] transition hover:bg-white">
+              Learn more
+            </Link>
           </motion.div>
-        ))}
-      </div>
+        </div>
+        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="mx-auto w-full max-w-sm">
+          <div className="rounded-[2rem] bg-white p-6 shadow-xl ring-1 ring-black/5">
+            <Image src="/logo/icon.jpeg" alt="Mental Well illustration" width={670} height={690} priority className="h-auto w-full mix-blend-multiply" />
+          </div>
+        </motion.div>
+      </section>
 
-      {/* FOOTER */}
-      <div className="text-center mt-20 text-gray-400 text-sm pb-10">
-        Mental Health Assessment System © 2026
-      </div>
+      <section className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((f, i) => (
+            <motion.div key={f.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="rounded-2xl bg-white/80 p-6 shadow-sm ring-1 ring-black/5 backdrop-blur">
+              <f.icon className="mb-3 h-7 w-7 text-[#518D70]" />
+              <h3 className="mb-1 text-lg font-bold text-gray-800">{f.title}</h3>
+              <p className="text-sm leading-relaxed text-gray-600">{f.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
+      <section className="mx-auto max-w-4xl px-6 py-16">
+        <h2 className="mb-8 text-center text-2xl font-bold text-gray-800">How it works</h2>
+        <div className="grid gap-6 sm:grid-cols-3">
+          {steps.map((s) => (
+            <div key={s.n} className="text-center">
+              <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-[#518D70] text-lg font-bold text-white">{s.n}</div>
+              <h3 className="font-bold text-gray-800">{s.title}</h3>
+              <p className="mt-1 text-sm text-gray-600">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="mx-auto max-w-3xl px-6 pb-12 text-center text-sm text-gray-500">
+        <p className="rounded-xl bg-white/70 p-4 ring-1 ring-black/5">
+          Mental Well is a screening aid, not a medical diagnosis. If you feel unsafe or in crisis, contact local emergency services or a mental health professional right away.
+        </p>
+        <p className="mt-6">Mental Well © 2026</p>
+      </footer>
     </div>
   );
 }

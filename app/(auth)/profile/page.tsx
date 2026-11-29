@@ -42,7 +42,7 @@ type ProfileFormData = z.infer<typeof profileSchema>;
 type PasswordFormData = z.infer<typeof passwordSchema>;
 
 export default function Profile() {
-  const [avatarPreview, setAvatarPreview] = useState('/logo.png');
+  const [avatarPreview, setAvatarPreview] = useState('/logo/icon.jpeg');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 

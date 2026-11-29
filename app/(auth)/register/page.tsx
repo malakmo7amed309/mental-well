@@ -86,7 +86,7 @@ const RegisterSchema = z.object({
     bg-gradient-to-b from-[#E6ECE7] via-[#C4CBC5] to-[#7F9B88]'>
         
         <Image className='mx-auto mb-6 w-50'
-        src={"/logo.png"}
+        src={"/logo/icon.jpeg"}
         alt="mental well logo"
         width={100}
         height={100}/>
