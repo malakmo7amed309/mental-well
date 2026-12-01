@@ -44,7 +44,14 @@ const passwordSchema = z
 type ProfileFormData = z.infer<typeof profileSchema>;
 type PasswordFormData = z.infer<typeof passwordSchema>;
 
+/** Everything Mental Well saves in this browser. The account itself and the theme are not touched. */
+const LOCAL_DATA_KEYS = [
+  'answers', 'lastSavedAnswers', 'history', 'moodHistory', 'todayMood',
+  'streak', 'lastVisit', 'visitedBreathing', 'visitedResources', 'lastBreathingMood', 'profile',
+];
+
 export default function Profile() {
+  const [confirmClear, setConfirmClear] = useState(false);
   const [avatarPreview, setAvatarPreview] = useState('/logo/icon.jpeg');
   const [sessionInfo, setSessionInfo] = useState<Session | null | undefined>(undefined);
   const router = useRouter();
@@ -80,7 +87,8 @@ export default function Profile() {
       const data = JSON.parse(saved);
 
       profileForm.reset({
-        fullName: data.fullName ,
+        fullName: data.fullName ?? sess?.name ?? '',
+        email: data.email ?? sess?.email ?? '',
       });
 
       if (data.avatar) {
@@ -130,6 +138,13 @@ export default function Profile() {
 
 
 
+
+  const clearMyData = () => {
+    LOCAL_DATA_KEYS.forEach((k) => localStorage.removeItem(k));
+    setConfirmClear(false);
+    setAvatarPreview('/logo/icon.jpeg');
+    toast.success('Your data on this device was cleared');
+  };
 
   const onPasswordSubmit = (data: PasswordFormData) => {
     console.log(data);
@@ -271,6 +286,25 @@ export default function Profile() {
           Change Password
         </Button>
       </form>
+      {/* ---------------- YOUR DATA ---------------- */}
+      <div className="bg-white shadow rounded-xl p-6 space-y-4 border border-red-100">
+        <h2 className="text-xl font-semibold">Your data on this device</h2>
+        <p className="text-gray-600 text-sm">
+          Mental Well keeps your test results, answers, mood check-ins, streak and profile photo in this browser only.
+          Clearing deletes all of it from this device. It cannot be undone. Your account stays, and you stay signed in.
+        </p>
+        {confirmClear ? (
+          <div role="alertdialog" aria-label="Confirm clear data" className="flex flex-wrap items-center gap-3 rounded-lg bg-red-50 p-4">
+            <span className="text-sm font-medium text-red-800">Delete all saved results and check-ins on this device?</span>
+            <Button variant="outline" onClick={() => setConfirmClear(false)}>Cancel</Button>
+            <Button className="bg-red-600 text-white hover:bg-red-700" onClick={clearMyData}>Yes, delete</Button>
+          </div>
+        ) : (
+          <Button variant="outline" className="border-red-300 text-red-700 hover:bg-red-50" onClick={() => setConfirmClear(true)}>
+            Clear my data
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

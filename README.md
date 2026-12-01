@@ -2,8 +2,6 @@
 
 A mental wellbeing web app with a standard depression and anxiety self-check (PHQ-9 and GAD-7), clear results, a PDF report, breathing exercises, a mood dashboard, a guided support chat and a doctors directory. Graduation project by Malak Mohamed.
 
-**Live demo:** https://mental-well.pages.dev
-
 > Mental Well is a screening aid. It is not a medical diagnosis and does not replace a professional. If you feel unsafe, call ambulance 123 or the Egyptian Ministry of Health mental health hotline 16328.
 
 ![Home](docs/home.png)
@@ -17,7 +15,8 @@ A mental wellbeing web app with a standard depression and anxiety self-check (PH
 - **Dashboard and history**: your PHQ-9 and GAD-7 scores over time, streak, mood check-in, tips.
 - **Breathing exercise** with a guided animation and soft tones.
 - **Resources**, **doctors directory** (sample profiles for the demo), light and dark theme, fully responsive.
-- **Sign in / sign up** talk to the project's ASP.NET backend (`mentallwell.runasp.net`).
+- **Sign in / sign up** talk to the project's ASP.NET backend. The address is set in `lib/auth.ts`.
+- **Clear my data** on the profile page removes your answers, history and mood entries from this browser.
 
 ![Result](docs/result.png)
 ![Support guide on mobile](docs/support-mobile.png)
@@ -38,5 +37,5 @@ npm run build    # static site in ./out
 
 - Your answers and history are stored only in your browser (localStorage).
 - PHQ-9 and GAD-7 are public-domain screening questionnaires, free to use.
-- The doctors listed are sample profiles for demonstration, not real practitioners.
+- The doctors listed are sample profiles with illustrative portraits, not real practitioners.
 - Hotline source: Ministry of Health and Population support site, https://100millionseha.eg/happiness/contact
