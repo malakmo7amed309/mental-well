@@ -7,16 +7,19 @@ import confetti from "canvas-confetti";
 export default function BreathingPage() {
   const [phase, setPhase] = useState<"Inhale" | "Exhale">("Inhale");
   const [count, setCount] = useState(4);
-  const [session, setSession] = useState(180);
+  const [minutes, setMinutes] = useState(1);
+  const [session, setSession] = useState(60);
+  const total = minutes * 60;
 
+  const [running, setRunning] = useState(true);
   const [sleepMode, setSleepMode] = useState(false);
   const [voiceOn, setVoiceOn] = useState(false);
 
   const [afterMood, setAfterMood] = useState<string | null>(null);
   const [showMood, setShowMood] = useState(false);
 
-  const inhaleAudio = useRef<HTMLAudioElement | null>(null);
-  const exhaleAudio = useRef<HTMLAudioElement | null>(null);
+  const [soundOn, setSoundOn] = useState(false);
+  const audioCtx = useRef<AudioContext | null>(null);
 
   const messages = [
     "You are safe right now 🌿",
@@ -28,11 +31,29 @@ export default function BreathingPage() {
 
   const [msg, setMsg] = useState(messages[0]);
 
-  // INIT AUDIO
-  useEffect(() => {
-    inhaleAudio.current = new Audio("/inhale.mp3");
-    exhaleAudio.current = new Audio("/exhale.mp3");
-  }, []);
+  // A soft two-note chime at each change, only if the visitor turns it on.
+  const chime = (high: boolean) => {
+    if (!soundOn) return;
+    try {
+      const Ctx = window.AudioContext || (window as any).webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx.current) audioCtx.current = new Ctx();
+      const ctx = audioCtx.current;
+      if (ctx.state === "suspended") ctx.resume();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = high ? 392 : 261.6;
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 1);
+    } catch {
+      // sound is a nicety; never break the exercise over it
+    }
+  };
 
   // MARK VISIT
   useEffect(() => {
@@ -50,25 +71,23 @@ export default function BreathingPage() {
 
   // BREATH LOOP
   useEffect(() => {
+    if (!running) return;
     const interval = setInterval(() => {
       setPhase((prev) => {
         const next = prev === "Inhale" ? "Exhale" : "Inhale";
 
-        if (next === "Inhale") {
-          inhaleAudio.current?.play().catch(() => {});
-        } else {
-          exhaleAudio.current?.play().catch(() => {});
-        }
+        chime(next === "Inhale");
 
         return next;
       });
     }, 4000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [running]);
 
   // COUNTDOWN
   useEffect(() => {
+    if (!running) return;
     setCount(4);
 
     const timer = setInterval(() => {
@@ -76,16 +95,20 @@ export default function BreathingPage() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [phase]);
+  }, [phase, running]);
 
   // SESSION TIMER
   useEffect(() => {
+    setSession(minutes * 60);
+    setRunning(true);
+    setShowMood(false);
+    setAfterMood(null);
     const timer = setInterval(() => {
       setSession((s) => (s > 0 ? s - 1 : 0));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [minutes]);
 
   // MESSAGE + VOICE
   useEffect(() => {
@@ -102,6 +125,7 @@ export default function BreathingPage() {
   // SHOW AFTER MOOD
   useEffect(() => {
     if (session === 0) {
+      setRunning(false);
       setShowMood(true);
 
       confetti({
@@ -112,7 +136,7 @@ export default function BreathingPage() {
     }
   }, [session]);
 
-  const percent = (session / 180) * 100;
+  const percent = (session / total) * 100;
 
   return (
     <div
@@ -162,8 +186,25 @@ export default function BreathingPage() {
         Follow the rhythm. No pressure.
       </p>
 
+      {/* LENGTH */}
+      <div className="z-10 mb-4 flex items-center gap-2 rounded-2xl bg-white/70 px-3 py-2 shadow-sm backdrop-blur-md">
+        <span className="px-1 text-xs font-semibold uppercase tracking-wide text-gray-400">Length</span>
+        {[1, 2, 3].map((m) => (
+          <button
+            key={m}
+            onClick={() => { setMinutes(m); setShowMood(false); }}
+            aria-pressed={minutes === m}
+            className={`rounded-xl px-4 py-1.5 text-sm font-semibold transition ${
+              minutes === m ? "bg-[#518d70] text-white shadow" : "text-[#3d5a4d] hover:bg-white"
+            }`}
+          >
+            {m} min
+          </button>
+        ))}
+      </div>
+
       {/* CONTROLS */}
-      <div className="flex gap-3 mb-5 z-10">
+      <div className="flex flex-wrap justify-center gap-3 mb-5 z-10">
         <button
           onClick={() => setSleepMode(!sleepMode)}
           className={`px-4 py-2 rounded-xl text-sm shadow ${
@@ -171,6 +212,15 @@ export default function BreathingPage() {
           }`}
         >
           {sleepMode ? "Light Mode☀️ " : "Dark Mode🌙 "}
+        </button>
+        <button
+          onClick={() => setSoundOn(!soundOn)}
+          aria-pressed={soundOn}
+          className={`px-4 py-2 rounded-xl text-sm shadow ${
+            soundOn ? "bg-[#518d70] text-white" : "bg-white text-gray-600"
+          }`}
+        >
+          {soundOn ? "Soft sound on" : "Sound off"}
         </button>
       </div>
 
@@ -219,26 +269,26 @@ export default function BreathingPage() {
 
         {/* BREATH CIRCLE */}
         <motion.div
-        animate={{
+        animate={running ? {
           scale: phase === "Inhale" ? 1.45 : 1.1,
           opacity:phase === "Inhale" ? 0.35 :0.15,
-        }}
-        transition={{ duration: 4, ease: "easeInOut" }}
+        } : { scale: 1, opacity: 0.1 }}
+        transition={{ duration: running ? 4 : 0.6, ease: "easeInOut" }}
         className="absolute w-56 h-56 rounded-full bg-green-300 blur-3xl"
         />
 
         <motion.div
-          animate={{
+          animate={running ? {
             scale: phase === "Inhale" ? 1.25 : 0.95,
-          }}
-          transition={{ duration: 4, ease: [0.45,0,0.55,1] }}
+          } : { scale: 0.85 }}
+          transition={{ duration: running ? 4 : 0.6, ease: [0.45,0,0.55,1] }}
           className={`w-52 h-52 rounded-full shadow-xl flex items-center justify-center text-xl font-semibold ${
             sleepMode
               ? "bg-gradient-to-r from-gray-700 to-gray-900 text-white"
               : "bg-gradient-to-r from-green-400 to-blue-500 text-white"
           }`}
         >
-          {phase}
+          {running ? phase : "Done"}
         </motion.div>
       </div>
 
@@ -248,6 +298,7 @@ export default function BreathingPage() {
 
 
       {/* COUNT */}
+      {running && (
       <motion.div
       key={count}
       initial={{scale:0.8,opacity:1}}
@@ -261,6 +312,7 @@ export default function BreathingPage() {
           </p>
         </div>
       </motion.div>
+      )}
 
       {/* MESSAGE */}
       <motion.p
@@ -283,9 +335,11 @@ export default function BreathingPage() {
 
       {/* INSTRUCTION */}
       <p className="mt-3 text-gray-600 z-10">
-        {phase === "Inhale"
-          ? "Inhale slowly through your nose"
-          : "Exhale gently through your mouth"}
+        {!running
+          ? "Session complete. Well done for taking the time."
+          : phase === "Inhale"
+            ? "Inhale slowly through your nose"
+            : "Exhale gently through your mouth"}
       </p>
 
       {/* AFTER MOOD */}
@@ -296,7 +350,7 @@ export default function BreathingPage() {
           className="mt-8 z-10 bg-white/70 backdrop-blur-md p-5 rounded-2xl shadow-md"
         >
           <p className="text-sm text-gray-600 mb-3 font-medium">
-            How are you feeling after this session?
+            How do you feel now?
           </p>
 
           <div className="flex gap-3 justify-center">
@@ -310,6 +364,12 @@ export default function BreathingPage() {
                 onClick={() => {
                   setAfterMood(m.value);
                   localStorage.setItem("lastBreathingMood", m.value);
+                  try {
+                    const raw = localStorage.getItem("breathingMoodHistory");
+                    const list = raw ? JSON.parse(raw) : [];
+                    list.push({ mood: m.value, date: new Date().toISOString(), minutes });
+                    localStorage.setItem("breathingMoodHistory", JSON.stringify(list.slice(-30)));
+                  } catch {}
                 }}
                 className={`px-4 py-2 rounded-xl text-sm shadow transition ${
                   afterMood === m.value

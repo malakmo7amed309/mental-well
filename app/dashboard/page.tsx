@@ -25,6 +25,7 @@ export default function Dashboard() {
   const [randomQuote, setRandomQuote] = useState("");
   const [mounted, setMounted] = useState(false);
   const [lastBreathingMood,setLastBreathingMood]=useState<string | null>(null);
+  const [breathingHistory,setBreathingHistory]=useState<any[]>([]);
   const [visitedBreathing, setVisitedBreathing] = useState(false);
   const [visitedResources, setVisitedResources] = useState(false);
   const [streak, setStreak] = useState(0);
@@ -41,7 +42,11 @@ export default function Dashboard() {
   useEffect(() => {
     
     const mood = localStorage.getItem("lastBreathingMood");
-    setLastBreathingMood(mood); 
+    setLastBreathingMood(mood);
+    try {
+      const rawBh = localStorage.getItem("breathingMoodHistory");
+      setBreathingHistory(rawBh ? JSON.parse(rawBh) : []);
+    } catch { setBreathingHistory([]); }
 
 
     const savedMoodHistory = localStorage.getItem("moodHistory");
@@ -365,23 +370,42 @@ export default function Dashboard() {
 
 
        
-      {lastBreathingMood && (
-  <div className={baseCard}>
-    <p className="text-sm text-gray-500">
-      After Breathing Session
-    </p>
-
-    <p className="text-2xl font-bold mt-2">
-      {lastBreathingMood === "better" && "😊 Better"}
-      {lastBreathingMood === "same" && "😐 Same"}
-      {lastBreathingMood === "worse" && "😔 Worse"}
-    </p>
-
-    <p className="text-xs text-gray-400 mt-1">
-      Based on your last session
-    </p>
-  </div>
-)}
+      {lastBreathingMood && (() => {
+        const value: Record<string, number> = { better: 2, same: 1, worse: 0 };
+        const last = breathingHistory[breathingHistory.length - 1];
+        const prev = breathingHistory[breathingHistory.length - 2];
+        const now = value[lastBreathingMood] ?? 1;
+        const before = prev ? value[prev.mood] ?? 1 : null;
+        const trend = before === null ? null : now - before;
+        const label = lastBreathingMood === "better" ? "Better" : lastBreathingMood === "same" ? "Same" : "Worse";
+        const tone = lastBreathingMood === "better"
+          ? "border-green-400 bg-green-50/60 text-green-800"
+          : lastBreathingMood === "worse"
+            ? "border-red-300 bg-red-50/60 text-red-800"
+            : "border-gray-300 bg-gray-50 text-gray-700";
+        return (
+          <div className={`rounded-xl border-l-4 p-4 shadow ${tone}`}>
+            <p className="text-sm opacity-70">After your breathing session</p>
+            <div className="mt-1 flex items-center gap-2">
+              <p className="text-2xl font-bold">{label}</p>
+              {trend !== null && (
+                <span className="flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-sm font-semibold" aria-label={trend > 0 ? "Better than last time" : trend < 0 ? "Worse than last time" : "Same as last time"}>
+                  {trend > 0 ? "↑" : trend < 0 ? "↓" : "→"}
+                  <span className="text-xs font-medium">
+                    {trend > 0 ? "better than last time" : trend < 0 ? "worse than last time" : "same as last time"}
+                  </span>
+                </span>
+              )}
+            </div>
+            <p className="mt-1 text-xs opacity-60">
+              {last?.date
+                ? `Last session on ${new Date(last.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}${last.minutes ? `, ${last.minutes} min` : ""}`
+                : "Based on your last session"}
+              {breathingHistory.length > 1 ? ` · ${breathingHistory.length} sessions recorded` : ""}
+            </p>
+          </div>
+        );
+      })()}
 
 <br></br>
 

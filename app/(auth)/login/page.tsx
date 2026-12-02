@@ -59,7 +59,7 @@ const LoginSchema = z.object({
 
         <div className='text-center'>
             <h2 className='text-3xl font-extrabold text-[#518D70]'>Sign In</h2>
-            <p className='mt-2 text-sm text-[#42534e]'>Welcome back. Sign in to see your results.</p>
+            <p className='mt-2 text-sm text-[#42534e]'>Welcome back. Signing in puts your name on your reports.</p>
         </div>
 
         <div className='w-full max-w-md rounded-3xl border border-white/70 bg-white/80 p-7 shadow-xl backdrop-blur'>

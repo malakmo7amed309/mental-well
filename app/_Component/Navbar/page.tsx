@@ -4,8 +4,8 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
-import { getSession, endSession, type Session } from "@/lib/auth"
-import { Menu, X } from "lucide-react"
+import { getSession, endSession, getProfile, initialsOf, type Session } from "@/lib/auth"
+import { Menu, UserRound, X } from "lucide-react"
 
 const links = [
   { path: "/assessment/test", label: "Assessment" },
@@ -17,6 +17,7 @@ const links = [
 ]
 
 const guestLinks = [
+  { path: "/profile", label: "Profile" },
   { path: "/login", label: "Sign in" },
   { path: "/register", label: "Sign up" },
 ]
@@ -26,9 +27,10 @@ export function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
   const [session, setSession] = useState<Session | null>(null)
+  const [avatar, setAvatar] = useState<string | undefined>(undefined)
 
   useEffect(() => {
-    const sync = () => setSession(getSession())
+    const sync = () => { setSession(getSession()); setAvatar(getProfile().avatar) }
     sync()
     window.addEventListener("session-change", sync)
     window.addEventListener("storage", sync)
@@ -58,15 +60,28 @@ export function Navbar() {
     )
   }
 
+  const chip = (name: string, photo?: string) => (
+    photo
+      ? <img src={photo} alt="" className="h-6 w-6 rounded-full object-cover ring-1 ring-white/60" />
+      : <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25 text-[10px] font-bold">{initialsOf(name)}</span>
+  )
+
   const authItems = session ? (
     <>
-      <Link href="/profile" onClick={() => setOpen(false)} className={`rounded-md px-3 py-2 text-sm font-medium hover:bg-white/15 ${pathname === "/profile" ? "bg-white/20" : ""}`}>
-        Hi, {session.name}
+      <Link href="/profile" onClick={() => setOpen(false)} className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-white/15 ${pathname === "/profile" ? "bg-white/20" : ""}`}>
+        {chip(session.name, avatar)}
+        <span>Hi, {session.name}</span>
       </Link>
       <button onClick={logout} className="rounded-md px-3 py-2 text-left text-sm font-medium hover:bg-white/15">Log out</button>
     </>
   ) : (
-    <>{guestLinks.map(item)}</>
+    <>
+      <Link href="/profile" onClick={() => setOpen(false)} className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-white/15 ${pathname === "/profile" ? "bg-white/20" : ""}`}>
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25"><UserRound size={13} /></span>
+        <span>Profile</span>
+      </Link>
+      <>{guestLinks.filter((l) => l.path !== "/profile").map(item)}</>
+    </>
   )
 
   return (

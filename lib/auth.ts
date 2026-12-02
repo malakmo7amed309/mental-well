@@ -74,13 +74,65 @@ export function getSession(): Session | null {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
     const s = JSON.parse(raw) as Session;
-    // The server token lasts one hour. After that the session is over.
-    if (s.expiresAt && new Date(s.expiresAt.endsWith("Z") || /[+-]\d\d:\d\d$/.test(s.expiresAt) ? s.expiresAt : s.expiresAt + "Z").getTime() < Date.now()) {
-      localStorage.removeItem(KEY);
-      return null;
-    }
+    // The sign in stays until the visitor logs out. The server token may expire, but everything
+    // the app shows (results, history, profile) lives in this browser, so we do not sign people
+    // out when it does. A 401 from the API is what ends a session that is really over.
     return s;
   } catch { return null; }
+}
+
+/** True when the stored server token is past its expiry. The app keeps working either way. */
+export function isTokenExpired(s: Session | null): boolean {
+  if (!s?.expiresAt) return false;
+  const raw = /Z$|[+-]\d\d:\d\d$/.test(s.expiresAt) ? s.expiresAt : s.expiresAt + "Z";
+  const t = new Date(raw).getTime();
+  return Number.isFinite(t) && t < Date.now();
+}
+
+export type Profile = { fullName?: string; email?: string; about?: string; avatar?: string; savedAt?: string };
+const PROFILE_KEY = "profile";
+
+export function getProfile(): Profile {
+  try {
+    return JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}") as Profile;
+  } catch {
+    return {};
+  }
+}
+
+export function saveProfile(p: Profile) {
+  localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...p, savedAt: new Date().toISOString() }));
+  window.dispatchEvent(new Event("session-change"));
+}
+
+export function initialsOf(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "MW";
+  return (parts[0][0] + (parts[1]?.[0] ?? "")).toUpperCase();
+}
+
+/** Read an image file into a small square data URL so it survives a reload. */
+export function fileToAvatar(file: File, size = 256): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read that file"));
+    reader.onload = () => {
+      const img = new window.Image();
+      img.onerror = () => reject(new Error("That file is not an image"));
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return reject(new Error("Canvas not available"));
+        const side = Math.min(img.width, img.height);
+        ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 export function endSession() {
