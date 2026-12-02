@@ -116,18 +116,18 @@ export default function Dashboard() {
   if (!mounted) return null;
 
   const safeHistory = history ?? [];
+  // New results are saved to the front of the list, so read the trend oldest first.
+  const ordered = [...safeHistory].reverse();
+  const scoreOf = (h: any) => Number(h?.phq ?? h?.score ?? 0);
 
   const avg =
-    safeHistory.reduce((acc, h) => acc + (h?.score || 0), 0) /
-    (safeHistory.length || 1);
+    ordered.reduce((acc, h) => acc + scoreOf(h), 0) /
+    (ordered.length || 1);
 
-  const latest = safeHistory[safeHistory.length - 1];
-  const previous = safeHistory[safeHistory.length - 2];
+  const latest = ordered[ordered.length - 1];
+  const previous = ordered[ordered.length - 2];
 
-  const insight = getDashboardInsight(
-    latest?.score || 0,
-    previous?.score || 0
-  );
+  const insight = getDashboardInsight(scoreOf(latest), scoreOf(previous));
 
   
 
@@ -171,7 +171,7 @@ export default function Dashboard() {
 
 
 
-  const status = getStatus(latest?.score || 0);
+  const status = getStatus(scoreOf(latest));
 
 
   const moodCounts = moodHistory.reduce(
@@ -197,7 +197,7 @@ export default function Dashboard() {
   }));
 
   const moodLine = moodTrendLine(moodChartData.map((d: any) => d.mood));
-  const scoreLine = scoreTrendLine(history.map((h: any) => h.phq));
+  const scoreLine = scoreTrendLine(ordered.map((h: any) => scoreOf(h)));
 
   
   const lastMood =
@@ -272,7 +272,7 @@ export default function Dashboard() {
       {/* STREAK */}
       <div className="bg-[#2f7d6b1A] p-4 rounded-2xl shadow mb-6">
         <p className="font-bold">
-          Streak 🔥: {streak} {streak === 1 ? "day" : "days"}
+          Streak: {streak} {streak === 1 ? "day" : "days"}
         </p>
         <p className="text-sm text-gray-600">
           Keep checking in daily to maintain progress
@@ -293,7 +293,7 @@ export default function Dashboard() {
 
         <div className="bg-white p-4 rounded-xl shadow">
           <p>Latest mood score (PHQ-9, 0-27)</p>
-          <p className="text-2xl font-bold">{latest?.score || 0}</p>
+          <p className="text-2xl font-bold">{ordered.length ? scoreOf(latest) : 0}</p>
         </div>
       </div>
 
@@ -422,7 +422,7 @@ export default function Dashboard() {
       {/* INSIGHT */}
       {safeHistory.length > 1 && (
       <div className="bg-white p-5 rounded-2xl shadow mb-6">
-        <h2> Insight📈</h2>
+        <h2 className="text-lg font-semibold text-gray-700">Insight</h2>
         <p>{insight}</p>
       </div>
       )}
@@ -442,7 +442,7 @@ export default function Dashboard() {
     <EmptyChart text="No check-ins yet. Take the assessment and your scores will show up here." />
   ) : (
   <ResponsiveContainer width="100%" height={280}>
-    <AreaChart data={safeHistory}>
+    <AreaChart data={ordered}>
       <defs>
         <linearGradient id="energyGradient" x1="0" y1="0" x2="0" y2="1">
           <stop offset="5%" stopColor="#3f7f8c" stopOpacity={0.6} />
