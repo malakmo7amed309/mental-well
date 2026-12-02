@@ -5,18 +5,19 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { Lock, NotebookPen, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLang } from "@/lib/i18n";
 
 const KEY = "journal";
 const DRAFT_KEY = "journalDraft";
 const MAX = 5000;
 
 const MOODS = [
-  { label: "Great", emoji: "😊" },
-  { label: "Good", emoji: "🙂" },
-  { label: "Okay", emoji: "😐" },
-  { label: "Bad", emoji: "☹️" },
-  { label: "Very bad", emoji: "😞" },
-];
+  { label: "Great", key: "mood.great", emoji: "😊" },
+  { label: "Good", key: "mood.good", emoji: "🙂" },
+  { label: "Okay", key: "mood.okay", emoji: "😐" },
+  { label: "Bad", key: "mood.bad", emoji: "☹️" },
+  { label: "Very bad", key: "mood.veryBad", emoji: "😞" },
+] as const;
 
 type Entry = { id: string; at: string; text: string; mood?: string };
 
@@ -48,6 +49,7 @@ function when(iso: string) {
 }
 
 export default function JournalPage() {
+  const { t, lang } = useLang();
   const [mounted, setMounted] = useState(false);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [text, setText] = useState("");
@@ -78,7 +80,7 @@ export default function JournalPage() {
   const save = () => {
     const clean = text.trim();
     if (!clean) {
-      toast.error("Write something first, even one line.");
+      toast.error(t("j.needText"));
       return;
     }
     const entry: Entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, at: new Date().toISOString(), text: clean, mood };
@@ -92,7 +94,7 @@ export default function JournalPage() {
     } catch {
       /* ignore */
     }
-    toast.success("Saved in this browser.");
+    toast.success(t("j.saved"));
   };
 
   const remove = (id: string) => {
@@ -100,14 +102,14 @@ export default function JournalPage() {
     setEntries(next);
     write(next);
     setConfirmId(null);
-    toast.success("Entry deleted.");
+    toast.success(t("j.deleted"));
   };
 
   const countLine = useMemo(() => {
-    if (entries.length === 0) return "Nothing written yet";
-    if (entries.length === 1) return "1 entry on this device";
-    return `${entries.length} entries on this device`;
-  }, [entries.length]);
+    if (entries.length === 0) return t("j.none");
+    if (entries.length === 1) return t("j.one");
+    return `${entries.length} ${t("j.many")}`;
+  }, [entries.length, lang]);
 
   if (!mounted) return null;
 
@@ -115,25 +117,24 @@ export default function JournalPage() {
     <div className="min-h-screen bg-[#f5f8f6] px-4 py-10">
       <div className="mx-auto max-w-3xl space-y-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-800">Private journal</h1>
+          <h1 className="text-3xl font-extrabold text-gray-800">{t("j.title")}</h1>
           <p className="mt-2 text-sm text-gray-600">
-            A place to put the day down in your own words. Nothing here is scored, and nothing is shared.
+            {t("j.sub")}
           </p>
         </div>
 
         <div className="flex items-start gap-3 rounded-2xl border border-[#2f7d6b]/20 bg-[#2f7d6b]/8 p-4 text-sm text-[#1f3a33]">
           <Lock size={16} className="mt-0.5 shrink-0" />
           <p>
-            <span className="font-semibold">Only this device holds it.</span>{" "}
-            Your entries stay in this browser. They are never sent to a server, never shown in your report, and never seen by anyone else.
-            Clearing your data on the profile page deletes them.
+            <span className="font-semibold">{t("j.privacyStrong")}</span>{" "}
+            {t("j.privacy")}
           </p>
         </div>
 
         {/* Composer */}
         <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 sm:p-6">
           <label htmlFor="entry" className="mb-2 block text-sm font-semibold text-[#276a5a]">
-            How was today?
+            {t("j.howWasToday")}
           </label>
           <textarea
             id="entry"
@@ -142,12 +143,12 @@ export default function JournalPage() {
             onChange={(e) => onText(e.target.value)}
             rows={5}
             maxLength={MAX}
-            placeholder="Start anywhere. No one else will read it."
+            placeholder={t("j.placeholder")}
             className="w-full resize-y rounded-xl border bg-white px-4 py-3 text-[15px] leading-relaxed text-gray-800 outline-none focus:border-[#2f7d6b]"
           />
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-gray-500">Mood, if you want to tag it</span>
+            <span className="text-xs font-medium text-gray-500">{t("j.moodHint")}</span>
             {MOODS.map((m) => {
               const active = mood === m.label;
               return (
@@ -161,7 +162,7 @@ export default function JournalPage() {
                     active ? "bg-[#2f7d6b] text-white ring-2 ring-[#2f7d6b]" : "bg-gray-100 text-gray-600 ring-1 ring-black/5 hover:bg-gray-50"
                   }`}
                 >
-                  <span aria-hidden>{m.emoji}</span> {m.label}
+                  <span aria-hidden>{m.emoji}</span> {t(m.key)}
                 </button>
               );
             })}
@@ -174,7 +175,7 @@ export default function JournalPage() {
               data-testid="journal-save"
               className="h-11 rounded-xl bg-[#2f7d6b] px-6 font-semibold text-white hover:bg-[#457a60]"
             >
-              <NotebookPen size={16} className="mr-2" /> Save entry
+              <NotebookPen size={16} className="mr-2" /> {t("j.save")}
             </Button>
           </div>
         </div>
@@ -183,9 +184,9 @@ export default function JournalPage() {
         <div className="space-y-3">
           {entries.length === 0 ? (
             <div data-testid="journal-empty" className="rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-black/5">
-              <p className="text-sm font-semibold text-gray-700">Your journal is empty.</p>
+              <p className="text-sm font-semibold text-gray-700">{t("j.empty")}</p>
               <p className="mt-1 text-sm text-gray-500">
-                One honest line is enough to start. Writing about a hard day tends to make it sit a little easier.
+                {t("j.emptyHint")}
               </p>
             </div>
           ) : (
@@ -196,22 +197,22 @@ export default function JournalPage() {
                     <span className="text-xs font-semibold text-gray-500">{when(e.at)}</span>
                     {e.mood && (
                       <span className="rounded-full bg-[#2f7d6b]/10 px-2 py-0.5 text-xs font-semibold text-[#1f3a33]">
-                        {MOODS.find((m) => m.label === e.mood)?.emoji} {e.mood}
+                        {MOODS.find((m) => m.label === e.mood)?.emoji} {MOODS.find((m) => m.label === e.mood) ? t(MOODS.find((m) => m.label === e.mood)!.key) : e.mood}
                       </span>
                     )}
                   </div>
                   {confirmId === e.id ? (
                     <span className="flex items-center gap-2">
-                      <span className="text-xs font-medium text-red-800">Delete this entry?</span>
+                      <span className="text-xs font-medium text-red-800">{t("j.confirm")}</span>
                       <Button variant="outline" className="h-8 px-3 text-xs" onClick={() => setConfirmId(null)}>
-                        Cancel
+                        {t("j.cancel")}
                       </Button>
                       <Button
                         data-testid="journal-delete-confirm"
                         className="h-8 bg-red-600 px-3 text-xs text-white hover:bg-red-700"
                         onClick={() => remove(e.id)}
                       >
-                        Yes, delete
+                        {t("j.yesDelete")}
                       </Button>
                     </span>
                   ) : (
@@ -219,7 +220,7 @@ export default function JournalPage() {
                       type="button"
                       data-testid="journal-delete"
                       onClick={() => setConfirmId(e.id)}
-                      aria-label="Delete this entry"
+                      aria-label={t("j.delete")}
                       className="rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-700"
                     >
                       <Trash2 size={15} />
@@ -233,7 +234,7 @@ export default function JournalPage() {
         </div>
 
         <p className="pb-4 text-center text-xs text-gray-400">
-          Want to see how this week has been? <Link href="/dashboard" className="font-semibold text-[#2f7d6b] underline underline-offset-4">Open the dashboard</Link>.
+          {t("j.openDashboard")} <Link href="/dashboard" className="font-semibold text-[#2f7d6b] underline underline-offset-4">{t("j.dashboardLink")}</Link>.
         </p>
       </div>
     </div>
