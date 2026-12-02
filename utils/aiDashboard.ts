@@ -1,21 +1,24 @@
-export function getAIDashboardInsight(history: any[]) {
+export function getAIDashboardInsight(history: any[], lang: "en" | "ar" = "en") {
+    const ar = lang === "ar";
     if (!history.length) {
       return {
         mood: "neutral",
-        title: "Start Your Journey",
-        message: "Take your first assessment to understand your mental health.",
+        title: ar ? "ابدأ رحلتك" : "Start Your Journey",
+        message: ar ? "اعمل أول اختبار عشان تفهم صحتك النفسية." : "Take your first assessment to understand your mental health.",
         warning: false,
       };
     }
   
-    const latest = history[history.length - 1];
-    const previous = history[history.length - 2];
+    // History is saved newest first, and the score field is called phq.
+    const scoreOf = (h: any) => Number(h?.phq ?? h?.score ?? 0);
+    const latest = { score: scoreOf(history[0]) };
+    const previous = { score: scoreOf(history[1]) };
   
     if (!previous) {
       return {
         mood: "neutral",
-        title: "Baseline Recorded",
-        message: "We are tracking your mental health baseline.",
+        title: ar ? "سجلنا نقطة البداية" : "Baseline Recorded",
+        message: ar ? "بنيتابع نقطة البداية بتاعتك." : "We are tracking your mental health baseline.",
         warning: false,
       };
     }
@@ -23,8 +26,8 @@ export function getAIDashboardInsight(history: any[]) {
     if (latest.score < previous.score) {
       return {
         mood: "positive",
-        title: "Improving Trend 📈",
-        message: "Your mental health is improving. Keep going!",
+        title: ar ? "فيه تحسن" : "Improving Trend 📈",
+        message: ar ? "حالتك بتتحسن. كمّل!" : "Your mental health is improving. Keep going!",
         warning: false,
       };
     }
@@ -32,16 +35,16 @@ export function getAIDashboardInsight(history: any[]) {
     if (latest.score > previous.score) {
       return {
         mood: "warning",
-        title: "Slight Decline ⚠️",
-        message: "We noticed a small decline. Consider relaxation exercises.",
+        title: ar ? "نزلة بسيطة" : "Slight Decline ⚠️",
+        message: ar ? "لاحظنا نزلة بسيطة. جرّب تمارين الاسترخاء." : "We noticed a small decline. Consider relaxation exercises.",
         warning: true,
       };
     }
   
     return {
       mood: "stable",
-      title: "Stable",
-      message: "No major changes detected.",
+      title: ar ? "ثابت" : "Stable",
+      message: ar ? "مفيش تغيير كبير." : "No major changes detected.",
       warning: false,
     };
   }

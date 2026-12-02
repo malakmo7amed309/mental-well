@@ -105,7 +105,7 @@ export default function Dashboard() {
   // SMART INSIGHT
   useEffect(() => {
     if (history.length > 0) {
-      setAiInsight(getAIDashboardInsight(history));
+      setAiInsight(getAIDashboardInsight(history, lang));
     }
   }, [history]);
 
@@ -138,7 +138,7 @@ export default function Dashboard() {
   const latest = ordered[ordered.length - 1];
   const previous = ordered[ordered.length - 2];
 
-  const insight = getDashboardInsight(scoreOf(latest), scoreOf(previous));
+  const insight = getDashboardInsight(scoreOf(latest), scoreOf(previous), lang);
 
   
 
@@ -147,8 +147,9 @@ export default function Dashboard() {
   const getStatus = (score: number) => {
     if (score <= 4) {
       return {
-        label: "Minimal",
-        message: "You’re doing okay, keep checking in 💙",
+        key: "minimal",
+        label: lang === "ar" ? "بسيط" : "Minimal",
+        message: lang === "ar" ? "انت كويس، كمّل تسجيل حالتك 💙" : "You’re doing okay, keep checking in 💙",
         color: "border-green-500",
         bg: "bg-green-50",
       };
@@ -156,8 +157,9 @@ export default function Dashboard() {
 
     if (score <= 9) {
       return {
-        label: "Mild",
-        message: "You’re improving, small steps matter 🌱",
+        key: "mild",
+        label: lang === "ar" ? "خفيف" : "Mild",
+        message: lang === "ar" ? "بتتحسن، والخطوات الصغيرة بتفرق 🌱" : "You’re improving, small steps matter 🌱",
         color: "border-blue-500",
         bg: "bg-blue-50",
       };
@@ -165,16 +167,18 @@ export default function Dashboard() {
 
     if (score <= 14) {
       return {
-        label: "Moderate",
-        message: "Take care of yourself, you’re not alone 🤍",
+        key: "moderate",
+        label: lang === "ar" ? "متوسط" : "Moderate",
+        message: lang === "ar" ? "خد بالك من نفسك، انت مش لوحدك 🤍" : "Take care of yourself, you’re not alone 🤍",
         color: "border-yellow-500",
         bg: "bg-yellow-50",
       };
     }
 
     return {
-      label: "Severe",
-      message: "You deserve support. Try breathing or talk to someone 🫂",
+      key: "severe",
+      label: lang === "ar" ? "شديد" : "Severe",
+      message: lang === "ar" ? "انت تستاهل دعم. جرّب التنفّس أو اتكلم مع حد 🫂" : "You deserve support. Try breathing or talk to someone 🫂",
       color: "border-red-500",
       bg: "bg-red-50",
     };
@@ -207,8 +211,8 @@ export default function Dashboard() {
     mood: moodValueMap[item.mood] || 3,
   }));
 
-  const moodLine = moodTrendLine(moodChartData.map((d: any) => d.mood));
-  const scoreLine = scoreTrendLine(ordered.map((h: any) => scoreOf(h)));
+  const moodLine = moodTrendLine(moodChartData.map((d: any) => d.mood), lang);
+  const scoreLine = scoreTrendLine(ordered.map((h: any) => scoreOf(h)), lang);
 
   
   const lastMood =
@@ -337,12 +341,12 @@ export default function Dashboard() {
         <h2 className="font-bold">{status.label}</h2>
         <p className="text-sm text-gray-700 mt-1">{status.message}</p>
 
-        {status.label === "Severe" && (
+        {status.key === "severe" && (
           <Link
             href="/breathing"
             className="inline-block mt-3 text-[#276a5a] underline text-sm"
           >
-            Start breathing exercise →
+            {t("d.breathingLink")} →
           </Link>
         )}
       </div>

@@ -45,10 +45,7 @@ export default function LanguageGate() {
       <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl ring-1 ring-black/5 sm:p-9">
         <div className="flex items-center gap-3">
           <Image src="/logo/icon.jpeg" alt="Mental Well logo" width={44} height={44} className="rounded-full object-contain" />
-          <div>
-            <p className="text-lg font-extrabold text-gray-800">Mental Well</p>
-            <p className="text-sm text-gray-500" dir="ltr">منتال ويل</p>
-          </div>
+          <p className="text-lg font-extrabold text-gray-800">Mental Well</p>
         </div>
 
         <h2 className="mt-6 text-2xl font-extrabold leading-snug text-[#1f3a33]" dir="rtl">
@@ -80,9 +77,6 @@ export default function LanguageGate() {
           </button>
         </div>
 
-        <p className="mt-5 text-center text-xs text-gray-400" dir="rtl">
-          تقدر تغيّرها في أي وقت من الشريط اللي فوق.
-        </p>
       </div>
     </div>
   );

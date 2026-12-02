@@ -74,8 +74,8 @@ const DICT = {
   "home.s2.desc": { en: "Get your level with a plain explanation.", ar: "اعرف مستواك بشرح بسيط." },
   "home.s3.title": { en: "Improve", ar: "اتحسّن" },
   "home.s3.desc": { en: "Follow tips, breathe, and track your progress.", ar: "اتبع نصائح، خد نفس عميق، وتابع تقدمك." },
-  "home.disclaimer": { en: "Mental Well is a screening aid, not a medical diagnosis. If you feel unsafe or in crisis, contact local emergency services or a mental health professional right away.", ar: "منتال ويل أداة فحص مبدئي، مش تشخيص طبي. لو حسّيت إنك في خطر أو في أزمة، كلّم الطوارئ أو متخصص صحة نفسية على طول." },
-  "home.rights": { en: "Mental Well © 2026", ar: "منتال ويل © 2026" },
+  "home.disclaimer": { en: "Mental Well is a screening aid, not a medical diagnosis. If you feel unsafe or in crisis, contact local emergency services or a mental health professional right away.", ar: "Mental Well أداة فحص مبدئي، مش تشخيص طبي. لو حسّيت إنك في خطر أو في أزمة، كلّم الطوارئ أو متخصص صحة نفسية على طول." },
+  "home.rights": { en: "Mental Well © 2026", ar: "Mental Well © 2026" },
 
   // journal
   "j.title": { en: "Private journal", ar: "يومياتي الخاصة" },
@@ -230,7 +230,7 @@ const DICT = {
   "p.change": { en: "Change photo", ar: "غيّر الصورة" },
   "p.useInitials": { en: "Use initials", ar: "استخدم الحروف" },
   "p.pickAvatar": { en: "Or pick an avatar", ar: "أو اختار صورة رمزية" },
-  "p.avatarHint": { en: "No photo needed. These are drawn for Mental Well, and one tap saves your choice.", ar: "مش لازم صورة. دي رسومات لمنتال ويل، وبضغطة واحدة تتحفظ." },
+  "p.avatarHint": { en: "No photo needed. These are drawn for Mental Well, and one tap saves your choice.", ar: "مش لازم صورة. دي رسومات Mental Well، وبضغطة واحدة تتحفظ." },
   "p.initials": { en: "Initials", ar: "الحروف" },
   "p.name": { en: "Name", ar: "الاسم" },
   "p.namePh": { en: "Your name", ar: "اسمك" },
@@ -239,12 +239,12 @@ const DICT = {
   "p.save": { en: "Save profile", ar: "احفظ" },
   "p.savedOn": { en: "Saved", ar: "اتحفظ" },
   "p.guestStrong": { en: "Browsing without an account is fine.", ar: "استخدام الموقع من غير حساب عادي." },
-  "p.guestBody": { en: "Everything in Mental Well works without signing in. An account is only useful if you want your name on the report.", ar: "كل حاجة في منتال ويل شغالة من غير تسجيل. الحساب بيفيد بس لو عايز اسمك يظهر في التقرير." },
+  "p.guestBody": { en: "Everything in Mental Well works without signing in. An account is only useful if you want your name on the report.", ar: "كل حاجة في Mental Well شغالة من غير تسجيل. الحساب بيفيد بس لو عايز اسمك يظهر في التقرير." },
   "p.create": { en: "Create one", ar: "اعمل حساب" },
   "p.or": { en: "or", ar: "أو" },
   "p.signIn": { en: "sign in", ar: "سجّل دخول" },
   "p.dataTitle": { en: "Your data on this device", ar: "بياناتك على الجهاز ده" },
-  "p.dataBody": { en: "Mental Well keeps your answers, results, mood check-ins, journal entries, streak and profile picture in this browser only. Clearing deletes all of it from this device and cannot be undone. Your account stays.", ar: "منتال ويل بيحفظ إجاباتك ونتايجك وتسجيل المزاج واليوميات وعدد الأيام والصورة على المتصفح ده بس. المسح بيمسح كل ده من الجهاز ومش هينفع ترجعه. حسابك بيفضل." },
+  "p.dataBody": { en: "Mental Well keeps your answers, results, mood check-ins, journal entries, streak and profile picture in this browser only. Clearing deletes all of it from this device and cannot be undone. Your account stays.", ar: "Mental Well بيحفظ إجاباتك ونتايجك وتسجيل المزاج واليوميات وعدد الأيام والصورة على المتصفح ده بس. المسح بيمسح كل ده من الجهاز ومش هينفع ترجعه. حسابك بيفضل." },
   "p.confirm": { en: "Delete all saved results, check-ins and profile details?", ar: "تمسح كل النتايج والتسجيلات وبيانات الحساب المحفوظة؟" },
   "p.cancel": { en: "Cancel", ar: "إلغاء" },
   "p.yesDelete": { en: "Yes, delete", ar: "أيوه، امسح" },
@@ -257,6 +257,8 @@ const DICT = {
   "p.profileSaved": { en: "Profile saved on this device.", ar: "الحساب اتحفظ على الجهاز ده." },
   "p.badImage": { en: "Please choose an image file.", ar: "اختار صورة." },
   "p.badPhoto": { en: "That photo could not be read. Try a different one.", ar: "الصورة دي مقريتش. جرّب صورة تانية." },
+
+  "d.breathingLink": { en: "Start breathing exercise", ar: "ابدأ تمرين التنفّس" },
 } as const;
 
 export type DictKey = keyof typeof DICT;
