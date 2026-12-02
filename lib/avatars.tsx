@@ -1,5 +1,6 @@
 "use client";
 
+import { renderToStaticMarkup } from "react-dom/server";
 import { initialsOf } from "./auth";
 
 /**
@@ -146,4 +147,36 @@ export function AvatarView({
       {initialsOf(name)}
     </span>
   );
+}
+
+/** A round PNG of the photo or avatar, for the PDF. Resolves null when there is neither. */
+export function avatarToPng(photo?: string, avatarId?: string, name = ""): Promise<string | null> {
+  return new Promise((resolve) => {
+    const size = 256;
+    const finish = (src: string | null, fallbackInitials: boolean) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return resolve(null);
+      ctx.beginPath(); ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+      if (!src) {
+        if (!fallbackInitials) return resolve(null);
+        ctx.fillStyle = "#DCEBDD"; ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#2f6048"; ctx.font = "bold 96px Helvetica, Arial, sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(initialsOf(name), size / 2, size / 2 + 6);
+        return resolve(canvas.toDataURL("image/png"));
+      }
+      const img = new window.Image();
+      img.onload = () => { ctx.drawImage(img, 0, 0, size, size); resolve(canvas.toDataURL("image/png")); };
+      img.onerror = () => resolve(null);
+      img.src = src;
+    };
+    if (photo) return finish(photo, false);
+    if (isAvatarId(avatarId)) {
+      const svg = renderToStaticMarkup(<AvatarArt id={avatarId} />).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" `);
+      return finish("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), false);
+    }
+    return finish(null, !!name);
+  });
 }

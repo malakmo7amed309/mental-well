@@ -17,7 +17,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { apiPost, startSession, getSession } from '@/lib/auth';
+import { apiPost, startSession, getSession, nextPath } from '@/lib/auth';
 import { useEffect, useState } from "react";
 import { Eye, EyeOff, Lock } from 'lucide-react';
 
@@ -34,7 +34,7 @@ useEffect(() => {
     const s = getSession();
     if (s) {
         setAlreadyIn(true);
-        const t = setTimeout(() => Route.replace("/"), 1200);
+        const t = setTimeout(() => Route.replace(nextPath("/")), 1200);
         return () => clearTimeout(t);
     }
 }, [Route])
@@ -59,7 +59,7 @@ const LoginSchema = z.object({
         }
         const s = startSession(data.email ?? data.Email ?? "", r.data, remember);
         toast.success(`Welcome back, ${s.name}`, { position: "top-center" });
-        Route.push("/");
+        Route.push(nextPath("/"));
     };
 
     return (
@@ -71,7 +71,7 @@ const LoginSchema = z.object({
 
         {alreadyIn && (
             <div className='w-full max-w-md rounded-2xl border border-[#518D70]/30 bg-white/90 p-4 text-center text-sm text-[#2f6048] shadow'>
-                You are already signed in. Taking you to the dashboard.
+                You are already signed in. Taking you on.
             </div>
         )}
         <div className='text-center'>
@@ -148,7 +148,7 @@ const LoginSchema = z.object({
 
     <p className='text-sm text-[#42534e]'>
         New here?{' '}
-        <Link href="/register" className='font-semibold text-[#518D70] underline underline-offset-4'>Create an account</Link>
+        <Link href={typeof window !== "undefined" && nextPath("") ? `/register?next=${encodeURIComponent(nextPath("/"))}` : "/register"} className='font-semibold text-[#518D70] underline underline-offset-4'>Create an account</Link>
     </p>
     </div>
 )

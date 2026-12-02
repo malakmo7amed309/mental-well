@@ -176,3 +176,60 @@
     @apply font-sans;
     }
 }
+/* ------------------------------------------------------------------ */
+/* Dark mode                                                           */
+/* One calm palette: deep green-charcoal surfaces, soft warm light     */
+/* text, the same green accent lifted so it keeps its contrast.        */
+/* ------------------------------------------------------------------ */
+.dark { color-scheme: dark; }
+.dark body { background-color: #0e1512; color: #e8f0ea; }
+
+/* surfaces */
+.dark .bg-white { background-color: #16201b !important; }
+.dark .bg-white\/90, .dark .bg-white\/80, .dark .bg-white\/70, .dark .bg-white\/60 { background-color: rgba(22, 32, 27, 0.88) !important; }
+.dark .bg-gray-50 { background-color: #1b2620 !important; }
+.dark .bg-gray-100 { background-color: #22302a !important; }
+.dark .bg-\[\#f5f8f6\] { background-color: #0e1512 !important; }
+.dark .bg-\[\#eef4f0\] { background-color: #22302a !important; }
+.dark .bg-\[\#518D70\]\/8, .dark .bg-\[\#518D70\]\/10, .dark .bg-\[\#518D70\]\/12, .dark .bg-\[\#518D70\]\/15 { background-color: rgba(134, 198, 164, 0.14) !important; }
+
+/* text */
+.dark .text-gray-900, .dark .text-gray-800 { color: #e8f0ea !important; }
+.dark .text-gray-700, .dark .text-gray-600 { color: #c6d5cc !important; }
+.dark .text-gray-500 { color: #a9bab0 !important; }
+.dark .text-gray-400 { color: #93a79b !important; }
+.dark .text-\[\#2f6048\], .dark .text-\[\#3d5a4d\], .dark .text-\[\#42534e\], .dark .text-\[\#5b6b64\] { color: #d3e2d9 !important; }
+.dark .text-\[\#518D70\], .dark .text-\[\#518d70\] { color: #8ccfaa !important; }
+
+/* lines */
+.dark .border, .dark .border-t, .dark .border-b, .dark .border-l, .dark .border-r { border-color: #2c3d34 !important; }
+.dark .ring-black\/5 { --tw-ring-color: rgba(255, 255, 255, 0.08) !important; }
+.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: #2c3d34 !important; }
+
+/* tinted cards keep their meaning, softened for dark */
+.dark .bg-green-50, .dark .bg-green-50\/60 { background-color: rgba(45, 78, 60, 0.55) !important; }
+.dark .text-green-800 { color: #b7e7c9 !important; }
+.dark .bg-red-50 { background-color: #35201d !important; }
+.dark .text-red-800, .dark .text-red-700 { color: #ffc0b5 !important; }
+.dark .border-red-200, .dark .border-red-300 { border-color: #7a3c35 !important; }
+.dark .bg-yellow-50 { background-color: #322a18 !important; }
+
+/* page backgrounds that are gradients */
+.dark [class*="from-green-50"] { background-image: linear-gradient(to bottom right, #0e1512, #122019, #0f1a16) !important; }
+.dark [class*="from-\[\#E6ECE7\]"] { background-image: linear-gradient(to bottom, #0e1512, #16241e, #0b1210) !important; }
+
+/* inputs */
+.dark input, .dark textarea, .dark select {
+  background-color: #1b2620 !important;
+  color: #e8f0ea !important;
+  border-color: #2c3d34 !important;
+}
+.dark input::placeholder, .dark textarea::placeholder { color: #7f9187 !important; }
+
+/* more gradient pages, and the home illustration */
+.dark [class*="via-green-50"], .dark [class*="to-blue-50"] { background-image: linear-gradient(to bottom right, #0e1512, #122019, #0f1a16) !important; }
+.dark img[alt="Mental Well illustration"] { filter: invert(1) brightness(0.9); mix-blend-mode: screen !important; opacity: 0.85; }
+.dark .text-gray-400 { color: #93a69b !important; }
+.dark html, html.dark { background-color: #0e1512; }
+.dark [class*="bg-\[\#fafbfa\]"] { background-color: #1b2620 !important; }
+.dark img[alt="Mental Well illustration"] { filter: invert(1) contrast(1.8) brightness(0.9); }

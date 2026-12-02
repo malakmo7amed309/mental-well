@@ -148,3 +148,12 @@ export function endSession() {
   sessionStorage.removeItem(KEY);
   window.dispatchEvent(new Event("session-change"));
 }
+
+/** A safe in-app path from ?next=, or the fallback. Never an outside address. */
+export function nextPath(fallback = "/"): string {
+  try {
+    const n = new URLSearchParams(window.location.search).get("next");
+    if (n && n.startsWith("/") && !n.startsWith("//")) return n;
+  } catch {}
+  return fallback;
+}

@@ -1,4 +1,5 @@
 import jsPDF from "jspdf";
+import { avatarToPng } from "@/lib/avatars";
 
 type ReportData = {
   phq: number;
@@ -7,6 +8,8 @@ type ReportData = {
   gadLevel: string;
   recommendation: string;
   name?: string;
+  photo?: string;
+  avatarId?: string;
 };
 
 const GREEN: [number, number, number] = [81, 141, 112];
@@ -21,8 +24,9 @@ function levelColor(level: string): [number, number, number] {
   return [190, 60, 60];
 }
 
-export function generateReport(data: ReportData) {
+export async function generateReport(data: ReportData) {
   const doc = new jsPDF();
+  const face = data.name ? await avatarToPng(data.photo, data.avatarId, data.name) : null;
   const W = doc.internal.pageSize.getWidth();
 
   // Header band
@@ -43,10 +47,20 @@ export function generateReport(data: ReportData) {
   let y = 48;
 
   if (data.name) {
+    let tx = 18;
+    if (face) {
+      doc.addImage(face, "PNG", 18, y - 7, 16, 16);
+      tx = 38;
+    }
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(...MUTED);
+    doc.text("Prepared for", tx, y - 1.5);
+    doc.setTextColor(...INK);
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.text(`Prepared for ${data.name}`, 18, y);
-    y += 10;
+    doc.setFontSize(13);
+    doc.text(data.name, tx, y + 5.5);
+    y += face ? 17 : 12;
   } else {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);

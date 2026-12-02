@@ -12,14 +12,11 @@ export default function BreathingPage() {
   const total = minutes * 60;
 
   const [running, setRunning] = useState(true);
-  const [sleepMode, setSleepMode] = useState(false);
   const [voiceOn, setVoiceOn] = useState(false);
 
   const [afterMood, setAfterMood] = useState<string | null>(null);
   const [showMood, setShowMood] = useState(false);
 
-  const [soundOn, setSoundOn] = useState(false);
-  const audioCtx = useRef<AudioContext | null>(null);
 
   const messages = [
     "You are safe right now 🌿",
@@ -30,30 +27,6 @@ export default function BreathingPage() {
   ];
 
   const [msg, setMsg] = useState(messages[0]);
-
-  // A soft two-note chime at each change, only if the visitor turns it on.
-  const chime = (high: boolean) => {
-    if (!soundOn) return;
-    try {
-      const Ctx = window.AudioContext || (window as any).webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx.current) audioCtx.current = new Ctx();
-      const ctx = audioCtx.current;
-      if (ctx.state === "suspended") ctx.resume();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = high ? 392 : 261.6;
-      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 1);
-    } catch {
-      // sound is a nicety; never break the exercise over it
-    }
-  };
 
   // MARK VISIT
   useEffect(() => {
@@ -75,8 +48,6 @@ export default function BreathingPage() {
     const interval = setInterval(() => {
       setPhase((prev) => {
         const next = prev === "Inhale" ? "Exhale" : "Inhale";
-
-        chime(next === "Inhale");
 
         return next;
       });
@@ -140,12 +111,7 @@ export default function BreathingPage() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col items-center justify-center px-6 text-center relative overflow-hidden transition-all duration-700
-      ${
-        sleepMode
-          ? "bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white"
-          : "bg-gradient-to-br from-green-50 via-blue-50 to-purple-50"
-      }`}
+      className="min-h-screen flex flex-col items-center justify-center px-6 text-center relative overflow-hidden transition-all duration-700 bg-gradient-to-br from-green-50 via-blue-50 to-purple-50"
     >
 
       <div className="absolute inset-0 overflow-hidden">
@@ -203,27 +169,6 @@ export default function BreathingPage() {
         ))}
       </div>
 
-      {/* CONTROLS */}
-      <div className="flex flex-wrap justify-center gap-3 mb-5 z-10">
-        <button
-          onClick={() => setSleepMode(!sleepMode)}
-          className={`px-4 py-2 rounded-xl text-sm shadow ${
-            sleepMode ? "bg-white text-black" : "bg-black text-white"
-          }`}
-        >
-          {sleepMode ? "Light Mode☀️ " : "Dark Mode🌙 "}
-        </button>
-        <button
-          onClick={() => setSoundOn(!soundOn)}
-          aria-pressed={soundOn}
-          className={`px-4 py-2 rounded-xl text-sm shadow ${
-            soundOn ? "bg-[#518d70] text-white" : "bg-white text-gray-600"
-          }`}
-        >
-          {soundOn ? "Soft sound on" : "Sound off"}
-        </button>
-      </div>
-
       {/* SESSION */}
       <div className="mb-5 bg-white/70 backdrop-blur-md px-5 py-3 rounded-2xl shadow-md z-10">
       <p className="text-sm font-medium text-gray-400">
@@ -250,7 +195,7 @@ export default function BreathingPage() {
             cx="128"
             cy="128"
             r="120"
-            stroke={sleepMode ? "#444" : "#e5e7eb"}
+            stroke="#e5e7eb"
             strokeWidth="6"
             fill="none"
           />
@@ -258,7 +203,7 @@ export default function BreathingPage() {
             cx="128"
             cy="128"
             r="120"
-            stroke={sleepMode ? "#60a5fa" : "#10b981"}
+            stroke="#10b981"
             strokeWidth="6"
             fill="none"
             strokeDasharray={754}
@@ -282,11 +227,7 @@ export default function BreathingPage() {
             scale: phase === "Inhale" ? 1.25 : 0.95,
           } : { scale: 0.85 }}
           transition={{ duration: running ? 4 : 0.6, ease: [0.45,0,0.55,1] }}
-          className={`w-52 h-52 rounded-full shadow-xl flex items-center justify-center text-xl font-semibold ${
-            sleepMode
-              ? "bg-gradient-to-r from-gray-700 to-gray-900 text-white"
-              : "bg-gradient-to-r from-green-400 to-blue-500 text-white"
-          }`}
+          className="w-52 h-52 rounded-full shadow-xl flex items-center justify-center text-xl font-semibold bg-gradient-to-r from-green-400 to-blue-500 text-white"
         >
           {running ? phase : "Done"}
         </motion.div>
@@ -347,9 +288,9 @@ export default function BreathingPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-8 z-10 bg-white/70 backdrop-blur-md p-5 rounded-2xl shadow-md"
+          className="mt-8 z-10 bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-md ring-1 ring-black/5"
         >
-          <p className="text-sm text-gray-600 mb-3 font-medium">
+          <p className="text-sm text-gray-800 mb-3 font-semibold">
             How do you feel now?
           </p>
 
@@ -371,10 +312,10 @@ export default function BreathingPage() {
                     localStorage.setItem("breathingMoodHistory", JSON.stringify(list.slice(-30)));
                   } catch {}
                 }}
-                className={`px-4 py-2 rounded-xl text-sm shadow transition ${
+                className={`px-4 py-2 rounded-xl text-sm font-semibold shadow transition ${
                   afterMood === m.value
-                    ? "bg-green-500 text-white"
-                    : "bg-white"
+                    ? "bg-green-600 text-white"
+                    : "bg-white text-gray-800 ring-1 ring-black/10"
                 }`}
               >
                 {m.label}

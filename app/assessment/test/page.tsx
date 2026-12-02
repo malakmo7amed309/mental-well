@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { getSession } from "@/lib/auth";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { allQuestions } from "@/data/questions";
@@ -21,6 +23,7 @@ export default function TestPage() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [mounted, setMounted] = useState(false);
   const [error, setError] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -35,10 +38,31 @@ export default function TestPage() {
     } else {
       localStorage.removeItem("answers");
     }
+    setSignedIn(!!getSession());
     setMounted(true);
   }, []);
 
   if (!mounted) return null;
+
+  if (!signedIn) {
+    const next = encodeURIComponent("/assessment/test");
+    return (
+      <div className="grid min-h-[calc(100vh-64px)] place-items-center bg-gradient-to-br from-gray-50 via-green-50 to-blue-50 px-4 py-10">
+        <div className="max-w-md rounded-3xl bg-white/85 p-8 text-center shadow-xl ring-1 ring-black/5">
+          <h1 className="text-xl font-extrabold text-gray-800">Sign in to take the check-in</h1>
+          <p className="mt-2 text-sm text-gray-600">
+            The check-in is saved to your account so your results, your history and your report carry your name.
+            Everything else in Mental Well stays open to you without an account.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href={`/login?next=${next}`} className="rounded-xl bg-[#518D70] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#447a60]">Sign in</Link>
+            <Link href={`/register?next=${next}`} className="rounded-xl border border-[#518D70]/40 bg-white px-6 py-3 font-semibold text-[#518D70] transition hover:bg-gray-50">Create an account</Link>
+          </div>
+          <p className="mt-5 text-xs text-gray-500">You will come straight back here after signing in.</p>
+        </div>
+      </div>
+    );
+  }
 
   const q = allQuestions[current];
   const total = allQuestions.length;

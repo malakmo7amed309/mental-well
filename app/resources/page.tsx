@@ -39,6 +39,20 @@ export default function Resources() {
           source: "Mindful.org",
         },
       ],
+      books: [
+        {
+          title: "The How of Happiness",
+          desc: "Sonja Lyubomirsky, a research psychologist, on what the evidence says actually raises happiness, and the habits that do it.",
+          link: "https://www.penguinrandomhouse.com/books/298918/the-how-of-happiness-by-sonja-lyubomirsky/",
+          source: "Penguin Random House",
+        },
+      ],
+      exercise: {
+        title: "Bedtime meditation",
+        desc: "A short NHS video to settle the body before sleep. Ten minutes, nothing to learn.",
+        link: "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/bedtime-meditation/",
+        source: "NHS",
+      },
       videos: [
         {
           title: "Daily Calm: 10-minute mindfulness meditation",
@@ -65,6 +79,20 @@ export default function Resources() {
           source: "Verywell Mind",
         },
       ],
+      books: [
+        {
+          title: "Feeling Good: The New Mood Therapy",
+          desc: "David D. Burns. The classic self-help book on cognitive behavioural therapy, widely recommended by clinicians.",
+          link: "https://www.harpercollins.com/products/feeling-good-david-d-burns",
+          source: "HarperCollins",
+        },
+      ],
+      exercise: {
+        title: "Vinyasa flow yoga",
+        desc: "A gentle NHS yoga video you can follow at home. Move at your own pace and stop whenever you like.",
+        link: "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/yoga-with-lj/",
+        source: "NHS",
+      },
       videos: [
         {
           title: "Relaxation: breathing techniques",
@@ -91,6 +119,20 @@ export default function Resources() {
           source: "NHS",
         },
       ],
+      books: [
+        {
+          title: "The Anxiety and Phobia Workbook",
+          desc: "Edmund J. Bourne. A practical workbook of exercises for anxiety, panic and worry, used alongside therapy.",
+          link: "https://www.newharbinger.com/9781648485572/the-anxiety-and-phobia-workbook/",
+          source: "New Harbinger",
+        },
+      ],
+      exercise: {
+        title: "Pilates and yoga videos",
+        desc: "NHS exercise videos for stretching and slow movement, including short sessions for when you have little energy.",
+        link: "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/",
+        source: "NHS",
+      },
       videos: [
         {
           title: "How to cope with anxiety: a relaxation technique",
@@ -117,6 +159,20 @@ export default function Resources() {
           source: "WHO",
         },
       ],
+      books: [
+        {
+          title: "Mind Over Mood",
+          desc: "Dennis Greenberger and Christine A. Padesky. A structured CBT workbook for low mood and anxiety, second edition.",
+          link: "https://www.guilford.com/books/Mind-Over-Mood/Greenberger-Padesky/9781462520428",
+          source: "Guilford Press",
+        },
+      ],
+      exercise: {
+        title: "Bedtime meditation",
+        desc: "A short NHS video to settle the body when your mind will not slow down.",
+        link: "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/bedtime-meditation/",
+        source: "NHS",
+      },
       videos: [
         {
           title: "Mental wellbeing audio guides",
@@ -138,7 +194,7 @@ export default function Resources() {
       <div className="bg-white p-6 rounded-2xl shadow">
         <h2 className="text-xl font-bold">{data.title}</h2>
         <p className="mt-2 text-xs text-gray-500">
-          Every resource here comes from a named health source (NHS, WHO, HelpGuide, Mindful.org, Verywell Mind, Calm) and each link was opened and checked. They are reading and listening, not treatment.
+          Every resource here comes from a named health source or publisher (NHS, WHO, HelpGuide, Mindful.org, Verywell Mind, Calm, Penguin Random House, HarperCollins, Guilford Press, New Harbinger) and each link was opened and checked. They are reading and listening, not treatment.
         </p>
       </div>
 
@@ -165,6 +221,40 @@ export default function Resources() {
           ))}
         </div>
       </div>
+
+      {/* BOOKS */}
+      {data.books && data.books.length > 0 && (
+        <div className="bg-white p-6 rounded-2xl shadow">
+          <h3 className="font-bold mb-4">📖 Books</h3>
+          <div className="grid md:grid-cols-2 gap-4">
+            {data.books.map((book: any, i: number) => (
+              <div key={i} className="p-4 rounded-xl bg-gray-50 border">
+                <h4 className="font-semibold">{book.title}</h4>
+                <p className="text-sm text-gray-600 mt-1">{book.desc}</p>
+                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#518D70]">{book.source}</p>
+                <Link href={book.link} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 px-4 py-2 bg-[#518d70] text-white rounded-lg text-sm hover:bg-[#3f6f59] transition">
+                  Book details on {book.source}
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* EXERCISE */}
+      {data.exercise && (
+        <div className="bg-white p-6 rounded-2xl shadow">
+          <h3 className="font-bold mb-4">🧘 Calm movement or relaxation</h3>
+          <div className="p-4 rounded-xl bg-gray-50 border">
+            <h4 className="font-semibold">{data.exercise.title}</h4>
+            <p className="text-sm text-gray-600 mt-1">{data.exercise.desc}</p>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#518D70]">{data.exercise.source}</p>
+            <Link href={data.exercise.link} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 px-4 py-2 bg-[#518d70] text-white rounded-lg text-sm hover:bg-[#3f6f59] transition">
+              Open on {data.exercise.source}
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* VIDEOS */}
       <div className="bg-white p-6 rounded-2xl shadow">

@@ -7,7 +7,8 @@ import confetti from "canvas-confetti";
 import { Download, Phone, Wind, Stethoscope, BookOpen } from "lucide-react";
 
 import { calculatePhq, calculateGad, phqLevel, gadLevel, levelColor, overallIndex, needsCrisisNotice, isComplete } from "@/utils/score";
-import { getInsights } from "@/utils/ailnsights";
+import { getInsights, getLift } from "@/utils/ailnsights";
+import { getProfile } from "@/lib/auth";
 import { generateReport } from "@/utils/generateReport";
 import { getSession } from "@/lib/auth";
 
@@ -95,6 +96,7 @@ export default function ResultPage() {
   const pl = phqLevel(res.phq);
   const gl = gadLevel(res.gad);
   const ins = getInsights(res.phq, res.gad);
+  const lift = getLift(res.phq, res.gad);
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 px-4 py-10">
@@ -129,6 +131,26 @@ export default function ResultPage() {
             <p className="mt-2 text-sm font-medium text-[#2f6048]">{ins.action}</p>
           </motion.div>
 
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="mt-6 rounded-2xl bg-[#518D70]/10 p-5 ring-1 ring-[#518D70]/15" data-testid="lift-card">
+            <h2 className="font-bold text-[#2f6048]">A little something for today</h2>
+            <p className="mt-1 text-sm text-gray-700">{lift.line}</p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#518D70]">Small habits to try</p>
+                <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
+                  {lift.habits.map((h) => <li key={h} className="flex gap-2"><span aria-hidden>•</span><span>{h}</span></li>)}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#518D70]">Ideas to brighten the week</p>
+                <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
+                  {lift.ideas.map((h) => <li key={h} className="flex gap-2"><span aria-hidden>•</span><span>{h}</span></li>)}
+                </ul>
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-gray-500">Gentle ideas, not treatment or medical advice.</p>
+          </motion.div>
+
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             <Link href="/breathing" className="flex items-center gap-2 rounded-xl bg-[#518D70]/10 p-3 text-sm font-semibold text-[#2f6048] transition hover:bg-[#518D70]/20"><Wind size={18} /> Breathing exercise</Link>
             <Link href="/doctors" className="flex items-center gap-2 rounded-xl bg-[#518D70]/10 p-3 text-sm font-semibold text-[#2f6048] transition hover:bg-[#518D70]/20"><Stethoscope size={18} /> Talk to a professional</Link>
@@ -137,7 +159,7 @@ export default function ResultPage() {
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
-              onClick={() => generateReport({ phq: res.phq, gad: res.gad, phqLevel: pl, gadLevel: gl, recommendation: ins.action, name: getSession()?.name })}
+              onClick={() => { const pr = getProfile(); generateReport({ phq: res.phq, gad: res.gad, phqLevel: pl, gadLevel: gl, recommendation: ins.action, name: pr.fullName || getSession()?.name, photo: pr.avatar, avatarId: pr.avatarId }); }}
               className="inline-flex items-center gap-2 rounded-xl bg-[#518D70] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#447a60]"
             >
               <Download size={18} /> Download PDF report

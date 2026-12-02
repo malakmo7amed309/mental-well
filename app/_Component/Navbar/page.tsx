@@ -6,6 +6,7 @@ import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
 import { getSession, endSession, getProfile, type Session } from "@/lib/auth"
 import { AvatarView } from "@/lib/avatars"
+import { ThemeToggle } from "@/lib/theme"
 import { Menu, UserRound, X } from "lucide-react"
 
 const links = [
@@ -95,7 +96,10 @@ export function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">{links.map(item)}</div>
-        <div className="hidden items-center gap-1 md:flex">{authItems}</div>
+        <div className="hidden items-center gap-1 md:flex">
+          <ThemeToggle />
+          {authItems}
+        </div>
 
         <button
           className="rounded-md p-2 hover:bg-white/15 md:hidden"
@@ -111,6 +115,7 @@ export function Navbar() {
         <div className="flex flex-col gap-1 border-t border-white/20 px-4 pb-4 pt-2 md:hidden">
           {links.map(item)}
           <div className="my-1 h-px bg-white/20" />
+          <ThemeToggle className="justify-start" />
           {authItems}
         </div>
       )}
