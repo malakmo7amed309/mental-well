@@ -285,6 +285,23 @@ const DICT = {
 
 
 
+
+  // review page
+  "rv.title": { en: "Review your answers", ar: "راجع إجاباتك" },
+  "rv.hint": { en: "Tap any answer to change it.", ar: "دوس على أي إجابة تغيّرها." },
+  "rv.notAnswered": { en: "Not answered", ar: "مش متجاوب" },
+  "rv.see": { en: "See my results", ar: "شوف نتيجتي" },
+
+  // history page
+  "h.title": { en: "Your history", ar: "تاريخك" },
+  "h.showAll": { en: "Show all", ar: "اعرض الكل" },
+  "h.empty": { en: "No history yet", ar: "لسه مفيش تاريخ" },
+  "h.mood": { en: "Mood", ar: "المزاج" },
+  "h.anxiety": { en: "Anxiety", ar: "القلق" },
+  "h.of": { en: "of", ar: "من" },
+  "h.unknown": { en: "Unknown", ar: "مش معروف" },
+  "h.none": { en: "None", ar: "مفيش" },
+
   // result page
   "r.title": { en: "Your results", ar: "نتيجتك" },
   "r.basedOn": { en: "Based on your answers for the last 2 weeks", ar: "على حسب إجاباتك في الأسبوعين اللي فاتوا" },
