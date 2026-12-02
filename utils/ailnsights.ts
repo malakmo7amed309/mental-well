@@ -69,6 +69,11 @@ export function getSteps(phq: number, gad: number, goal?: string): Step[] {
   const own: Step = (goal && GOAL_STEP[goal]) || { title: "Take one calm minute", text: "A short breathing break is a gentle place to start.", href: "/breathing", cta: "Try the breathing exercise" };
   if (top === "Severe") return [pro, own, recheck];
   if (top === "Moderate") return [own, pro, recheck];
-  if (top === "Mild") return [own, { title: "Learn something helpful", text: "Short, trusted reading and calming videos for how you are feeling.", href: "/resources", cta: "See helpful resources" }, recheck];
+  if (top === "Mild") {
+    const learn = own.href === "/resources"
+      ? { title: "Try a calm minute", text: "A short breathing break you can use when you feel overwhelmed.", href: "/breathing", cta: "Try the breathing exercise" }
+      : { title: "Learn something helpful", text: "Short, trusted reading and calming videos for how you are feeling.", href: "/resources", cta: "See helpful resources" };
+    return [own, learn, recheck];
+  }
   return [own, { title: "Keep what is working", text: "Notice what helps you: sleep, movement, people. Keep doing it.", href: "/resources", cta: "See helpful resources" }, recheck];
 }
