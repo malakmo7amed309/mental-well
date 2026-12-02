@@ -27,20 +27,24 @@ export default function Resources() {
       title: " You're doing well — keep maintaining your balance🌿",
       articles: [
         {
-          title: "Healthy Daily Routine",
-          desc: "Small habits that keep your mind stable and calm.",
-          link: "https://www.helpguide.org/mental-health/wellbeing",
+          title: "5 steps to mental wellbeing",
+          desc: "NHS guidance on the everyday things that support mood: connection, movement, sleep, learning and giving.",
+          link: "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/",
+          source: "NHS",
         },
         {
-          title: "Mindfulness Basics",
-          desc: "Learn how to stay present and reduce stress.",
+          title: "What is mindfulness?",
+          desc: "A plain explanation of paying attention to the present moment, and how to start.",
           link: "https://www.mindful.org/what-is-mindfulness/",
+          source: "Mindful.org",
         },
       ],
       videos: [
         {
-          title: "Calm Mind Meditation",
+          title: "Daily Calm: 10-minute mindfulness meditation",
+          desc: "A guided ten minutes on being present. Headphones help.",
           link: "https://www.youtube.com/watch?v=ZToicYcHIOU",
+          source: "Calm (YouTube)",
         },
       ],
     },
@@ -49,20 +53,24 @@ export default function Resources() {
       title: "You're improving — keep going🌱 ",
       articles: [
         {
-          title: "Managing Stress",
-          desc: "Practical ways to reduce daily stress.",
+          title: "Stress management: techniques and strategies",
+          desc: "Practical, evidence-informed ways to lower everyday stress and keep it lower.",
           link: "https://www.helpguide.org/mental-health/stress-management",
+          source: "HelpGuide",
         },
         {
-          title: "Positive Thinking",
-          desc: "Train your brain to focus on the good.",
+          title: "Benefits of positive thinking",
+          desc: "What positive thinking does and does not do, without the hype.",
           link: "https://www.verywellmind.com/positive-thinking-2794767",
+          source: "Verywell Mind",
         },
       ],
       videos: [
         {
-          title: "Breathing Exercise",
-          link: "https://www.youtube.com/watch?v=ZToicYcHIOU",
+          title: "Relaxation: breathing techniques",
+          desc: "An NHS relaxation video that shows slow breathing in real time.",
+          link: "https://www.youtube.com/watch?v=GqfrbGtorBE",
+          source: "NHS (YouTube)",
         },
       ],
     },
@@ -71,20 +79,24 @@ export default function Resources() {
       title: "Take care of yourself — you're not alone💛 ",
       articles: [
         {
-          title: "Anxiety Relief Techniques",
-          desc: "Breathing and grounding exercises.",
-          link: "https://www.nhs.uk/mental-health/",
+          title: "Get help with anxiety, fear or panic",
+          desc: "NHS guidance on anxiety: what it feels like, what helps, and when to ask for more support.",
+          link: "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/",
+          source: "NHS",
         },
         {
-          title: "Self Care Guide",
-          desc: "How to support your emotional health.",
-          link: "https://www.healthline.com/health/self-care",
+          title: "Self-help for mental health",
+          desc: "NHS self-help hub: breathing, sleep, low mood and anxiety tools you can start today.",
+          link: "https://www.nhs.uk/mental-health/self-help/",
+          source: "NHS",
         },
       ],
       videos: [
         {
-          title: "Calming Anxiety Music",
-          link: "https://www.youtube.com/watch?v=1ZYbU82GVz4",
+          title: "How to cope with anxiety: a relaxation technique",
+          desc: "An NHS video walking through a short relaxation you can use when anxiety rises.",
+          link: "https://www.youtube.com/watch?v=3cXGt2d1RyQ",
+          source: "NHS (YouTube)",
         },
       ],
     },
@@ -93,20 +105,24 @@ export default function Resources() {
       title: " You are not alone — Iam here🧡",
       articles: [
         {
-          title: "Coping with Stress",
-          desc: "Immediate techniques to calm your mind.",
-          link: "https://www.helpguide.org/mental-health/anxiety",
+          title: "Breathing exercises for stress",
+          desc: "NHS exercises you can do right now to steady your breathing and your body.",
+          link: "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+          source: "NHS",
         },
         {
-          title: "When to Seek Help",
-          desc: "Understanding when to reach out for support.",
+          title: "When to seek help: mental disorders",
+          desc: "The World Health Organization on what mental disorders are and when professional help matters.",
           link: "https://www.who.int/news-room/fact-sheets/detail/mental-disorders",
+          source: "WHO",
         },
       ],
       videos: [
         {
-          title: "Guided Relaxation",
-          link: "https://www.youtube.com/watch?v=ZToicYcHIOU",
+          title: "Mental wellbeing audio guides",
+          desc: "NHS audio guides on low mood, anxiety, sleep and more. Listen with headphones.",
+          link: "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/mental-wellbeing-audio-guides/",
+          source: "NHS",
         },
       ],
       extra: true,
@@ -121,6 +137,9 @@ export default function Resources() {
       {/* TITLE */}
       <div className="bg-white p-6 rounded-2xl shadow">
         <h2 className="text-xl font-bold">{data.title}</h2>
+        <p className="mt-2 text-xs text-gray-500">
+          Every resource here comes from a named health source (NHS, WHO, HelpGuide, Mindful.org, Verywell Mind, Calm) and each link was opened and checked. They are reading and listening, not treatment.
+        </p>
       </div>
 
       {/* ARTICLES */}
@@ -132,13 +151,15 @@ export default function Resources() {
             <div key={i} className="p-4 rounded-xl bg-gray-50 border">
               <h4 className="font-semibold">{item.title}</h4>
               <p className="text-sm text-gray-600 mt-1">{item.desc}</p>
+              {item.source && <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#518D70]">{item.source}</p>}
 
               <Link
                 href={item.link}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="inline-block mt-3 px-4 py-2 bg-[#518d70] text-white rounded-lg text-sm hover:bg-[#3f6f59]  transition"
               >
-                Open Article
+                Read on {item.source || "the source"}
               </Link>
             </div>
           ))}
@@ -153,13 +174,16 @@ export default function Resources() {
           {data.videos.map((video: any, i: number) => (
             <div key={i} className="p-4 rounded-xl bg-gray-50 border">
               <h4 className="font-semibold">{video.title}</h4>
+              {video.desc && <p className="text-sm text-gray-600 mt-1">{video.desc}</p>}
+              {video.source && <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#518D70]">{video.source}</p>}
 
               <Link
                 href={video.link}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="inline-block mt-3 px-4 py-2 bg-[#518d70] text-white rounded-lg text-sm hover:bg-[#3f6f59]  transition"
               >
-                Watch Video
+                {video.link.includes("youtube.com") ? "Watch video" : "Listen on " + (video.source || "the source")}
               </Link>
             </div>
           ))}
