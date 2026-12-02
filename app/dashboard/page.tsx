@@ -252,7 +252,8 @@ export default function Dashboard() {
 
     
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-5xl">
 
       {/* TITLE */}
       <motion.h1 className="text-2xl font-bold mb-6">
@@ -261,7 +262,9 @@ export default function Dashboard() {
 
       {/* STREAK */}
       <div className="bg-[#518D701A] p-4 rounded-2xl shadow mb-6">
-        <p className="font-bold"> Streak🔥: {streak} days</p>
+        <p className="font-bold">
+          Streak 🔥: {streak} {streak === 1 ? "day" : "days"}
+        </p>
         <p className="text-sm text-gray-600">
           Keep checking in daily to maintain progress
         </p>
@@ -291,6 +294,20 @@ export default function Dashboard() {
 
 
       {/*  DYNAMIC STATUS CARD */}
+      {safeHistory.length === 0 ? (
+        <div className="p-5 rounded-2xl shadow mb-6 border-l-4 border-[#518D70] bg-white">
+          <h2 className="font-bold">No result yet</h2>
+          <p className="text-sm text-gray-700 mt-1">
+            Take the short check-in and your score, level and history will appear here.
+          </p>
+          <Link
+            href="/assessment"
+            className="inline-block mt-3 text-[#518D70] underline text-sm"
+          >
+            Start the check-in →
+          </Link>
+        </div>
+      ) : (
       <div className={`p-5 rounded-2xl shadow mb-6 border-l-4 ${status.color} ${status.bg}`}>
         <h2 className="font-bold">{status.label}</h2>
         <p className="text-sm text-gray-700 mt-1">{status.message}</p>
@@ -298,14 +315,16 @@ export default function Dashboard() {
         {status.label === "Severe" && (
           <Link
             href="/breathing"
-            className="inline-block mt-3 text-bg-[#518D701A] underline text-sm"
+            className="inline-block mt-3 text-[#518D70] underline text-sm"
           >
             Start breathing exercise →
           </Link>
         )}
       </div>
+      )}
 
       {/* SMART INSIGHT */}
+      {safeHistory.length > 0 && (
       <div className="bg-white p-5 rounded-2xl shadow mb-6">
         <h2 className="font-bold">
           {aiInsight?.title || "Smart insight"}
@@ -314,6 +333,7 @@ export default function Dashboard() {
           {aiInsight?.message || "Keep going💙"}
         </p>
       </div>
+      )}
 
 
 
@@ -370,10 +390,12 @@ export default function Dashboard() {
 
 
       {/* INSIGHT */}
+      {safeHistory.length > 1 && (
       <div className="bg-white p-5 rounded-2xl shadow mb-6">
         <h2> Insight📈</h2>
         <p>{insight}</p>
       </div>
+      )}
 
 
      {/* CHARTS */}
@@ -383,9 +405,12 @@ export default function Dashboard() {
 {/* Anxiety Over Time */}
 <div className="bg-white p-6 rounded-[30px] shadow-md">
   <h2 className="text-xl font-semibold mb-4 text-gray-700">
-    Anxiety Over Time
+    Mood and anxiety over time
   </h2>
 
+  {safeHistory.length === 0 ? (
+    <EmptyChart text="No check-ins yet. Take the assessment and your scores will show up here." />
+  ) : (
   <ResponsiveContainer width="100%" height={280}>
     <AreaChart data={safeHistory}>
       <defs>
@@ -402,7 +427,7 @@ export default function Dashboard() {
         tick={{ fontSize: 12 }}
       />
 
-      <YAxis hide />
+      <YAxis domain={[0, 27]} tick={{ fontSize: 12 }} width={28} />
 
       <Tooltip />
 
@@ -424,6 +449,7 @@ export default function Dashboard() {
       />
     </AreaChart>
   </ResponsiveContainer>
+  )}
 </div>
 
 
@@ -435,7 +461,9 @@ export default function Dashboard() {
     Mood Journey 😊
   </h2>
 
-  {/* CHART (SAME AS ANXIETY - CLEAN) */}
+  {moodChartData.length === 0 ? (
+    <EmptyChart text="No moods logged yet. Use the check-in below to record how you feel today." />
+  ) : (
   <ResponsiveContainer width="100%" height={280}>
     <AreaChart data={moodChartData}>
       <defs>
@@ -447,7 +475,7 @@ export default function Dashboard() {
 
       <CartesianGrid stroke="#f1f5f9" />
       <XAxis dataKey="date" />
-      <YAxis hide />
+      <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} tick={{ fontSize: 12 }} width={28} />
       <Tooltip />
 
       <Area
@@ -459,6 +487,7 @@ export default function Dashboard() {
       />
     </AreaChart>
   </ResponsiveContainer>
+  )}
 
   {/* CARDS ONLY (CLEAN INSIGHT) */}
   <div className="grid grid-cols-2 gap-4 mt-5">
@@ -495,6 +524,14 @@ export default function Dashboard() {
 
 </div>
       <MoodTracker />
+      </div>
+    </div>
+  );
+}
+function EmptyChart({ text }: { text: string }) {
+  return (
+    <div className="flex h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-gray-50/60 px-6 text-center">
+      <p className="text-sm text-gray-500">{text}</p>
     </div>
   );
 }

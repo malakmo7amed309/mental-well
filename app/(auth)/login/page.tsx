@@ -2,20 +2,16 @@
 import React from 'react'
 import {
     Field,
-    FieldContent,
-    FieldDescription,
     FieldError,
     FieldGroup,
     FieldLabel,
-    FieldLegend,
-    FieldSeparator,
     FieldSet,
-    FieldTitle,
   } from "@/components/ui/field"
 
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import  Image  from 'next/image';
+import Image from 'next/image';
+import Link from 'next/link';
 import z from "zod"
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,14 +19,7 @@ import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { apiPost, startSession } from '@/lib/auth';
 import { useState } from "react";
-import  Link  from 'next/link';
-
-
-
-
-
-
-// type FormValues = z.infer< typeof LoginSchema>;
+import { Eye, EyeOff, Lock } from 'lucide-react';
 
 export default function Login() {
 
@@ -39,22 +28,16 @@ const [showPassword, setShowPassword] = useState(false);
 const Route = useRouter()
 
 const LoginSchema = z.object({
-
     email : z.email().nonempty("Email Required"),
-    password : z.string().nonempty("Password Required").regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/ , "Enter Valid Password")
+    password : z.string().nonempty("Password Required")
 })
     const LoginForm = useForm({
         defaultValues:{
-
         email: "",
         password: ""
         },
         resolver:zodResolver(LoginSchema)
     })
-
-
-
-
 
     const handleLogin = async (data: any) => {
         const r = await apiPost("login", data, "The server could not sign you in right now. Please try again in a moment.");
@@ -66,17 +49,20 @@ const LoginSchema = z.object({
         toast.success(`Welcome back, ${s.name}`, { position: "top-center" });
         Route.push("/");
     };
+
     return (
-    <div className='flex min-h-screen items-center justify-center space-y-12 flex-col 
-    bg-gradient-to-b from-[#E6ECE7] via-[#C4CBC5] to-[#7F9B88]'>
-        
-        <Image className='mx-auto mb-6 w-50'
-        src={"/logo/icon.jpeg"}
-        alt="mental well logo"
-        width={100}
-        height={100}/>
-        <h2 className='text-[#518D70] font-extrabold text-3xl' >Sign In</h2>
-        <div className='w-full max-w-md  p-6 shadow-sm border rounded-2xl'>
+    <div className='flex min-h-screen flex-col items-center justify-center gap-6 bg-gradient-to-b from-[#E6ECE7] via-[#C4CBC5] to-[#7F9B88] px-4 py-12'>
+
+        <div className='rounded-[1.75rem] bg-white p-4 shadow-xl ring-1 ring-black/5'>
+            <Image className='h-16 w-16 mix-blend-multiply' src={"/logo/icon.jpeg"} alt="Mental Well logo" width={100} height={100}/>
+        </div>
+
+        <div className='text-center'>
+            <h2 className='text-3xl font-extrabold text-[#518D70]'>Sign In</h2>
+            <p className='mt-2 text-sm text-[#42534e]'>Welcome back. Sign in to see your results.</p>
+        </div>
+
+        <div className='w-full max-w-md rounded-3xl border border-white/70 bg-white/80 p-7 shadow-xl backdrop-blur'>
     <form onSubmit={LoginForm.handleSubmit(handleLogin)}>
     <FieldSet>
     <FieldGroup>
@@ -86,9 +72,8 @@ const LoginSchema = z.object({
     control={LoginForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="email" className='text-[#518D70] font-extrabold'>Enter Your Email</FieldLabel>
-        <Input {...field} id="email" type='email' autoComplete="off"  className='bg-white w-full max-w-md h-12 px-4 rounded-3xl border'/>
-
+        <FieldLabel htmlFor="email" className='font-semibold text-[#518D70]'>Email</FieldLabel>
+        <Input {...field} id="email" type='email' autoComplete="email" className='h-12 w-full rounded-xl border bg-white px-4'/>
         {
             fieldState.invalid && (
                 <FieldError errors={[fieldState.error]}/>
@@ -102,25 +87,13 @@ const LoginSchema = z.object({
     control={LoginForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="password" className='text-[#518D70] font-extrabold '>Enter Your Password</FieldLabel>
-        <div className="relative w-full max-w-md mb-4">
-  <i className="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2"></i>
-
-  <Input
-    {...field}
-    id="password"
-    type={showPassword ? "text" : "password"}
-    autoComplete="off"
-    className="bg-white w-full max-w-md h-12 px-4 rounded-3xl border pl-10 pr-10"
-  />
-
-<i
-  className={`fa-solid ${
-    showPassword ? "fa-eye-slash" : "fa-eye"
-  } absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer`}
-  onClick={() => setShowPassword(!showPassword)}
-></i>
-
+        <FieldLabel htmlFor="password" className='font-semibold text-[#518D70]'>Password</FieldLabel>
+        <div className="relative w-full">
+        <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#518D70]/70"/>
+        <Input {...field} id="password" type={showPassword ? "text" : "password"} autoComplete="current-password" className='h-12 w-full rounded-xl border bg-white pl-10 pr-11' />
+        <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#518D70]/70 transition hover:text-[#518D70]">
+            {showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}
+        </button>
         </div>
         {
             fieldState.invalid && (
@@ -129,25 +102,24 @@ const LoginSchema = z.object({
         }
     </Field>
     )}
-    
     />
-    
 </FieldGroup>
 </FieldSet>
-<Link href="/forgetpassword" className='m-3 text-[#42534e] font-extrabold '>Forget Password</Link>
+    <div className='mb-1 mt-3 text-right'>
+        <Link href="/forgetpassword" className='text-sm font-semibold text-[#42534e] underline underline-offset-4'>Forgot password?</Link>
+    </div>
     <Field orientation="vertical">
-        <Button type='submit' className='mt-4 bg-[#518D70] font-width w-full max-w-md h-12 px-4 rounded-xl border '>
+        <Button type='submit' className='mt-1 h-12 w-full rounded-xl border border-[#518D70] bg-[#518D70] px-4 font-semibold text-white transition hover:bg-[#457a60]'>
         Sign In
         </Button>
     </Field>
     </form>
-
-
-
-
-
     </div>
+
+    <p className='text-sm text-[#42534e]'>
+        New here?{' '}
+        <Link href="/register" className='font-semibold text-[#518D70] underline underline-offset-4'>Create an account</Link>
+    </p>
     </div>
-    
 )
 }

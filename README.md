@@ -2,6 +2,8 @@
 
 A mental wellbeing web app with a standard depression and anxiety self-check (PHQ-9 and GAD-7), clear results, a PDF report, breathing exercises, a mood dashboard, a guided support chat and a doctors directory. Graduation project by Malak Mohamed.
 
+**Live demo:** https://mental-well.pages.dev
+
 > Mental Well is a screening aid. It is not a medical diagnosis and does not replace a professional. If you feel unsafe, call ambulance 123 or the Egyptian Ministry of Health mental health hotline 16328.
 
 ![Home](docs/home.png)
