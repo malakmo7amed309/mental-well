@@ -29,6 +29,9 @@ export default function RootLayout({
       <body className={Encode_SansFont.className}>
       <Navbar />
         {children}
+        <footer className="border-t border-black/5 bg-white/60 px-4 py-4 text-center text-xs text-gray-600">
+          Need to talk to someone now? Mental health hotline in Egypt: <a href="tel:16328" className="font-semibold text-[#2f6048] underline">16328</a>. Emergency: <a href="tel:123" className="font-semibold text-[#2f6048] underline">123</a>.
+        </footer>
         <Toaster richColors position="top-center" />
       </body>
     </html>
