@@ -52,7 +52,7 @@ export function getLift(phq: number, gad: number) {
   return LIFT[top];
 }
 
-export type Step = { title: string; text: string; href: string; cta: string };
+export type Step = { title: string; text: string; href: string; cta: string; extra?: { href: string; cta: string } };
 
 const GOAL_STEP: Record<string, Step> = {
   sleep: { title: "Wind down tonight", text: "Pick one bedtime and keep it for three nights, with screens away for the last half hour.", href: "/breathing", cta: "Try the breathing exercise" },
@@ -65,7 +65,7 @@ export function getSteps(phq: number, gad: number, goal?: string): Step[] {
   const worst = ["Minimal", "Mild", "Moderate", "Severe"];
   const top = worst[Math.max(worst.indexOf(phqLevel(phq)), worst.indexOf(gadLevel(gad)))];
   const recheck: Step = { title: "Check in again in two weeks", text: "One result is a snapshot. Two or three show a trend.", href: "/assessment", cta: "Plan my next check-in" };
-  const pro: Step = { title: "Talk to someone", text: top === "Severe" ? "Please reach out to a mental health professional soon. You do not have to handle this alone." : "A counselor or doctor can help you make sense of these results.", href: "/doctors", cta: "See the doctors" };
+  const pro: Step = { title: "Talk to someone", text: top === "Severe" ? "Please reach out to a mental health professional soon. You do not have to handle this alone." : "A counselor or doctor can help you make sense of these results.", href: "/support", cta: "Chat with the support guide" };
   const own: Step = (goal && GOAL_STEP[goal]) || { title: "Take one calm minute", text: "A short breathing break is a gentle place to start.", href: "/breathing", cta: "Try the breathing exercise" };
   if (top === "Severe") return [pro, own, recheck];
   if (top === "Moderate") return [own, pro, recheck];

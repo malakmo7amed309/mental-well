@@ -585,8 +585,8 @@ export default function Dashboard() {
 <br></br>
 
 </div>
-      <div className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5" data-testid="journal-card">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-6 mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5" data-testid="journal-card">
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-700">
               <Lock size={16} /> {t("d.journalTitle")}
@@ -597,13 +597,15 @@ export default function Dashboard() {
                 : t("d.journalEmpty")}
             </p>
           </div>
-          <Link href="/journal" className="rounded-xl bg-[#2f7d6b] px-5 py-2 text-sm font-semibold text-white hover:bg-[#457a60]">
+          <Link href="/journal" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#2f7d6b] px-5 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#457a60]">
             {journalCount > 0 ? t("d.journalOpen") : t("d.journalWrite")}
           </Link>
         </div>
       </div>
 
-      <MoodTracker />
+      <div className="mt-6">
+        <MoodTracker />
+      </div>
       </div>
     </div>
   );

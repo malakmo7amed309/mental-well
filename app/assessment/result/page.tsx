@@ -148,7 +148,7 @@ export default function ResultPage() {
                   <span className="grid h-7 w-7 place-items-center rounded-full bg-[#2f7d6b] text-sm font-bold text-white" aria-hidden>{i + 1}</span>
                   <h3 className="mt-2 font-semibold text-gray-800">{st.title}</h3>
                   <p className="mt-1 flex-1 text-sm text-gray-600">{st.text}</p>
-                  <Link href={st.href} className="mt-3 text-sm font-semibold text-[#276a5a] underline underline-offset-2">{st.cta}</Link>
+                  <Link href={st.href} data-testid="step-link" className="mt-3 inline-flex text-sm font-semibold text-[#276a5a] underline underline-offset-2">{st.cta}</Link>
                 </li>
               ))}
             </ol>
