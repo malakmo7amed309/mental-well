@@ -3,6 +3,7 @@ import { Encode_Sans, Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Navbar } from "./_Component/Navbar/page";
 import { Toaster } from "@/components/ui/sonner";
+import { Providers } from "@/components/Providers";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -28,9 +29,9 @@ export default function RootLayout({
       </head>
       <body className={Encode_SansFont.className}>
       <Navbar />
-        {children}
+        <Providers>{children}</Providers>
         <footer className="border-t border-black/5 bg-white/60 px-4 py-4 text-center text-xs text-gray-600">
-          Need to talk to someone now? Mental health hotline in Egypt: <a href="tel:16328" className="font-semibold text-[#2f6048] underline">16328</a>. Emergency: <a href="tel:123" className="font-semibold text-[#2f6048] underline">123</a>.
+          Need to talk to someone now? Mental health hotline in Egypt: <a href="tel:16328" className="font-semibold text-[#1f3a33] underline">16328</a>. Emergency: <a href="tel:123" className="font-semibold text-[#1f3a33] underline">123</a>.
         </footer>
         <Toaster richColors position="top-center" />
       </body>

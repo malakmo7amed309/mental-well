@@ -35,7 +35,7 @@ export default function ReviewPage() {
               className={`w-full rounded-xl border p-4 text-left transition hover:shadow ${answers[q.id] ? "border-gray-200 bg-white" : "border-red-400 bg-red-50"}`}
             >
               <p className="text-sm font-semibold text-gray-800">{index + 1}. {q.question}</p>
-              <p className={`mt-1 text-sm ${answers[q.id] ? "text-[#518D70]" : "text-red-500"}`}>{answers[q.id] || "Not answered"}</p>
+              <p className={`mt-1 text-sm ${answers[q.id] ? "text-[#276a5a]" : "text-red-500"}`}>{answers[q.id] || "Not answered"}</p>
             </motion.button>
           ))}
         </div>
@@ -43,7 +43,7 @@ export default function ReviewPage() {
         <button
           onClick={() => allAnswered && router.push("/assessment/result")}
           disabled={!allAnswered}
-          className="mt-8 w-full rounded-xl bg-[#518D70] p-3.5 font-semibold text-white shadow transition hover:bg-[#447a60] disabled:cursor-not-allowed disabled:bg-gray-400"
+          className="mt-8 w-full rounded-xl bg-[#2f7d6b] p-3.5 font-semibold text-white shadow transition hover:bg-[#276a5a] disabled:cursor-not-allowed disabled:bg-gray-400"
         >
           See my results
         </button>

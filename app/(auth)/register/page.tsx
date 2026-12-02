@@ -65,7 +65,7 @@ const RegisterSchema = z.object({
         </div>
 
         <div className='text-center'>
-            <h2 className='text-3xl font-extrabold text-[#518D70]'>Sign Up</h2>
+            <h2 className='text-3xl font-extrabold text-[#276a5a]'>Sign Up</h2>
             <p className='mt-2 text-sm text-[#42534e]'>Create an account to put your name on your reports.</p>
         </div>
 
@@ -78,7 +78,7 @@ const RegisterSchema = z.object({
         control={RegisterForm.control}
         render={({field , fieldState}) => (
         <Field>
-        <FieldLabel htmlFor="full name" className='font-semibold text-[#518D70]'>Full name</FieldLabel>
+        <FieldLabel htmlFor="full name" className='font-semibold text-[#276a5a]'>Full name</FieldLabel>
         <Input {...field} id="full name" type='text' autoComplete="name" className='h-12 w-full rounded-xl border bg-white px-4'/>
         {
             fieldState.invalid && (
@@ -93,7 +93,7 @@ const RegisterSchema = z.object({
     control={RegisterForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="email" className='font-semibold text-[#518D70]'>Email</FieldLabel>
+        <FieldLabel htmlFor="email" className='font-semibold text-[#276a5a]'>Email</FieldLabel>
         <Input {...field} id="email" type='email' autoComplete="email" className='h-12 w-full rounded-xl border bg-white px-4'/>
         {
             fieldState.invalid && (
@@ -108,11 +108,11 @@ const RegisterSchema = z.object({
     control={RegisterForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="password" className='font-semibold text-[#518D70]'>Password</FieldLabel>
+        <FieldLabel htmlFor="password" className='font-semibold text-[#276a5a]'>Password</FieldLabel>
         <div className="relative w-full">
-        <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#518D70]/70"/>
+        <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#276a5a]/70"/>
         <Input {...field} id="password" type={showPassword ? "text" : "password"} autoComplete="new-password" className='h-12 w-full rounded-xl border bg-white pl-10 pr-11' />
-        <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#518D70]/70 transition hover:text-[#518D70]">
+        <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#276a5a]/70 transition hover:text-[#276a5a]">
             {showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}
         </button>
         </div>
@@ -128,7 +128,7 @@ const RegisterSchema = z.object({
 </FieldGroup>
 </FieldSet>
     <Field orientation="vertical">
-        <Button type='submit' className='mt-4 h-12 w-full rounded-xl border border-[#518D70] bg-[#518D70] px-4 font-semibold text-white transition hover:bg-[#457a60]'>
+        <Button type='submit' className='mt-4 h-12 w-full rounded-xl border border-[#2f7d6b] bg-[#2f7d6b] px-4 font-semibold text-white transition hover:bg-[#457a60]'>
         Sign Up
         </Button>
     </Field>
@@ -137,7 +137,7 @@ const RegisterSchema = z.object({
 
     <p className='text-sm text-[#42534e]'>
         Already have an account?{' '}
-        <Link href="/login" className='font-semibold text-[#518D70] underline underline-offset-4'>Sign in</Link>
+        <Link href="/login" className='font-semibold text-[#276a5a] underline underline-offset-4'>Sign in</Link>
     </p>
     </div>
 )

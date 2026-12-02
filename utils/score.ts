@@ -26,7 +26,7 @@ export const gadLevel = (s: number) =>
   s <= 4 ? "Minimal" : s <= 9 ? "Mild" : s <= 14 ? "Moderate" : "Severe";
 
 export const levelColor = (level: string) =>
-  ({ Minimal: "#22c55e", Mild: "#3b82f6", Moderate: "#f59e0b", Severe: "#ef4444" } as Record<string, string>)[level] ?? "#518D70";
+  ({ Minimal: "#1f7a4d", Mild: "#2b64b0", Moderate: "#a8520a", Severe: "#b42318" } as Record<string, string>)[level] ?? "#2f7d6b";
 
 // 0 to 100 combined severity of both questionnaires (not a clinical risk probability)
 export const overallIndex = (phq: number, gad: number) =>

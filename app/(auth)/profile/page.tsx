@@ -138,15 +138,15 @@ export default function ProfilePage() {
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
             <div className="shrink-0" data-testid="profile-preview">
               {avatar ? (
-                <img src={avatar} alt="Your profile photo" className="h-24 w-24 rounded-full object-cover ring-4 ring-[#518D70]/15" />
+                <img src={avatar} alt="Your profile photo" className="h-24 w-24 rounded-full object-cover ring-4 ring-[#2f7d6b]/15" />
               ) : isAvatarId(avatarId) ? (
-                <AvatarArt id={avatarId} className="h-24 w-24 rounded-full ring-4 ring-[#518D70]/10" />
+                <AvatarArt id={avatarId} className="h-24 w-24 rounded-full ring-4 ring-[#2f7d6b]/10" />
               ) : displayName && displayName !== 'Guest' ? (
-                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#518D70]/12 text-2xl font-bold text-[#2f6048] ring-4 ring-[#518D70]/10">
+                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#2f7d6b]/12 text-2xl font-bold text-[#1f3a33] ring-4 ring-[#2f7d6b]/10">
                   {initialsOf(displayName)}
                 </div>
               ) : (
-                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#518D70]/12 text-[#2f6048] ring-4 ring-[#518D70]/10">
+                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#2f7d6b]/12 text-[#1f3a33] ring-4 ring-[#2f7d6b]/10">
                   <UserRound size={34} />
                 </div>
               )}
@@ -173,7 +173,7 @@ export default function ProfilePage() {
 
           {/* Avatar picker */}
           <div className="mt-7">
-            <p className="text-sm font-semibold text-[#518D70]">Or pick an avatar</p>
+            <p className="text-sm font-semibold text-[#276a5a]">Or pick an avatar</p>
             <p className="mt-1 text-xs text-gray-400">No photo needed. These are drawn for Mental Well, and one tap saves your choice.</p>
             <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-5">
               {AVATARS.map((a) => {
@@ -186,12 +186,12 @@ export default function ProfilePage() {
                     aria-pressed={active}
                     aria-label={`${a.label} avatar`}
                     title={a.label}
-                    className={`relative flex flex-col items-center gap-1 rounded-xl p-2 transition ${active ? 'bg-[#518D70]/10 ring-2 ring-[#518D70]' : 'hover:bg-gray-50 ring-1 ring-black/5'}`}
+                    className={`relative flex flex-col items-center gap-1 rounded-xl p-2 transition ${active ? 'bg-[#2f7d6b]/10 ring-2 ring-[#2f7d6b]' : 'hover:bg-gray-50 ring-1 ring-black/5'}`}
                   >
                     <AvatarArt id={a.id} className="h-12 w-12 rounded-full" />
                     <span className="text-[11px] font-medium text-gray-500">{a.label}</span>
                     {active && (
-                      <span className="absolute right-1 top-1 grid h-4 w-4 place-items-center rounded-full bg-[#518D70] text-white">
+                      <span className="absolute right-1 top-1 grid h-4 w-4 place-items-center rounded-full bg-[#2f7d6b] text-white">
                         <Check size={10} strokeWidth={3} />
                       </span>
                     )}
@@ -204,9 +204,9 @@ export default function ProfilePage() {
                 aria-pressed={!hasFace}
                 aria-label="Initials avatar"
                 title="Initials"
-                className={`relative flex flex-col items-center gap-1 rounded-xl p-2 transition ${!hasFace ? 'bg-[#518D70]/10 ring-2 ring-[#518D70]' : 'hover:bg-gray-50 ring-1 ring-black/5'}`}
+                className={`relative flex flex-col items-center gap-1 rounded-xl p-2 transition ${!hasFace ? 'bg-[#2f7d6b]/10 ring-2 ring-[#2f7d6b]' : 'hover:bg-gray-50 ring-1 ring-black/5'}`}
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#518D70]/12 text-sm font-bold text-[#2f6048]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2f7d6b]/12 text-sm font-bold text-[#1f3a33]">
                   {initialsOf(displayName === 'Guest' ? 'Mental Well' : displayName)}
                 </span>
                 <span className="text-[11px] font-medium text-gray-500">Initials</span>
@@ -216,32 +216,32 @@ export default function ProfilePage() {
 
           <div className="mt-6 space-y-4">
             <div>
-              <label htmlFor="fullName" className="mb-1 block text-sm font-semibold text-[#518D70]">Name</label>
+              <label htmlFor="fullName" className="mb-1 block text-sm font-semibold text-[#276a5a]">Name</label>
               <input
                 id="fullName"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="h-12 w-full rounded-xl border bg-white px-4 text-gray-800 outline-none focus:border-[#518D70]"
+                className="h-12 w-full rounded-xl border bg-white px-4 text-gray-800 outline-none focus:border-[#2f7d6b]"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="mb-1 block text-sm font-semibold text-[#518D70]">Email</label>
+              <label htmlFor="email" className="mb-1 block text-sm font-semibold text-[#276a5a]">Email</label>
               <input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="h-12 w-full rounded-xl border bg-white px-4 text-gray-800 outline-none focus:border-[#518D70]"
+                className="h-12 w-full rounded-xl border bg-white px-4 text-gray-800 outline-none focus:border-[#2f7d6b]"
               />
               <p className="mt-1 text-xs text-gray-400">Only shown on this page. Nothing is sent anywhere.</p>
             </div>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Button type="submit" disabled={busy} className="h-11 rounded-xl bg-[#518D70] px-6 font-semibold text-white hover:bg-[#457a60]">
+            <Button type="submit" disabled={busy} className="h-11 rounded-xl bg-[#2f7d6b] px-6 font-semibold text-white hover:bg-[#457a60]">
               Save profile
             </Button>
             {profile.savedAt && <span className="text-xs text-gray-400">Saved {new Date(profile.savedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>}
@@ -249,7 +249,7 @@ export default function ProfilePage() {
         </form>
 
         {!session && (
-          <div className="rounded-2xl border border-[#518D70]/20 bg-[#518D70]/8 p-5 text-sm text-[#2f6048]">
+          <div className="rounded-2xl border border-[#2f7d6b]/20 bg-[#2f7d6b]/8 p-5 text-sm text-[#1f3a33]">
             <p className="font-semibold">Browsing without an account is fine.</p>
             <p className="mt-1 text-[#3d5a4d]">
               Everything in Mental Well works without signing in. An account is only useful if you want your name on the report.

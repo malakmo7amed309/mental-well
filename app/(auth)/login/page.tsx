@@ -70,12 +70,12 @@ const LoginSchema = z.object({
         </div>
 
         {alreadyIn && (
-            <div className='w-full max-w-md rounded-2xl border border-[#518D70]/30 bg-white/90 p-4 text-center text-sm text-[#2f6048] shadow'>
+            <div className='w-full max-w-md rounded-2xl border border-[#2f7d6b]/30 bg-white/90 p-4 text-center text-sm text-[#1f3a33] shadow'>
                 You are already signed in. Taking you on.
             </div>
         )}
         <div className='text-center'>
-            <h2 className='text-3xl font-extrabold text-[#518D70]'>Sign In</h2>
+            <h2 className='text-3xl font-extrabold text-[#276a5a]'>Sign In</h2>
             <p className='mt-2 text-sm text-[#42534e]'>Welcome back. Signing in puts your name on your reports.</p>
         </div>
 
@@ -89,7 +89,7 @@ const LoginSchema = z.object({
     control={LoginForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="email" className='font-semibold text-[#518D70]'>Email</FieldLabel>
+        <FieldLabel htmlFor="email" className='font-semibold text-[#276a5a]'>Email</FieldLabel>
         <Input {...field} id="email" type='email' autoComplete="email" className='h-12 w-full rounded-xl border bg-white px-4'/>
         {
             fieldState.invalid && (
@@ -104,11 +104,11 @@ const LoginSchema = z.object({
     control={LoginForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="password" className='font-semibold text-[#518D70]'>Password</FieldLabel>
+        <FieldLabel htmlFor="password" className='font-semibold text-[#276a5a]'>Password</FieldLabel>
         <div className="relative w-full">
-        <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#518D70]/70"/>
+        <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#276a5a]/70"/>
         <Input {...field} id="password" type={showPassword ? "text" : "password"} autoComplete="current-password" className='h-12 w-full rounded-xl border bg-white pl-10 pr-11' />
-        <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#518D70]/70 transition hover:text-[#518D70]">
+        <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#276a5a]/70 transition hover:text-[#276a5a]">
             {showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}
         </button>
         </div>
@@ -122,13 +122,13 @@ const LoginSchema = z.object({
     />
 </FieldGroup>
 </FieldSet>
-    <label htmlFor="remember" className='mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-[#518D70]/25 bg-white/70 p-3'>
+    <label htmlFor="remember" className='mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-[#2f7d6b]/25 bg-white/70 p-3'>
         <input
             id="remember"
             type="checkbox"
             checked={remember}
             onChange={(e) => setRemember(e.target.checked)}
-            className='mt-0.5 h-4 w-4 shrink-0 rounded border-[#518D70] accent-[#518D70]'
+            className='mt-0.5 h-4 w-4 shrink-0 rounded border-[#2f7d6b] accent-[#2f7d6b]'
         />
         <span>
             <span className='block text-sm font-semibold text-[#42534e]'>Keep me signed in</span>
@@ -139,7 +139,7 @@ const LoginSchema = z.object({
         <Link href="/forgetpassword" className='text-sm font-semibold text-[#42534e] underline underline-offset-4'>Forgot password?</Link>
     </div>
     <Field orientation="vertical">
-        <Button type='submit' className='mt-1 h-12 w-full rounded-xl border border-[#518D70] bg-[#518D70] px-4 font-semibold text-white transition hover:bg-[#457a60]'>
+        <Button type='submit' className='mt-1 h-12 w-full rounded-xl border border-[#2f7d6b] bg-[#2f7d6b] px-4 font-semibold text-white transition hover:bg-[#457a60]'>
         Sign In
         </Button>
     </Field>
@@ -148,7 +148,7 @@ const LoginSchema = z.object({
 
     <p className='text-sm text-[#42534e]'>
         New here?{' '}
-        <Link href={typeof window !== "undefined" && nextPath("") ? `/register?next=${encodeURIComponent(nextPath("/"))}` : "/register"} className='font-semibold text-[#518D70] underline underline-offset-4'>Create an account</Link>
+        <Link href={typeof window !== "undefined" && nextPath("") ? `/register?next=${encodeURIComponent(nextPath("/"))}` : "/register"} className='font-semibold text-[#276a5a] underline underline-offset-4'>Create an account</Link>
     </p>
     </div>
 )

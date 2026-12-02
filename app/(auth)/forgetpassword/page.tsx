@@ -42,7 +42,7 @@ const ForgetPasswordScheme = z.object({
         </div>
 
         <div className='max-w-md text-center'>
-            <h2 className='text-3xl font-extrabold text-[#518D70]'>Forgot password</h2>
+            <h2 className='text-3xl font-extrabold text-[#276a5a]'>Forgot password</h2>
             <p className='mt-2 text-sm text-[#42534e]'>Enter your email and we will help you get back in.</p>
         </div>
 
@@ -55,7 +55,7 @@ const ForgetPasswordScheme = z.object({
     control={ForgetPassForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="email" className='font-semibold text-[#518D70]'>Email</FieldLabel>
+        <FieldLabel htmlFor="email" className='font-semibold text-[#276a5a]'>Email</FieldLabel>
         <Input {...field} id="email" type='email' autoComplete="email" className='h-12 w-full rounded-xl border bg-white px-4'/>
         {
             fieldState.invalid && (
@@ -68,7 +68,7 @@ const ForgetPasswordScheme = z.object({
 </FieldGroup>
 </FieldSet>
     <Field orientation="vertical">
-        <Button type='submit' className='mt-4 h-12 w-full rounded-xl border border-[#518D70] bg-[#518D70] px-4 font-semibold text-white transition hover:bg-[#457a60]'>
+        <Button type='submit' className='mt-4 h-12 w-full rounded-xl border border-[#2f7d6b] bg-[#2f7d6b] px-4 font-semibold text-white transition hover:bg-[#457a60]'>
         Send reset link
         </Button>
     </Field>
@@ -76,7 +76,7 @@ const ForgetPasswordScheme = z.object({
     </div>
 
     <p className='text-sm text-[#42534e]'>
-        <Link href="/login" className='font-semibold text-[#518D70] underline underline-offset-4'>Back to sign in</Link>
+        <Link href="/login" className='font-semibold text-[#276a5a] underline underline-offset-4'>Back to sign in</Link>
     </p>
     </div>
 )

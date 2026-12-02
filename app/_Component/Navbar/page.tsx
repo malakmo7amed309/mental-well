@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/lib/theme"
 import { Menu, UserRound, X } from "lucide-react"
 
 const links = [
-  { path: "/assessment/test", label: "Assessment" },
+  { path: "/assessment", label: "Assessment" },
   { path: "/dashboard", label: "Dashboard" },
   { path: "/doctors", label: "Doctors" },
   { path: "/resources", label: "Resources" },
@@ -50,7 +50,7 @@ export function Navbar() {
   }
 
   const item = (l: { path: string; label: string }) => {
-    const active = pathname === l.path
+    const active = pathname === l.path || (l.path === "/assessment" && (pathname === "/assessment/test" || pathname === "/assessment/review"))
     return (
       <Link
         key={l.path}
@@ -88,7 +88,7 @@ export function Navbar() {
   )
 
   return (
-    <header className="sticky top-0 z-50 bg-[#518D70] text-white shadow-lg">
+    <header className="sticky top-0 z-50 bg-[#2f7d6b] text-white shadow-lg">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <Image src="/logo/icon.jpeg" alt="Mental Well logo" width={36} height={36} className="rounded-full bg-white object-contain p-0.5" />

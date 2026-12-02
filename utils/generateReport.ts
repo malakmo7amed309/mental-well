@@ -12,16 +12,16 @@ type ReportData = {
   avatarId?: string;
 };
 
-const GREEN: [number, number, number] = [81, 141, 112];
+const GREEN: [number, number, number] = [47, 125, 107];
 const INK: [number, number, number] = [31, 41, 55];
 const MUTED: [number, number, number] = [107, 114, 128];
 
 function levelColor(level: string): [number, number, number] {
   const l = level.toLowerCase();
-  if (l.includes("minimal")) return [34, 139, 94];
-  if (l.includes("mild")) return [59, 108, 190];
-  if (l.includes("moderate")) return [196, 138, 22];
-  return [190, 60, 60];
+  if (l.includes("minimal")) return [31, 122, 77];
+  if (l.includes("mild")) return [43, 100, 176];
+  if (l.includes("moderate")) return [168, 82, 10];
+  return [180, 35, 24];
 }
 
 export async function generateReport(data: ReportData) {

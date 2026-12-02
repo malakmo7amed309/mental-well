@@ -55,8 +55,8 @@ export default function TestPage() {
             Everything else in Mental Well stays open to you without an account.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href={`/login?next=${next}`} className="rounded-xl bg-[#518D70] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#447a60]">Sign in</Link>
-            <Link href={`/register?next=${next}`} className="rounded-xl border border-[#518D70]/40 bg-white px-6 py-3 font-semibold text-[#518D70] transition hover:bg-gray-50">Create an account</Link>
+            <Link href={`/login?next=${next}`} className="rounded-xl bg-[#2f7d6b] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#276a5a]">Sign in</Link>
+            <Link href={`/register?next=${next}`} className="rounded-xl border border-[#2f7d6b]/40 bg-white px-6 py-3 font-semibold text-[#276a5a] transition hover:bg-gray-50">Create an account</Link>
           </div>
           <p className="mt-5 text-xs text-gray-500">You will come straight back here after signing in.</p>
         </div>
@@ -96,7 +96,7 @@ export default function TestPage() {
         <ProgressBar value={((current + 1) / total) * 100} />
 
         <div className="mt-4 flex items-center justify-between text-sm text-gray-500">
-          <span className="font-semibold text-[#518D70]">{SECTION_TITLE[q.section]}</span>
+          <span className="font-semibold text-[#276a5a]">{SECTION_TITLE[q.section]}</span>
           <span>Question {current + 1} of {total}</span>
         </div>
 
@@ -132,7 +132,7 @@ export default function TestPage() {
             >
               Back
             </button>
-            <button onClick={handleNext} className="rounded-xl bg-[#518D70] px-6 py-2.5 font-semibold text-white shadow transition hover:bg-[#447a60]">
+            <button onClick={handleNext} className="rounded-xl bg-[#2f7d6b] px-6 py-2.5 font-semibold text-white shadow transition hover:bg-[#276a5a]">
               {current === total - 1 ? "Review answers" : "Next"}
             </button>
           </div>

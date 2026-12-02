@@ -131,7 +131,7 @@ export default function SupportPage() {
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-2xl flex-col px-4 py-6">
-      <div className="mb-3 flex items-center gap-2 text-[#2f6048]">
+      <div className="mb-3 flex items-center gap-2 text-[#1f3a33]">
         <HeartHandshake size={22} />
         <h1 className="text-xl font-bold">Support guide</h1>
       </div>
@@ -141,7 +141,7 @@ export default function SupportPage() {
         <div className="mt-2 flex flex-wrap gap-2">
           <a href="tel:123" className="inline-flex items-center gap-1 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white"><Phone size={12} /> Emergency 123</a>
           <a href="tel:16328" className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-red-700 ring-1 ring-red-300"><Phone size={12} /> Hotline 16328</a>
-          <Link href="/doctors" className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#2f6048] ring-1 ring-[#518D70]/40"><Stethoscope size={12} /> Doctors</Link>
+          <Link href="/doctors" className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#1f3a33] ring-1 ring-[#2f7d6b]/40"><Stethoscope size={12} /> Doctors</Link>
         </div>
       </div>
 
@@ -149,14 +149,14 @@ export default function SupportPage() {
         <AnimatePresence initial={false}>
           {msgs.map((m, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`flex ${m.from === "me" ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-2 text-sm leading-relaxed ${m.from === "me" ? "bg-[#518D70] text-white" : "bg-[#eef4f0] text-gray-800"}`}>{m.text}</div>
+              <div className={`max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-2 text-sm leading-relaxed ${m.from === "me" ? "bg-[#2f7d6b] text-white" : "bg-[#eef4f0] text-gray-800"}`}>{m.text}</div>
             </motion.div>
           ))}
         </AnimatePresence>
         {thinking && (
           <div className="flex gap-1 px-2" aria-label="typing">
             {[0, 1, 2].map((d) => (
-              <motion.span key={d} className="h-2 w-2 rounded-full bg-[#518D70]/60" animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.8, delay: d * 0.15 }} />
+              <motion.span key={d} className="h-2 w-2 rounded-full bg-[#2f7d6b]/60" animate={{ y: [0, -4, 0] }} transition={{ repeat: Infinity, duration: 0.8, delay: d * 0.15 }} />
             ))}
           </div>
         )}
@@ -165,16 +165,16 @@ export default function SupportPage() {
 
       <div className="mt-3 flex flex-wrap gap-2">
         {stage === "feeling" && feelings.map((f) => (
-          <button key={f} onClick={() => pickFeeling(f)} className="rounded-full border border-[#518D70] bg-white px-4 py-2 text-sm font-medium text-[#2f6048] transition hover:bg-[#518D70] hover:text-white">{f}</button>
+          <button key={f} onClick={() => pickFeeling(f)} className="rounded-full border border-[#2f7d6b] bg-white px-4 py-2 text-sm font-medium text-[#1f3a33] transition hover:bg-[#2f7d6b] hover:text-white">{f}</button>
         ))}
         {stage === "topic" && topics.map((t) => (
-          <button key={t.id} onClick={() => pickTopic(t)} className="rounded-full border border-[#518D70] bg-white px-4 py-2 text-sm font-medium text-[#2f6048] transition hover:bg-[#518D70] hover:text-white">{t.label}</button>
+          <button key={t.id} onClick={() => pickTopic(t)} className="rounded-full border border-[#2f7d6b] bg-white px-4 py-2 text-sm font-medium text-[#1f3a33] transition hover:bg-[#2f7d6b] hover:text-white">{t.label}</button>
         ))}
         {stage === "steps" && (
           <>
-            <Link href="/doctors" className="inline-flex items-center gap-2 rounded-full bg-[#518D70] px-4 py-2 text-sm font-semibold text-white"><Stethoscope size={16} /> Talk to a professional</Link>
-            <button onClick={another} className="inline-flex items-center gap-2 rounded-full border border-[#518D70] bg-white px-4 py-2 text-sm font-medium text-[#2f6048]"><Send size={14} /> Another topic</button>
-            <Link href="/breathing" className="rounded-full border border-[#518D70] bg-white px-4 py-2 text-sm font-medium text-[#2f6048]">Breathing exercise</Link>
+            <Link href="/doctors" className="inline-flex items-center gap-2 rounded-full bg-[#2f7d6b] px-4 py-2 text-sm font-semibold text-white"><Stethoscope size={16} /> Talk to a professional</Link>
+            <button onClick={another} className="inline-flex items-center gap-2 rounded-full border border-[#2f7d6b] bg-white px-4 py-2 text-sm font-medium text-[#1f3a33]"><Send size={14} /> Another topic</button>
+            <Link href="/breathing" className="rounded-full border border-[#2f7d6b] bg-white px-4 py-2 text-sm font-medium text-[#1f3a33]">Breathing exercise</Link>
             <button onClick={restart} className="rounded-full px-4 py-2 text-sm text-gray-500 underline">Start over</button>
           </>
         )}

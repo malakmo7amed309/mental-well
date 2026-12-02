@@ -266,7 +266,7 @@ export default function Dashboard() {
       </motion.h1>
 
       {/* STREAK */}
-      <div className="bg-[#518D701A] p-4 rounded-2xl shadow mb-6">
+      <div className="bg-[#2f7d6b1A] p-4 rounded-2xl shadow mb-6">
         <p className="font-bold">
           Streak 🔥: {streak} {streak === 1 ? "day" : "days"}
         </p>
@@ -300,14 +300,14 @@ export default function Dashboard() {
 
       {/*  DYNAMIC STATUS CARD */}
       {safeHistory.length === 0 ? (
-        <div className="p-5 rounded-2xl shadow mb-6 border-l-4 border-[#518D70] bg-white">
+        <div className="p-5 rounded-2xl shadow mb-6 border-l-4 border-[#2f7d6b] bg-white">
           <h2 className="font-bold">No result yet</h2>
           <p className="text-sm text-gray-700 mt-1">
             Take the short check-in and your score, level and history will appear here.
           </p>
           <Link
             href="/assessment"
-            className="inline-block mt-3 text-[#518D70] underline text-sm"
+            className="inline-block mt-3 text-[#276a5a] underline text-sm"
           >
             Start the check-in →
           </Link>
@@ -320,7 +320,7 @@ export default function Dashboard() {
         {status.label === "Severe" && (
           <Link
             href="/breathing"
-            className="inline-block mt-3 text-[#518D70] underline text-sm"
+            className="inline-block mt-3 text-[#276a5a] underline text-sm"
           >
             Start breathing exercise →
           </Link>
@@ -361,7 +361,7 @@ export default function Dashboard() {
 
         <Link
           href="/breathing"
-          className="inline-block mt-2 px-5 py-2 bg-[#518d70] text-white rounded-xl"
+          className="inline-block mt-2 px-5 py-2 bg-[#2f7d6b] text-white rounded-xl"
         >
           Start Breathing
         </Link>
@@ -441,8 +441,8 @@ export default function Dashboard() {
     <AreaChart data={safeHistory}>
       <defs>
         <linearGradient id="energyGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="5%" stopColor="#7EA5AE" stopOpacity={0.6} />
-          <stop offset="95%" stopColor="#7EA5AE" stopOpacity={0} />
+          <stop offset="5%" stopColor="#3f7f8c" stopOpacity={0.6} />
+          <stop offset="95%" stopColor="#3f7f8c" stopOpacity={0} />
         </linearGradient>
       </defs>
 
@@ -461,7 +461,7 @@ export default function Dashboard() {
         type="monotone"
         dataKey="phq"
         name="Mood (PHQ-9)"
-        stroke="#4f8a6e"
+        stroke="#2f7d6b"
         strokeWidth={3}
         fill="url(#energyGradient)"
       />
@@ -494,8 +494,8 @@ export default function Dashboard() {
     <AreaChart data={moodChartData}>
       <defs>
         <linearGradient id="moodGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="5%" stopColor="#7EA5AE" stopOpacity={0.6} />
-          <stop offset="95%" stopColor="#7EA5AE" stopOpacity={0} />
+          <stop offset="5%" stopColor="#3f7f8c" stopOpacity={0.6} />
+          <stop offset="95%" stopColor="#3f7f8c" stopOpacity={0} />
         </linearGradient>
       </defs>
 
@@ -507,7 +507,7 @@ export default function Dashboard() {
       <Area
         type="monotone"
         dataKey="mood"
-        stroke="#7EA5AE"
+        stroke="#3f7f8c"
         strokeWidth={3}
         fill="url(#moodGradient)"
       />

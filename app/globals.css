@@ -186,20 +186,20 @@
 
 /* surfaces */
 .dark .bg-white { background-color: #16201b !important; }
-.dark .bg-white\/90, .dark .bg-white\/80, .dark .bg-white\/70, .dark .bg-white\/60 { background-color: rgba(22, 32, 27, 0.88) !important; }
+.dark .bg-white\/90, .dark .bg-white\/85, .dark .bg-white\/80, .dark .bg-white\/70, .dark .bg-white\/60 { background-color: rgba(22, 32, 27, 0.88) !important; }
 .dark .bg-gray-50 { background-color: #1b2620 !important; }
 .dark .bg-gray-100 { background-color: #22302a !important; }
 .dark .bg-\[\#f5f8f6\] { background-color: #0e1512 !important; }
 .dark .bg-\[\#eef4f0\] { background-color: #22302a !important; }
-.dark .bg-\[\#518D70\]\/8, .dark .bg-\[\#518D70\]\/10, .dark .bg-\[\#518D70\]\/12, .dark .bg-\[\#518D70\]\/15 { background-color: rgba(134, 198, 164, 0.14) !important; }
+.dark .bg-\[\#2f7d6b\]\/8, .dark .bg-\[\#2f7d6b\]\/10, .dark .bg-\[\#2f7d6b\]\/12, .dark .bg-\[\#2f7d6b\]\/15 { background-color: rgba(127, 209, 185, 0.14) !important; }
 
 /* text */
 .dark .text-gray-900, .dark .text-gray-800 { color: #e8f0ea !important; }
 .dark .text-gray-700, .dark .text-gray-600 { color: #c6d5cc !important; }
 .dark .text-gray-500 { color: #a9bab0 !important; }
 .dark .text-gray-400 { color: #93a79b !important; }
-.dark .text-\[\#2f6048\], .dark .text-\[\#3d5a4d\], .dark .text-\[\#42534e\], .dark .text-\[\#5b6b64\] { color: #d3e2d9 !important; }
-.dark .text-\[\#518D70\], .dark .text-\[\#518d70\] { color: #8ccfaa !important; }
+.dark .text-\[\#1f3a33\], .dark .text-\[\#3d5a4d\], .dark .text-\[\#42534e\], .dark .text-\[\#5b6b64\] { color: #e6f0ec !important; }
+.dark .text-\[\#2f7d6b\], .dark .text-\[\#2f7d6b\] { color: #7fd1b9 !important; }
 
 /* lines */
 .dark .border, .dark .border-t, .dark .border-b, .dark .border-l, .dark .border-r { border-color: #2c3d34 !important; }
@@ -233,3 +233,27 @@
 .dark html, html.dark { background-color: #0e1512; }
 .dark [class*="bg-\[\#fafbfa\]"] { background-color: #1b2620 !important; }
 .dark img[alt="Mental Well illustration"] { filter: invert(1) contrast(1.8) brightness(0.9); }
+
+.dark .text-\[\#276a5a\], .dark .text-\[\#2f7d6b\] { color: #7fd1b9 !important; }
+.dark .text-\[\#1f3a33\] { color: #e6f0ec !important; }
+
+/* calm motion */
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in .45s ease-out both; }
+@keyframes breathe-soft { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.breathe-soft { animation: breathe-soft 8s ease-in-out infinite; }
+@keyframes orb { 0%,100% { transform: scale(.55); } 50% { transform: scale(1); } }
+.moment-orb { animation: orb 8s ease-in-out infinite; }
+@keyframes orb-core { 0%,100% { transform: scale(.9); } 50% { transform: scale(1.25); } }
+.moment-orb-core { animation: orb-core 8s ease-in-out infinite; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.moment-panel { animation: panel-in .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .breathe-soft, .moment-orb, .moment-orb-core, .moment-panel { animation: none !important; }
+  * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+.dark .moment-panel { background-color: #16201b !important; }
+.dark .moment-panel .bg-gray-100 { background-color: #1b2620 !important; }
+.dark .moment-panel .bg-white { background-color: #26352d !important; }
+.dark [data-testid="moment-btn"] { background-color: #2f7d6b; }
+.dark circle[stroke="#e5e7eb"] { stroke: #2c3d34; }

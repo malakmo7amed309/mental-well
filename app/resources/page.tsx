@@ -207,13 +207,13 @@ export default function Resources() {
             <div key={i} className="p-4 rounded-xl bg-gray-50 border">
               <h4 className="font-semibold">{item.title}</h4>
               <p className="text-sm text-gray-600 mt-1">{item.desc}</p>
-              {item.source && <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#518D70]">{item.source}</p>}
+              {item.source && <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#276a5a]">{item.source}</p>}
 
               <Link
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-3 px-4 py-2 bg-[#518d70] text-white rounded-lg text-sm hover:bg-[#3f6f59]  transition"
+                className="inline-block mt-3 px-4 py-2 bg-[#2f7d6b] text-white rounded-lg text-sm hover:bg-[#3f6f59]  transition"
               >
                 Read on {item.source || "the source"}
               </Link>
@@ -231,8 +231,8 @@ export default function Resources() {
               <div key={i} className="p-4 rounded-xl bg-gray-50 border">
                 <h4 className="font-semibold">{book.title}</h4>
                 <p className="text-sm text-gray-600 mt-1">{book.desc}</p>
-                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#518D70]">{book.source}</p>
-                <Link href={book.link} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 px-4 py-2 bg-[#518d70] text-white rounded-lg text-sm hover:bg-[#3f6f59] transition">
+                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#276a5a]">{book.source}</p>
+                <Link href={book.link} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 px-4 py-2 bg-[#2f7d6b] text-white rounded-lg text-sm hover:bg-[#3f6f59] transition">
                   Book details on {book.source}
                 </Link>
               </div>
@@ -248,8 +248,8 @@ export default function Resources() {
           <div className="p-4 rounded-xl bg-gray-50 border">
             <h4 className="font-semibold">{data.exercise.title}</h4>
             <p className="text-sm text-gray-600 mt-1">{data.exercise.desc}</p>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#518D70]">{data.exercise.source}</p>
-            <Link href={data.exercise.link} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 px-4 py-2 bg-[#518d70] text-white rounded-lg text-sm hover:bg-[#3f6f59] transition">
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#276a5a]">{data.exercise.source}</p>
+            <Link href={data.exercise.link} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 px-4 py-2 bg-[#2f7d6b] text-white rounded-lg text-sm hover:bg-[#3f6f59] transition">
               Open on {data.exercise.source}
             </Link>
           </div>
@@ -265,13 +265,13 @@ export default function Resources() {
             <div key={i} className="p-4 rounded-xl bg-gray-50 border">
               <h4 className="font-semibold">{video.title}</h4>
               {video.desc && <p className="text-sm text-gray-600 mt-1">{video.desc}</p>}
-              {video.source && <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#518D70]">{video.source}</p>}
+              {video.source && <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#276a5a]">{video.source}</p>}
 
               <Link
                 href={video.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block mt-3 px-4 py-2 bg-[#518d70] text-white rounded-lg text-sm hover:bg-[#3f6f59]  transition"
+                className="inline-block mt-3 px-4 py-2 bg-[#2f7d6b] text-white rounded-lg text-sm hover:bg-[#3f6f59]  transition"
               >
                 {video.link.includes("youtube.com") ? "Watch video" : "Listen on " + (video.source || "the source")}
               </Link>

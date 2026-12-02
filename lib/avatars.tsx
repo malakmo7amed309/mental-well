@@ -162,7 +162,7 @@ export function avatarToPng(photo?: string, avatarId?: string, name = ""): Promi
       if (!src) {
         if (!fallbackInitials) return resolve(null);
         ctx.fillStyle = "#DCEBDD"; ctx.fillRect(0, 0, size, size);
-        ctx.fillStyle = "#2f6048"; ctx.font = "bold 96px Helvetica, Arial, sans-serif";
+        ctx.fillStyle = "#1f3a33"; ctx.font = "bold 96px Helvetica, Arial, sans-serif";
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(initialsOf(name), size / 2, size / 2 + 6);
         return resolve(canvas.toDataURL("image/png"));

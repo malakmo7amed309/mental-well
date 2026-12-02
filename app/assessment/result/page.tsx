@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
-import { Download, Phone, Wind, Stethoscope, BookOpen } from "lucide-react";
+import { Download, Phone, Stethoscope } from "lucide-react";
 
 import { calculatePhq, calculateGad, phqLevel, gadLevel, levelColor, overallIndex, needsCrisisNotice, isComplete } from "@/utils/score";
-import { getInsights, getLift } from "@/utils/ailnsights";
+import { getInsights, getLift, getSteps } from "@/utils/ailnsights";
 import { getProfile } from "@/lib/auth";
 import { generateReport } from "@/utils/generateReport";
 import { getSession } from "@/lib/auth";
@@ -87,7 +87,7 @@ export default function ResultPage() {
         <div className="max-w-md rounded-3xl bg-white/80 p-8 text-center shadow-xl">
           <h1 className="text-xl font-bold text-gray-800">No results yet</h1>
           <p className="mt-2 text-gray-600">Take the short check-in first and your results will appear here.</p>
-          <Link href="/assessment/test" className="mt-6 inline-block rounded-xl bg-[#518D70] px-6 py-3 font-semibold text-white">Start assessment</Link>
+          <Link href="/assessment/test" className="mt-6 inline-block rounded-xl bg-[#2f7d6b] px-6 py-3 font-semibold text-white">Start assessment</Link>
         </div>
       </div>
     );
@@ -97,6 +97,9 @@ export default function ResultPage() {
   const gl = gadLevel(res.gad);
   const ins = getInsights(res.phq, res.gad);
   const lift = getLift(res.phq, res.gad);
+  let goal = "";
+  try { goal = localStorage.getItem("goal") || ""; } catch {}
+  const steps = getSteps(res.phq, res.gad, goal);
 
   return (
     <div className="min-h-[calc(100vh-64px)] bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 px-4 py-10">
@@ -127,28 +130,42 @@ export default function ResultPage() {
 
           {!res.crisis && (
             <p className="mt-6 text-center text-sm text-gray-600" data-testid="support-line">
-              Support is here if you want it: <Link href="/support" className="font-semibold text-[#2f6048] underline underline-offset-2">chat with the support guide</Link>, or call the mental health hotline <a href="tel:16328" className="font-semibold text-[#2f6048] underline underline-offset-2">16328</a> any time.
+              Support is here if you want it: <Link href="/support" className="font-semibold text-[#1f3a33] underline underline-offset-2">chat with the support guide</Link>, or call the mental health hotline <a href="tel:16328" className="font-semibold text-[#1f3a33] underline underline-offset-2">16328</a> any time.
             </p>
           )}
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mt-8 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
             <h2 className="font-bold text-gray-800">{ins.title}</h2>
             <p className="mt-1 text-sm text-gray-600">{ins.message}</p>
-            <p className="mt-2 text-sm font-medium text-[#2f6048]">{ins.action}</p>
+            <p className="mt-2 text-sm font-medium text-[#1f3a33]">{ins.action}</p>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="mt-6 rounded-2xl bg-[#518D70]/10 p-5 ring-1 ring-[#518D70]/15" data-testid="lift-card">
-            <h2 className="font-bold text-[#2f6048]">A little something for today</h2>
+          <section className="mt-6" data-testid="next-steps" aria-labelledby="ns-h">
+            <h2 id="ns-h" className="font-bold text-gray-800">Your next steps</h2>
+            <ol className="mt-3 grid gap-3 sm:grid-cols-3">
+              {steps.map((st, i) => (
+                <li key={st.title} className="flex flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-[#2f7d6b] text-sm font-bold text-white" aria-hidden>{i + 1}</span>
+                  <h3 className="mt-2 font-semibold text-gray-800">{st.title}</h3>
+                  <p className="mt-1 flex-1 text-sm text-gray-600">{st.text}</p>
+                  <Link href={st.href} className="mt-3 text-sm font-semibold text-[#276a5a] underline underline-offset-2">{st.cta}</Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className="mt-6 rounded-2xl bg-[#2f7d6b]/10 p-5 ring-1 ring-[#2f7d6b]/15" data-testid="lift-card">
+            <h2 className="font-bold text-[#1f3a33]">A little something for today</h2>
             <p className="mt-1 text-sm text-gray-700">{lift.line}</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#518D70]">Small habits to try</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#276a5a]">Small habits to try</p>
                 <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
                   {lift.habits.map((h) => <li key={h} className="flex gap-2"><span aria-hidden>•</span><span>{h}</span></li>)}
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-[#518D70]">Ideas to brighten the week</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#276a5a]">Ideas to brighten the week</p>
                 <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
                   {lift.ideas.map((h) => <li key={h} className="flex gap-2"><span aria-hidden>•</span><span>{h}</span></li>)}
                 </ul>
@@ -157,16 +174,11 @@ export default function ResultPage() {
             <p className="mt-3 text-xs text-gray-500">Gentle ideas, not treatment or medical advice.</p>
           </motion.div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <Link href="/breathing" className="flex items-center gap-2 rounded-xl bg-[#518D70]/10 p-3 text-sm font-semibold text-[#2f6048] transition hover:bg-[#518D70]/20"><Wind size={18} /> Breathing exercise</Link>
-            <Link href="/doctors" className="flex items-center gap-2 rounded-xl bg-[#518D70]/10 p-3 text-sm font-semibold text-[#2f6048] transition hover:bg-[#518D70]/20"><Stethoscope size={18} /> Talk to a professional</Link>
-            <Link href="/resources" className="flex items-center gap-2 rounded-xl bg-[#518D70]/10 p-3 text-sm font-semibold text-[#2f6048] transition hover:bg-[#518D70]/20"><BookOpen size={18} /> Helpful resources</Link>
-          </div>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               onClick={() => { const pr = getProfile(); generateReport({ phq: res.phq, gad: res.gad, phqLevel: pl, gadLevel: gl, recommendation: ins.action, name: pr.fullName || getSession()?.name, photo: pr.avatar, avatarId: pr.avatarId }); }}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#518D70] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#447a60]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#2f7d6b] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#276a5a]"
             >
               <Download size={18} /> Download PDF report
             </button>
