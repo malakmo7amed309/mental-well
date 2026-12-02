@@ -20,8 +20,10 @@ import { useRouter } from 'next/navigation';
 import { apiPost, startSession, getSession, nextPath } from '@/lib/auth';
 import { useEffect, useState } from "react";
 import { Eye, EyeOff, Lock } from 'lucide-react';
+import { useLang } from '@/lib/i18n';
 
 export default function Login() {
+const { t } = useLang();
 
 const [showPassword, setShowPassword] = useState(false);
 const [remember, setRemember] = useState(false);
@@ -40,8 +42,8 @@ useEffect(() => {
 }, [Route])
 
 const LoginSchema = z.object({
-    email : z.email().nonempty("Email Required"),
-    password : z.string().nonempty("Password Required")
+    email : z.email(t("lg.invalidEmail")).nonempty(t("lg.emailRequired")),
+    password : z.string().nonempty(t("lg.passwordRequired"))
 })
     const LoginForm = useForm({
         defaultValues:{
@@ -58,7 +60,7 @@ const LoginSchema = z.object({
             return;
         }
         const s = startSession(data.email ?? data.Email ?? "", r.data, remember);
-        toast.success(`Welcome back, ${s.name}`, { position: "top-center" });
+        toast.success(`${t("lg.welcomeBack")} ${s.name}`, { position: "top-center" });
         Route.push(nextPath("/"));
     };
 
@@ -71,12 +73,12 @@ const LoginSchema = z.object({
 
         {alreadyIn && (
             <div className='w-full max-w-md rounded-2xl border border-[#2f7d6b]/30 bg-white/90 p-4 text-center text-sm text-[#1f3a33] shadow'>
-                You are already signed in. Taking you on.
+                {t("lg.alreadyIn")}
             </div>
         )}
         <div className='text-center'>
-            <h2 className='text-3xl font-extrabold text-[#276a5a]'>Sign In</h2>
-            <p className='mt-2 text-sm text-[#42534e]'>Welcome back. Signing in puts your name on your reports.</p>
+            <h2 className='text-3xl font-extrabold text-[#276a5a]'>{t("lg.title")}</h2>
+            <p className='mt-2 text-sm text-[#42534e]'>{t("lg.sub")}</p>
         </div>
 
         <div className='w-full max-w-md rounded-3xl border border-white/70 bg-white/80 p-7 shadow-xl backdrop-blur'>
@@ -89,7 +91,7 @@ const LoginSchema = z.object({
     control={LoginForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="email" className='font-semibold text-[#276a5a]'>Email</FieldLabel>
+        <FieldLabel htmlFor="email" className='font-semibold text-[#276a5a]'>{t("lg.email")}</FieldLabel>
         <Input {...field} id="email" type='email' autoComplete="email" className='h-12 w-full rounded-xl border bg-white px-4'/>
         {
             fieldState.invalid && (
@@ -104,11 +106,11 @@ const LoginSchema = z.object({
     control={LoginForm.control}
     render={({field,fieldState}) => (
     <Field>
-        <FieldLabel htmlFor="password" className='font-semibold text-[#276a5a]'>Password</FieldLabel>
+        <FieldLabel htmlFor="password" className='font-semibold text-[#276a5a]'>{t("lg.password")}</FieldLabel>
         <div className="relative w-full">
         <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#276a5a]/70"/>
         <Input {...field} id="password" type={showPassword ? "text" : "password"} autoComplete="current-password" className='h-12 w-full rounded-xl border bg-white pl-10 pr-11' />
-        <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#276a5a]/70 transition hover:text-[#276a5a]">
+        <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? t("lg.hidePassword") : t("lg.showPassword")} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#276a5a]/70 transition hover:text-[#276a5a]">
             {showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}
         </button>
         </div>
@@ -131,24 +133,24 @@ const LoginSchema = z.object({
             className='mt-0.5 h-4 w-4 shrink-0 rounded border-[#2f7d6b] accent-[#2f7d6b]'
         />
         <span>
-            <span className='block text-sm font-semibold text-[#42534e]'>Keep me signed in</span>
-            <span className='block text-xs text-[#5b6b64]'>Stays signed in on this device for 30 days. Leave it off on a shared computer.</span>
+            <span className='block text-sm font-semibold text-[#42534e]'>{t("lg.keep")}</span>
+            <span className='block text-xs text-[#5b6b64]'>{t("lg.keepHint")}</span>
         </span>
     </label>
     <div className='mb-1 mt-3 text-right'>
-        <Link href="/forgetpassword" className='text-sm font-semibold text-[#42534e] underline underline-offset-4'>Forgot password?</Link>
+        <Link href="/forgetpassword" className='text-sm font-semibold text-[#42534e] underline underline-offset-4'>{t("lg.forgot")}</Link>
     </div>
     <Field orientation="vertical">
         <Button type='submit' className='mt-1 h-12 w-full rounded-xl border border-[#2f7d6b] bg-[#2f7d6b] px-4 font-semibold text-white transition hover:bg-[#457a60]'>
-        Sign In
+        {t("lg.submit")}
         </Button>
     </Field>
     </form>
     </div>
 
     <p className='text-sm text-[#42534e]'>
-        New here?{' '}
-        <Link href={typeof window !== "undefined" && nextPath("") ? `/register?next=${encodeURIComponent(nextPath("/"))}` : "/register"} className='font-semibold text-[#276a5a] underline underline-offset-4'>Create an account</Link>
+        {t("lg.newHere")}{' '}
+        <Link href={typeof window !== "undefined" && nextPath("") ? `/register?next=${encodeURIComponent(nextPath("/"))}` : "/register"} className='font-semibold text-[#276a5a] underline underline-offset-4'>{t("lg.create")}</Link>
     </p>
     </div>
 )

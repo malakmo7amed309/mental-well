@@ -211,6 +211,8 @@ const DICT = {
   // doctors
 "dr.title": { en: "Doctors", ar: "الأطباء"},
 "dr.note": { en: "Sample profiles, not real practitioners. Nothing here books an appointment.", ar: "دي ملفات تجريبية، مش أطباء حقيقيين. مفيش حجز مواعيد هنا."},
+"dr.notFound": { en: "That doctor page does not exist", ar: "صفحة الطبيب دي مش موجودة" },
+"dr.notFoundBody": { en: "The link may be old. The full list is one tap away.", ar: "يمكن اللينك قديم. القائمة الكاملة على بعد دوسة." },
 "dr.supportCta": { en: "Not ready to talk to a doctor? Try the support guide", ar: "مش جاهز تتكلم مع دكتور؟ جرّب دليل الدعم"},
 "dr.view": { en: "View profile", ar: "شوف الملف"},
 
@@ -286,6 +288,55 @@ const DICT = {
 
 
 
+
+
+
+  // sign up
+  "rg.title": { en: "Sign Up", ar: "حساب جديد" },
+  "rg.sub": { en: "Create an account to put your name on your reports.", ar: "اعمل حساب عشان اسمك يظهر على تقاريرك." },
+  "rg.fullName": { en: "Full name", ar: "الاسم بالكامل" },
+  "rg.nameRequired": { en: "Name Required", ar: "الاسم مطلوب" },
+  "rg.nameShort": { en: "Full name must be at least 2 character.", ar: "الاسم لازم يكون حرفين على الأقل." },
+  "rg.email": { en: "Email", ar: "البريد الإلكتروني" },
+  "rg.emailRequired": { en: "Email Required", ar: "البريد الإلكتروني مطلوب" },
+  "rg.password": { en: "Password", ar: "كلمة السر" },
+  "rg.passwordRequired": { en: "Password Required", ar: "كلمة السر مطلوبة" },
+  "rg.passwordShort": { en: "Use at least 5 characters.", ar: "استخدم 5 حروف على الأقل." },
+  "rg.passwordRule": { en: "Include a capital letter and a number.", ar: "لازم حرف كبير ورقم." },
+  "rg.passwordHint": { en: "At least 5 characters, with a capital letter and a number. Longer is better.", ar: "5 حروف على الأقل، وفيهم حرف كبير ورقم. الأطول أحسن." },
+  "rg.submit": { en: "Sign Up", ar: "اعمل الحساب" },
+  "rg.haveAccount": { en: "Already have an account?", ar: "عندك حساب بالفعل؟" },
+  "rg.signIn": { en: "Sign in", ar: "سجّل دخول" },
+  "rg.createdWelcome": { en: "Account created. Welcome,", ar: "الحساب اتعمل. أهلاً بيك،" },
+  "rg.createdSignIn": { en: "Account created. Please sign in.", ar: "الحساب اتعمل. سجّل دخول." },
+
+  // forgot password
+  "fg.title": { en: "Forgot password", ar: "نسيت كلمة السر" },
+  "fg.sub": { en: "Enter your email and we will help you get back in.", ar: "اكتب بريدك وهنساعدك ترجع لحسابك." },
+  "fg.email": { en: "Email", ar: "البريد الإلكتروني" },
+  "fg.emailRequired": { en: "Email Required", ar: "البريد الإلكتروني مطلوب" },
+  "fg.submit": { en: "Send reset link", ar: "ابعت لينك الاستعادة" },
+  "fg.back": { en: "Back to sign in", ar: "رجوع لتسجيل الدخول" },
+  "fg.notAvailable": { en: "Password reset is not available yet. Please contact support.", ar: "استعادة كلمة السر مش متاحة لسه. كلّم الدعم." },
+
+  // sign in
+  "lg.alreadyIn": { en: "You are already signed in. Taking you on.", ar: "إنت مسجّل دخول بالفعل. بنوديك على طول." },
+  "lg.title": { en: "Sign In", ar: "تسجيل الدخول" },
+  "lg.sub": { en: "Welcome back. Signing in puts your name on your reports.", ar: "أهلاً بيك تاني. تسجيل الدخول بيحط اسمك على تقاريرك." },
+  "lg.email": { en: "Email", ar: "البريد الإلكتروني" },
+  "lg.password": { en: "Password", ar: "كلمة السر" },
+  "lg.emailRequired": { en: "Email Required", ar: "البريد الإلكتروني مطلوب" },
+  "lg.invalidEmail": { en: "Invalid email address", ar: "البريد الإلكتروني مش صحيح" },
+  "lg.passwordRequired": { en: "Password Required", ar: "كلمة السر مطلوبة" },
+  "lg.showPassword": { en: "Show password", ar: "اظهر كلمة السر" },
+  "lg.hidePassword": { en: "Hide password", ar: "اخفي كلمة السر" },
+  "lg.keep": { en: "Keep me signed in", ar: "خليني مسجّل دخول" },
+  "lg.keepHint": { en: "Stays signed in on this device for 30 days. Leave it off on a shared computer.", ar: "بيفضل مسجّل دخول على الجهاز ده 30 يوم. سيبها مقفولة على جهاز مشترك." },
+  "lg.forgot": { en: "Forgot password?", ar: "نسيت كلمة السر؟" },
+  "lg.submit": { en: "Sign In", ar: "دخول" },
+  "lg.newHere": { en: "New here?", ar: "أول مرة هنا؟" },
+  "lg.create": { en: "Create an account", ar: "اعمل حساب" },
+  "lg.welcomeBack": { en: "Welcome back,", ar: "أهلاً بيك تاني،" },
 
   // assessment test
   "ts.title": { en: "Mental Health Check-in", ar: "فحص الصحة النفسية" },
