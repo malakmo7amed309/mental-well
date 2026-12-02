@@ -283,6 +283,21 @@ const DICT = {
   "b.m5": { en: "Just follow your breath", ar: "امشي مع نفسك بس" },
   "b.startOver": { en: "Start over", ar: "من الأول" },
 
+
+  // resources
+  "res.articles": { en: "📚 Articles", ar: "📚 مقالات" },
+  "res.books": { en: "📖 Books", ar: "📖 كتب" },
+  "res.exercise": { en: "🧘 Calm movement or relaxation", ar: "🧘 حركة هادية أو استرخاء" },
+  "res.videos": { en: "🎥 Helpful videos", ar: "🎥 فيديوهات مفيدة" },
+  "res.note": { en: "Every resource here comes from a named health source or publisher, and every link was opened and checked. These are reading and listening, not treatment.", ar: "كل مصدر هنا من جهة صحية أو ناشر معروف، وكل لينك اتفتح واتأكد منه. دي قراية وسماع، مش علاج." },
+  "res.sources": { en: "Sources:", ar: "المصادر:" },
+  "res.open": { en: "Open", ar: "افتح" },
+  "res.watch": { en: "Watch video", ar: "شاهد الفيديو" },
+  "res.listen": { en: "Listen", ar: "اسمع" },
+  "res.ctaTitle": { en: "Need help calming down?", ar: "محتاج تهدى دلوقتي؟" },
+  "res.ctaBody": { en: "Try a guided breathing exercise right now.", ar: "جرّب تمرين تنفّس موجّه دلوقتي." },
+  "res.cta": { en: "Start breathing", ar: "ابدأ التنفّس" },
+
   // support guide
   "sup.title": { en: "Support guide", ar: "دليل الدعم" },
   "sup.safety": { en: "If you feel you might hurt yourself or you are in danger, call the ambulance on 123 or the mental health hotline on 16328 now, or tell someone near you.", ar: "لو حسّيت إنك ممكن تأذي نفسك أو إنك في خطر، كلّم الإسعاف 123 أو الخط الساخن للصحة النفسية 16328 دلوقتي، أو قول لحد قريب منك." },

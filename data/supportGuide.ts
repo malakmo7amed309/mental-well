@@ -32,7 +32,7 @@ export const FEELINGS: { id: string; label: Bi }[] = [
 export const FEELING_REPLY: Record<string, Bi> = {
   good: {
     en: "I'm glad to hear that. It is worth noticing what is helping you today.",
-    ar: "فرحان أسمع كده. يستاهل تلاحظ إيه اللي بيساعدك النهاردة.",
+    ar: "بيفرحني أسمع كده. يستاهل تلاحظ إيه اللي بيساعدك النهاردة.",
   },
   okay: {
     en: "Thank you for checking in. Okay days count too.",
@@ -44,11 +44,11 @@ export const FEELING_REPLY: Record<string, Bi> = {
   },
   anxious: {
     en: "That sounds tiring. Anxious feelings are hard, and you are not weak for having them.",
-    ar: "ده بيبقى متعب. القلق صعب، وانت مش ضعيف عشان حاسس بيه.",
+    ar: "ده بيبقى متعب. القلق صعب، وإنت مش ضعيف عشان حاسس بيه.",
   },
   overwhelmed: {
     en: "That is a lot to carry. Let's slow down together, one small step at a time.",
-    ar: "ده كتير على حد. خلينا نهدى مع بعض، خطوة صغيرة في المرة.",
+    ar: "ده كتير على حد. خلينا نهدى مع بعض، خطوة صغيرة كل مرة.",
   },
 };
 
@@ -58,7 +58,7 @@ export const TOPICS: GuideTopic[] = [
     label: { en: "Feeling sad or empty", ar: "حاسس بإحباط أو فراغ" },
     reply: {
       en: "Feeling sad or empty can make everything seem far away. It is more common than people say, and it can ease with support.",
-      ar: "الإحباط أو الفراغ بيخلي كل حاجة بعيدة. ده بيحصل لناس كتير أكتر ما بيتقال، وبيخف مع الدعم.",
+      ar: "الإحباط أو الفراغ بيخلي كل حاجة بعيدة. ده بيحصل لناس كتير أكتر مما بيتقال، وبيخف مع الدعم.",
     },
     steps: {
       en: [
@@ -89,7 +89,7 @@ export const TOPICS: GuideTopic[] = [
       ar: [
         "خد نفس 4، امسكه 4، وطلّعه 6. كررها 5 مرات.",
         "سمّي 5 حاجات شايفها و4 حاجات بتلمسها.",
-        "فكّر نفسك: الإحساس ده هيعدي، ده مش خطر حقيقي.",
+        "قول لنفسك: الإحساس ده هيعدي، ده مش خطر حقيقي.",
       ],
     },
   },
@@ -107,9 +107,9 @@ export const TOPICS: GuideTopic[] = [
         "If you cannot sleep after 20 minutes, get up and do something quiet until you feel sleepy.",
       ],
       ar: [
-        "خلي معاد صحوك ثابت كل يوم، حتى لو نمت وحش.",
+        "خلي ميعاد صحوك ثابت كل يوم، حتى لو نمت وحش.",
         "ابعد الموبايل قبل النوم بنص ساعة.",
-        "لو مش قادر تنام بعد 20 دقيقة، اقوم اعمل حاجة هادية لحد ما تحس بالنعاس.",
+        "لو مش قادر تنام بعد 20 دقيقة، قوم اعمل حاجة هادية لحد ما تحس بالنعاس.",
       ],
     },
   },
@@ -118,7 +118,7 @@ export const TOPICS: GuideTopic[] = [
     label: { en: "Study or work stress", ar: "ضغط الدراسة أو الشغل" },
     reply: {
       en: "Pressure from study or work is real. You do not need to fix it all today.",
-      ar: "ضغط الدراسة أو الشغل حقيقي. مش لازم تحل كله النهاردة.",
+      ar: "ضغط الدراسة أو الشغل حقيقي. مش لازم تحل كل حاجة النهاردة.",
     },
     steps: {
       en: [
@@ -158,7 +158,7 @@ export const TOPICS: GuideTopic[] = [
     label: { en: "Family", ar: "أهلي" },
     reply: {
       en: "Family can be the hardest place to feel understood. Your feelings about it are allowed.",
-      ar: "أصعب مكان تحس فيه إنك مفهوم هو البيت. إحساسك اتجاه أهلك مسموح.",
+      ar: "أصعب مكان تحس فيه إنك مفهوم هو البيت. اللي بتحسه ناحية أهلك مسموح.",
     },
     steps: {
       en: [
@@ -188,7 +188,7 @@ export const TOPICS: GuideTopic[] = [
       ],
       ar: [
         "اكتب حاجة واحدة عملتها النهاردة، مهما كانت صغيرة.",
-        "اسأل نفسك: هقول الكلام ده لصاحبي؟ قول لنفسك نسخة الصاحب.",
+        "اسأل نفسك: هقول الكلام ده لصاحبي؟ قول لنفسك نفس الكلام.",
         "ابعد أكبر مقارنة النهاردة. السوشيال ميديا بتتحسب.",
       ],
     },
@@ -229,7 +229,7 @@ export const TOPICS: GuideTopic[] = [
       ar: [
         "اعمل لنفسك مشروب سخن بتحبه واشربه على مهلك.",
         "ابعت لحد حاجة بتضحكك.",
-        "انزل خمس دقايق، حتى لو للركنة ورجوع.",
+        "انزل خمس دقايق، حتى لو على ناصية الشارع ورجعت.",
       ],
     },
     light: true,
@@ -245,7 +245,7 @@ export const jokes: Bi[] = [];
 
 export const CRISIS_MESSAGE: Bi = {
   en: "I'm going to stop here, because this needs a person, not a script. If you are thinking about hurting yourself or you feel unsafe, please call the ambulance on 123 or the mental health hotline on 16328 now, or tell someone near you. You do not have to handle this alone.",
-  ar: "هوقف هنا، لأن ده محتاج إنسان مش سكريبت. لو بتفكر تأذي نفسك أو حاسس إنك مش في أمان، كلّم الإسعاف 123 أو الخط الساخن للصحة النفسية 16328 دلوقتي، أو قول لحد قريب منك. انت مش لازم تعدي ده لوحدك.",
+  ar: "هوقف هنا، لأن ده محتاج إنسان مش سكريبت. لو بتفكر تأذي نفسك أو حاسس إنك مش في أمان، كلّم الإسعاف 123 أو الخط الساخن للصحة النفسية 16328 دلوقتي، أو قول لحد قريب منك. إنت مش لازم تعدّي ده لوحدك.",
 };
 
 export const OPENING: Bi[] = [
