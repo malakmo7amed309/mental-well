@@ -30,10 +30,22 @@ export function MomentButton() {
 
   return (
     <>
+      {/* phone: a bar that takes its own space, so nothing sits underneath it */}
+      <div className="sticky bottom-0 z-40 border-t border-black/5 bg-white/95 px-3 py-2 backdrop-blur sm:hidden dark:border-white/10 dark:bg-[#0f1714]/95">
+        <button
+          type="button"
+          onClick={show}
+          data-testid="moment-btn-m"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1f3a33] px-4 py-2.5 text-sm font-semibold text-white dark:bg-[#2f7d6b]"
+        >
+          <LifeBuoy size={16} aria-hidden /> I need a moment
+        </button>
+      </div>
+
       <button
         type="button"
         onClick={show}
-        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#1f3a33] px-4 py-2.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/20 transition hover:bg-[#2f7d6b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f7d6b]"
+        className="fixed bottom-4 right-4 z-40 hidden items-center gap-2 rounded-full bg-[#1f3a33] px-4 py-2.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/20 transition hover:bg-[#2f7d6b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f7d6b] sm:inline-flex"
         data-testid="moment-btn"
       >
         <LifeBuoy size={16} aria-hidden /> I need a moment

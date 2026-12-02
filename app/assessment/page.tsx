@@ -22,7 +22,7 @@ export default function AssessmentIntro() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-gradient-to-br from-gray-50 via-green-50 to-blue-50 px-4 py-10">
+    <div className="min-h-[calc(100vh-64px)] bg-gradient-to-br from-gray-50 via-green-50 to-blue-50 px-4 pb-10 pt-10">
       <div className="mx-auto max-w-xl rounded-3xl bg-white/85 p-7 shadow-xl ring-1 ring-black/5 sm:p-9">
         <h1 className="text-center text-2xl font-extrabold text-gray-800">Before we begin</h1>
         <p className="mt-2 text-center text-sm text-gray-600">A calm, private check-in on how the last two weeks have felt.</p>
@@ -35,7 +35,7 @@ export default function AssessmentIntro() {
 
         <fieldset className="mt-7">
           <legend className="text-sm font-bold text-gray-800">What would you like to focus on? <span className="font-normal text-gray-500">(optional)</span></legend>
-          <div className="mt-3 grid gap-2 sm:grid-cols-3" role="radiogroup">
+          <div className="mt-3 grid gap-1.5 sm:grid-cols-3 sm:gap-2" role="radiogroup">
             {GOALS.map((g) => (
               <button
                 key={g.id}
@@ -43,10 +43,10 @@ export default function AssessmentIntro() {
                 role="radio"
                 aria-checked={goal === g.id}
                 onClick={() => pick(goal === g.id ? "" : g.id)}
-                className={`rounded-xl border p-3 text-left text-sm transition ${goal === g.id ? "border-[#2f7d6b] bg-[#2f7d6b]/10 ring-1 ring-[#2f7d6b]" : "border-gray-200 bg-white hover:border-[#2f7d6b]/50"}`}
+                className={`rounded-xl border px-3 py-2 text-left text-sm transition sm:py-3 ${goal === g.id ? "border-[#2f7d6b] bg-[#2f7d6b]/10 ring-1 ring-[#2f7d6b]" : "border-gray-200 bg-white hover:border-[#2f7d6b]/50"}`}
               >
                 <span className="block font-semibold text-gray-800">{g.label}</span>
-                <span className="block text-xs text-gray-500">{g.hint}</span>
+                <span className="hidden text-xs text-gray-500 sm:block">{g.hint}</span>
               </button>
             ))}
           </div>
