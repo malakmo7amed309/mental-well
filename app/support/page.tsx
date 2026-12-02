@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Stethoscope, Send, HeartHandshake } from "lucide-react";
+import { getSession } from "@/lib/auth";
 
 type Msg = { from: "bot" | "me"; text: string };
 
@@ -55,14 +56,45 @@ const topics: Topic[] = [
 const SAFETY =
   "If you feel you might hurt yourself or are in danger, call ambulance 123 or the mental health hotline 16328 now, or tell someone near you.";
 
+const OPENING: Msg[] = [
+  { from: "bot", text: "Hi, I'm the Mental Well support guide. I am not a person or a therapist. I can listen and share simple coping steps." },
+  { from: "bot", text: "How are you feeling right now?" },
+];
+
+/** The chat is kept per person: the signed in email, or one shared guest slot in this browser. */
+function chatKey() {
+  const s = getSession();
+  return "supportChat:" + (s?.email ? s.email.toLowerCase() : "guest");
+}
+
 export default function SupportPage() {
-  const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", text: "Hi, I'm the Mental Well support guide. I am not a person or a therapist. I can listen and share simple coping steps." },
-    { from: "bot", text: "How are you feeling right now?" },
-  ]);
+  const [msgs, setMsgs] = useState<Msg[]>(OPENING);
   const [stage, setStage] = useState<"feeling" | "topic" | "steps" | "done">("feeling");
   const [thinking, setThinking] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const keyRef = useRef<string>("supportChat:guest");
+
+  // Bring back the conversation this person left, so nothing they wrote is lost.
+  useEffect(() => {
+    keyRef.current = chatKey();
+    try {
+      const raw = localStorage.getItem(keyRef.current);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (Array.isArray(saved?.msgs) && saved.msgs.length) setMsgs(saved.msgs);
+        if (["feeling", "topic", "steps", "done"].includes(saved?.stage)) setStage(saved.stage);
+      }
+    } catch {}
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      localStorage.setItem(keyRef.current, JSON.stringify({ msgs, stage, savedAt: new Date().toISOString() }));
+    } catch {}
+  }, [msgs, stage, loaded]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -92,6 +124,7 @@ export default function SupportPage() {
   const another = () => say("Another topic", ["Okay. What else is on your mind?"], "topic");
 
   const restart = () => {
+    try { localStorage.removeItem(keyRef.current); } catch {}
     setMsgs([{ from: "bot", text: "Let's start again. How are you feeling right now?" }]);
     setStage("feeling");
   };

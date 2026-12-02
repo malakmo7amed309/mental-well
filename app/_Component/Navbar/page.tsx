@@ -4,7 +4,8 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
-import { getSession, endSession, getProfile, initialsOf, type Session } from "@/lib/auth"
+import { getSession, endSession, getProfile, type Session } from "@/lib/auth"
+import { AvatarView } from "@/lib/avatars"
 import { Menu, UserRound, X } from "lucide-react"
 
 const links = [
@@ -28,9 +29,10 @@ export function Navbar() {
   const router = useRouter()
   const [session, setSession] = useState<Session | null>(null)
   const [avatar, setAvatar] = useState<string | undefined>(undefined)
+  const [avatarId, setAvatarId] = useState<string | undefined>(undefined)
 
   useEffect(() => {
-    const sync = () => { setSession(getSession()); setAvatar(getProfile().avatar) }
+    const sync = () => { const p = getProfile(); setSession(getSession()); setAvatar(p.avatar); setAvatarId(p.avatarId) }
     sync()
     window.addEventListener("session-change", sync)
     window.addEventListener("storage", sync)
@@ -60,16 +62,16 @@ export function Navbar() {
     )
   }
 
-  const chip = (name: string, photo?: string) => (
-    photo
-      ? <img src={photo} alt="" className="h-6 w-6 rounded-full object-cover ring-1 ring-white/60" />
-      : <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25 text-[10px] font-bold">{initialsOf(name)}</span>
+  const chip = (name: string, photo?: string, chosen?: string) => (
+    <span className="rounded-full ring-1 ring-white/60" data-testid="nav-avatar">
+      <AvatarView photo={photo} avatarId={chosen} name={name} className="h-7 w-7" />
+    </span>
   )
 
   const authItems = session ? (
     <>
       <Link href="/profile" onClick={() => setOpen(false)} className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-white/15 ${pathname === "/profile" ? "bg-white/20" : ""}`}>
-        {chip(session.name, avatar)}
+        {chip(session.name, avatar, avatarId)}
         <span>Hi, {session.name}</span>
       </Link>
       <button onClick={logout} className="rounded-md px-3 py-2 text-left text-sm font-medium hover:bg-white/15">Log out</button>

@@ -52,8 +52,13 @@ function dig(obj: any, keys: string[]): string | undefined {
   return undefined;
 }
 
-/** Build a session from whatever the login response really contains. */
-export function startSession(email: string, response: any) {
+/**
+ * Build a session from whatever the login response really contains.
+ * remember = true keeps the session on this device for the next visit (localStorage).
+ * Without it the session lasts only while the browser is open (sessionStorage).
+ * The password itself is never stored anywhere.
+ */
+export function startSession(email: string, response: any, remember = false) {
   const name = dig(response, ["fullName", "name", "userName", "username", "displayName"]) || email.split("@")[0];
   const token = dig(response, ["token", "accessToken", "access_token", "jwt", "jwtToken"]);
   const s: Session = {
@@ -64,14 +69,17 @@ export function startSession(email: string, response: any) {
     expiresAt: dig(response, ["expiration", "expiresAt", "expires"]),
     loggedInAt: new Date().toISOString(),
   };
-  localStorage.setItem(KEY, JSON.stringify(s));
+  const keep = remember ? localStorage : sessionStorage;
+  const other = remember ? sessionStorage : localStorage;
+  keep.setItem(KEY, JSON.stringify(s));
+  try { other.removeItem(KEY); } catch {}
   window.dispatchEvent(new Event("session-change"));
   return s;
 }
 
 export function getSession(): Session | null {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY) || sessionStorage.getItem(KEY);
     if (!raw) return null;
     const s = JSON.parse(raw) as Session;
     // The sign in stays until the visitor logs out. The server token may expire, but everything
@@ -89,7 +97,7 @@ export function isTokenExpired(s: Session | null): boolean {
   return Number.isFinite(t) && t < Date.now();
 }
 
-export type Profile = { fullName?: string; email?: string; about?: string; avatar?: string; savedAt?: string };
+export type Profile = { fullName?: string; email?: string; avatar?: string; avatarId?: string; savedAt?: string };
 const PROFILE_KEY = "profile";
 
 export function getProfile(): Profile {
@@ -137,5 +145,6 @@ export function fileToAvatar(file: File, size = 256): Promise<string> {
 
 export function endSession() {
   localStorage.removeItem(KEY);
+  sessionStorage.removeItem(KEY);
   window.dispatchEvent(new Event("session-change"));
 }

@@ -378,6 +378,8 @@ export default function Dashboard() {
         const before = prev ? value[prev.mood] ?? 1 : null;
         const trend = before === null ? null : now - before;
         const label = lastBreathingMood === "better" ? "Better" : lastBreathingMood === "same" ? "Same" : "Worse";
+        const nameOf = (m?: string) => (m === "better" ? "Better" : m === "worse" ? "Worse" : "Same");
+        const prevName = prev ? nameOf(prev.mood) : "";
         const tone = lastBreathingMood === "better"
           ? "border-green-400 bg-green-50/60 text-green-800"
           : lastBreathingMood === "worse"
@@ -389,10 +391,10 @@ export default function Dashboard() {
             <div className="mt-1 flex items-center gap-2">
               <p className="text-2xl font-bold">{label}</p>
               {trend !== null && (
-                <span className="flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-sm font-semibold" aria-label={trend > 0 ? "Better than last time" : trend < 0 ? "Worse than last time" : "Same as last time"}>
+                <span className="flex items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-sm font-semibold" aria-label={trend > 0 ? `Up from ${prevName} last session` : trend < 0 ? `Down from ${prevName} last session` : "Same as last session"}>
                   {trend > 0 ? "↑" : trend < 0 ? "↓" : "→"}
                   <span className="text-xs font-medium">
-                    {trend > 0 ? "better than last time" : trend < 0 ? "worse than last time" : "same as last time"}
+                    {trend > 0 ? `up from ${prevName}` : trend < 0 ? `down from ${prevName}` : "same as last session"}
                   </span>
                 </span>
               )}

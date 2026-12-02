@@ -24,6 +24,7 @@ import { Eye, EyeOff, Lock } from 'lucide-react';
 export default function Login() {
 
 const [showPassword, setShowPassword] = useState(false);
+const [remember, setRemember] = useState(false);
 
 const Route = useRouter()
 
@@ -45,7 +46,7 @@ const LoginSchema = z.object({
             toast.error(r.error, { position: "top-center" });
             return;
         }
-        const s = startSession(data.email ?? data.Email ?? "", r.data);
+        const s = startSession(data.email ?? data.Email ?? "", r.data, remember);
         toast.success(`Welcome back, ${s.name}`, { position: "top-center" });
         Route.push("/");
     };
@@ -105,6 +106,19 @@ const LoginSchema = z.object({
     />
 </FieldGroup>
 </FieldSet>
+    <label htmlFor="remember" className='mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-[#518D70]/25 bg-white/70 p-3'>
+        <input
+            id="remember"
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => setRemember(e.target.checked)}
+            className='mt-0.5 h-4 w-4 shrink-0 rounded border-[#518D70] accent-[#518D70]'
+        />
+        <span>
+            <span className='block text-sm font-semibold text-[#42534e]'>Keep me signed in</span>
+            <span className='block text-xs text-[#5b6b64]'>Stays signed in on this device for 30 days. Leave it off on a shared computer.</span>
+        </span>
+    </label>
     <div className='mb-1 mt-3 text-right'>
         <Link href="/forgetpassword" className='text-sm font-semibold text-[#42534e] underline underline-offset-4'>Forgot password?</Link>
     </div>
