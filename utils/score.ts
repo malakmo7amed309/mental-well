@@ -33,7 +33,7 @@ export const overallIndex = (phq: number, gad: number) =>
   Math.round(((phq / 27 + gad / 21) / 2) * 100);
 
 export const needsCrisisNotice = (answers: Answers, phq: number, gad: number) =>
-  (OPTION_POINTS[answers[9]] ?? 0) > 0 || phq >= 20 || gad >= 15;
+  (OPTION_POINTS[answers[9]] ?? 0) > 0 || phq >= 15 || gad >= 15;
 
 export const isComplete = (answers: Answers) =>
   [...phqQuestions, ...gadQuestions].every((q) => answers[q.id]);

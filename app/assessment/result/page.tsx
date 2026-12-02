@@ -125,6 +125,12 @@ export default function ResultPage() {
             </motion.div>
           )}
 
+          {!res.crisis && (
+            <p className="mt-6 text-center text-sm text-gray-600" data-testid="support-line">
+              Support is here if you want it: <Link href="/support" className="font-semibold text-[#2f6048] underline underline-offset-2">chat with the support guide</Link>, or call the mental health hotline <a href="tel:16328" className="font-semibold text-[#2f6048] underline underline-offset-2">16328</a> any time.
+            </p>
+          )}
+
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mt-8 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
             <h2 className="font-bold text-gray-800">{ins.title}</h2>
             <p className="mt-1 text-sm text-gray-600">{ins.message}</p>
