@@ -13,9 +13,21 @@ function friendly(status: number, body: any, fallback: string): string {
     if (typeof first === "string") return first.replace(/The (\w+) field is required\./, "$1 is required.");
   }
   const msg = body && typeof body === "object" ? (body.message || body.Message || "") : "";
-  if (typeof msg === "string" && msg && msg.length < 120 && !/ at |Exception|\\|\.cs/.test(msg)) {
+  if (typeof msg === "string" && msg) {
+    // The auth server explains password rules in its own words; say them plainly
+    // instead of hiding them behind a generic failure.
+    if (/Passwords must/i.test(msg)) {
+      const parts: string[] = [];
+      if (/at least (\d+) characters/i.test(msg)) parts.push(`at least ${(msg.match(/at least (\d+) characters/i) || [])[1]} characters`);
+      if (/uppercase/i.test(msg)) parts.push("a capital letter");
+      if (/lowercase/i.test(msg)) parts.push("a lowercase letter");
+      if (/digit|number/i.test(msg)) parts.push("a number");
+      if (/non-alphanumeric|symbol/i.test(msg)) parts.push("a symbol");
+      return `Use ${parts.join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+    }
+    if (/already (exists|registered|taken)/i.test(msg)) return "This email is already registered. Try signing in.";
     if (/invalid credentials|incorrect|wrong/i.test(msg)) return "Wrong email or password.";
-    return msg;
+    if (msg.length < 160 && !/ at |Exception|\\|\.cs/.test(msg)) return msg;
   }
   if (status === 401 || status === 403) return "Wrong email or password.";
   if (status === 409) return "This email is already registered. Try signing in.";

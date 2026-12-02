@@ -29,7 +29,8 @@ const Route = useRouter()
 const RegisterSchema = z.object({
     FullName : z.string().nonempty("Name Required").min(2,"Full name must be at least 2 character."),
     email : z.email().nonempty("Email Required"),
-    password : z.string().nonempty("Password Required").regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/ , "Enter Valid Password")
+    // Matches what the server actually accepts: 5+ characters, one capital, one number.
+    password : z.string().nonempty("Password Required").min(5, "Use at least 5 characters.").regex(/^(?=.*[A-Z])(?=.*\d).*$/, "Include a capital letter and a number.")
 })
     const RegisterForm = useForm({
         defaultValues:{
@@ -116,7 +117,7 @@ const RegisterSchema = z.object({
             {showPassword ? <EyeOff className="h-4 w-4"/> : <Eye className="h-4 w-4"/>}
         </button>
         </div>
-        <p className='text-xs text-[#42534e]/80'>At least 8 characters, with a capital letter, a number and a symbol.</p>
+        <p className='text-xs text-[#42534e]/80'>At least 5 characters, with a capital letter and a number. Longer is better.</p>
         {
             fieldState.invalid && (
                 <FieldError errors={[fieldState.error]}/>
