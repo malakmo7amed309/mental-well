@@ -10,6 +10,7 @@ import Link from "next/link";
 import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
+import Companion from "@/components/Companion";
 
 import {
   AreaChart,
@@ -283,7 +284,7 @@ export default function Dashboard() {
           Streak: {streak} {streak === 1 ? "day" : "days"}
         </p>
         <p className="text-sm text-gray-600">
-          Keep checking in daily to maintain progress
+          A missed day does not undo anything
         </p>
       </div>
 
@@ -309,6 +310,11 @@ export default function Dashboard() {
 
 
 
+
+      {/* COMPANION */}
+      <div className="mb-6">
+        <Companion />
+      </div>
 
       {/*  DYNAMIC STATUS CARD */}
       {safeHistory.length === 0 ? (
