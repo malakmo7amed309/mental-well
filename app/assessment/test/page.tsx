@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLang } from "@/lib/i18n";
 
 import { allQuestions } from "@/data/questions";
 import { options } from "@/data/options";
@@ -12,12 +13,21 @@ import ProgressBar from "@/components/ProgressBar";
 import OptionButton from "@/components/OptionButton";
 
 const SECTION_TITLE = {
-  phq: "Part 1 of 2: Mood (PHQ-9)",
-  gad: "Part 2 of 2: Worry and anxiety (GAD-7)",
+  phq: "ts.part1",
+  gad: "ts.part2",
 } as const;
+
+/** The answer values stay English; only what is shown changes. */
+const OPTION_KEY: Record<string, string> = {
+  "Not at all": "ts.opt1",
+  "Several days": "ts.opt2",
+  "More than half the days": "ts.opt3",
+  "Nearly every day": "ts.opt4",
+};
 
 export default function TestPage() {
   const router = useRouter();
+  const { t } = useLang();
 
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -49,16 +59,13 @@ export default function TestPage() {
     return (
       <div className="grid min-h-[calc(100vh-64px)] place-items-center bg-gradient-to-br from-gray-50 via-green-50 to-blue-50 px-4 py-10">
         <div className="max-w-md rounded-3xl bg-white/85 p-8 text-center shadow-xl ring-1 ring-black/5">
-          <h1 className="text-xl font-extrabold text-gray-800">Sign in to take the check-in</h1>
-          <p className="mt-2 text-sm text-gray-600">
-            The check-in is saved to your account so your results, your history and your report carry your name.
-            Everything else in Mental Well stays open to you without an account.
-          </p>
+          <h1 className="text-xl font-extrabold text-gray-800">{t("ts.signInTitle")}</h1>
+          <p className="mt-2 text-sm text-gray-600">{t("ts.signInBody")}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href={`/login?next=${next}`} className="rounded-xl bg-[#2f7d6b] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#276a5a]">Sign in</Link>
-            <Link href={`/register?next=${next}`} className="rounded-xl border border-[#2f7d6b]/40 bg-white px-6 py-3 font-semibold text-[#276a5a] transition hover:bg-gray-50">Create an account</Link>
+            <Link href={`/login?next=${next}`} className="rounded-xl bg-[#2f7d6b] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#276a5a]">{t("ts.signIn")}</Link>
+            <Link href={`/register?next=${next}`} className="rounded-xl border border-[#2f7d6b]/40 bg-white px-6 py-3 font-semibold text-[#276a5a] transition hover:bg-gray-50">{t("ts.create")}</Link>
           </div>
-          <p className="mt-5 text-xs text-gray-500">You will come straight back here after signing in.</p>
+          <p className="mt-5 text-xs text-gray-500">{t("ts.signInHint")}</p>
         </div>
       </div>
     );
@@ -87,17 +94,15 @@ export default function TestPage() {
     <div className="min-h-[calc(100vh-64px)] bg-gradient-to-br from-gray-50 via-green-50 to-blue-50 px-4 py-8">
       <div className="mx-auto max-w-xl">
         <div className="mb-5 text-center">
-          <h1 className="text-2xl font-extrabold text-gray-800">Mental Health Check-in</h1>
-          <p className="mt-1 text-sm text-gray-500">
-            Over the <strong>last 2 weeks</strong>, how often have you been bothered by the following?
-          </p>
+          <h1 className="text-2xl font-extrabold text-gray-800">{t("ts.title")}</h1>
+          <p className="mt-1 text-sm text-gray-500">{t("ts.prompt")}</p>
         </div>
 
         <ProgressBar value={((current + 1) / total) * 100} />
 
         <div className="mt-4 flex items-center justify-between text-sm text-gray-500">
-          <span className="font-semibold text-[#276a5a]">{SECTION_TITLE[q.section]}</span>
-          <span>Question {current + 1} of {total}</span>
+          <span className="font-semibold text-[#276a5a]">{t(SECTION_TITLE[q.section])}</span>
+          <span>{t("ts.question")} {current + 1} {t("ts.of")} {total}</span>
         </div>
 
         <div className="mt-4 rounded-3xl bg-white/80 p-6 shadow-lg ring-1 ring-black/5 backdrop-blur">
@@ -109,10 +114,10 @@ export default function TestPage() {
               exit={{ opacity: 0, x: -24 }}
               transition={{ duration: 0.2 }}
             >
-              <h2 className="text-xl font-bold leading-snug text-gray-800">{q.question}</h2>
+              <h2 dir="auto" className="text-xl font-bold leading-snug text-gray-800">{q.question}</h2>
               <div className="mt-6 space-y-3">
                 {options.map((opt) => (
-                  <OptionButton key={opt} text={opt} onClick={() => handleAnswer(opt)} selected={answers[q.id] === opt} />
+                  <OptionButton key={opt} text={t(OPTION_KEY[opt] as "ts.opt1")} onClick={() => handleAnswer(opt)} selected={answers[q.id] === opt} />
                 ))}
               </div>
             </motion.div>
@@ -120,7 +125,7 @@ export default function TestPage() {
 
           {error && (
             <p role="alert" className="mt-4 animate-shake text-sm text-red-500">
-              Please choose an answer before continuing
+              {t("ts.needAnswer")}
             </p>
           )}
 
@@ -130,10 +135,10 @@ export default function TestPage() {
               disabled={current === 0}
               className="rounded-xl bg-gray-100 px-5 py-2.5 font-medium text-gray-700 transition hover:bg-gray-200 disabled:opacity-40"
             >
-              Back
+              {t("ts.back")}
             </button>
             <button onClick={handleNext} className="rounded-xl bg-[#2f7d6b] px-6 py-2.5 font-semibold text-white shadow transition hover:bg-[#276a5a]">
-              {current === total - 1 ? "Review answers" : "Next"}
+              {current === total - 1 ? t("ts.review") : t("ts.next")}
             </button>
           </div>
         </div>

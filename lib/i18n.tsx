@@ -286,6 +286,28 @@ const DICT = {
 
 
 
+
+  // assessment test
+  "ts.title": { en: "Mental Health Check-in", ar: "فحص الصحة النفسية" },
+  "ts.prompt": { en: "Over the last 2 weeks, how often have you been bothered by the following?", ar: "خلال الأسبوعين اللي فاتوا، قد إيه اتضايقت من الحاجات دي؟" },
+  "ts.part1": { en: "Part 1 of 2: Mood (PHQ-9)", ar: "الجزء 1 من 2: المزاج (PHQ-9)" },
+  "ts.part2": { en: "Part 2 of 2: Worry and anxiety (GAD-7)", ar: "الجزء 2 من 2: القلق والتوتر (GAD-7)" },
+  "ts.question": { en: "Question", ar: "سؤال" },
+  "ts.of": { en: "of", ar: "من" },
+  "ts.needAnswer": { en: "Please choose an answer before continuing", ar: "اختار إجابة قبل ما تكمل" },
+  "ts.back": { en: "Back", ar: "رجوع" },
+  "ts.next": { en: "Next", ar: "التالي" },
+  "ts.review": { en: "Review answers", ar: "راجع إجاباتك" },
+  "ts.signInTitle": { en: "Sign in to take the check-in", ar: "سجّل دخول عشان تعمل الفحص" },
+  "ts.signInBody": { en: "The check-in is saved to your account so your results, your history and your report carry your name. Everything else in Mental Well stays open to you without an account.", ar: "الفحص بيتحفظ في حسابك عشان نتيجتك وتاريخك وتقريرك يبقى فيهم اسمك. باقي Mental Well مفتوح ليك من غير حساب." },
+  "ts.signIn": { en: "Sign in", ar: "تسجيل الدخول" },
+  "ts.create": { en: "Create an account", ar: "اعمل حساب" },
+  "ts.signInHint": { en: "You will come straight back here after signing in.", ar: "هترجع هنا على طول بعد ما تسجّل." },
+  "ts.opt1": { en: "Not at all", ar: "مش خالص" },
+  "ts.opt2": { en: "Several days", ar: "أيام قليلة" },
+  "ts.opt3": { en: "More than half the days", ar: "أكتر من نص الأيام" },
+  "ts.opt4": { en: "Nearly every day", ar: "كل يوم تقريباً" },
+
   // review page
 "rv.title": { en: "Review your answers", ar: "راجع إجاباتك"},
 "rv.hint": { en: "Tap any answer to change it.", ar: "دوس على أي إجابة تغيّرها."},
