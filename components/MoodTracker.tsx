@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/lib/i18n";
+
 import { useState } from "react";
 
 const moods = [
@@ -11,6 +13,7 @@ const moods = [
 ];
 
 export default function MoodTracker() {
+  const { t } = useLang();
   const [selectedMood, setSelectedMood] = useState("");
 
   const saveMood = (mood: string) => {
@@ -61,7 +64,7 @@ export default function MoodTracker() {
   return (
     <div className="bg-white rounded-2xl p-5 shadow">
       <h2 className="font-bold mb-4">
-        How are you feeling today?
+        {t("d.howToday")}
       </h2>
 
       <div className="flex gap-3 flex-wrap">

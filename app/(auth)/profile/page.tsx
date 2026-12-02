@@ -16,6 +16,7 @@ import {
 } from '@/lib/auth';
 import { AVATARS, AvatarArt, isAvatarId } from '@/lib/avatars';
 import { Button } from '@/components/ui/button';
+import { useLang } from '@/lib/i18n';
 
 /** Everything Mental Well saves in this browser. The account itself and the theme are not touched. */
 const LOCAL_DATA_KEYS = [
@@ -25,6 +26,7 @@ const LOCAL_DATA_KEYS = [
 ];
 
 export default function ProfilePage() {
+  const { t } = useLang();
   const [mounted, setMounted] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile>({});
@@ -65,7 +67,7 @@ export default function ProfilePage() {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      toast.error('Please choose an image file.');
+      toast.error(t("p.badImage"));
       return;
     }
     setBusy(true);
@@ -73,9 +75,9 @@ export default function ProfilePage() {
       const dataUrl = await fileToAvatar(file);
       setAvatar(dataUrl);
       setAvatarId(undefined);
-      keepNow({ avatar: dataUrl, avatarId: undefined }, 'Photo saved. It is in the navbar now.');
+      keepNow({ avatar: dataUrl, avatarId: undefined }, t("p.photoSaved"));
     } catch {
-      toast.error('That photo could not be read. Try a different one.');
+      toast.error(t("p.badPhoto"));
     } finally {
       setBusy(false);
       if (fileRef.current) fileRef.current.value = '';
@@ -85,26 +87,26 @@ export default function ProfilePage() {
   const pickAvatar = (id: string) => {
     setAvatarId(id);
     setAvatar(undefined);
-    keepNow({ avatar: undefined, avatarId: id }, 'Avatar saved. It is in the navbar now.');
+    keepNow({ avatar: undefined, avatarId: id }, t("p.avatarSaved"));
   };
 
   const useInitials = () => {
     setAvatarId(undefined);
     setAvatar(undefined);
-    keepNow({ avatar: undefined, avatarId: undefined }, 'Showing your initials.');
+    keepNow({ avatar: undefined, avatarId: undefined }, t("p.showingInitials"));
   };
 
   const onSave = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = name.trim();
     if (clean.length < 2) {
-      toast.error('Please write your name (at least 2 letters).');
+      toast.error(t("p.needName"));
       return;
     }
     const merged: Profile = { fullName: clean, email: email.trim(), avatar, avatarId };
     saveProfile(merged);
     setProfile({ ...merged, savedAt: new Date().toISOString() });
-    toast.success('Profile saved on this device.');
+    toast.success(t("p.profileSaved"));
   };
 
   const clearMyData = () => {
@@ -115,7 +117,7 @@ export default function ProfilePage() {
     setName(session?.name || '');
     setProfile({});
     window.dispatchEvent(new Event('session-change'));
-    toast.success('Your data on this device was cleared.');
+    toast.success(t("p.cleared"));
   };
 
   if (!mounted) return null;
@@ -128,9 +130,9 @@ export default function ProfilePage() {
       <div className="mx-auto max-w-3xl space-y-6">
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-3xl font-extrabold text-gray-800">My profile</h1>
+          <h1 className="text-3xl font-extrabold text-gray-800">{t("p.title")}</h1>
           {session && (
-            <Button variant="outline" onClick={() => { endSession(); window.location.href = '/'; }}>Log out</Button>
+            <Button variant="outline" onClick={() => { endSession(); window.location.href = '/'; }}>{t("p.logout")}</Button>
           )}
         </div>
 
@@ -156,16 +158,16 @@ export default function ProfilePage() {
             <div className="w-full space-y-2 text-center sm:text-left">
               <p className="text-xl font-bold text-gray-800">{displayName}</p>
               <p className="text-sm text-gray-500">
-                {session ? session.email : 'Not signed in. This profile is saved in this browser only.'}
+                {session ? session.email : t("p.notSigned")}
               </p>
               <div className="flex flex-wrap justify-center gap-2 pt-1 sm:justify-start">
                 <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onPick} />
                 <Button type="button" variant="outline" onClick={() => fileRef.current?.click()} disabled={busy} className="gap-2">
-                  <Camera size={16} /> {avatar ? 'Change photo' : 'Upload a photo'}
+                  <Camera size={16} /> {avatar ? t("p.change") : t("p.upload")}
                 </Button>
                 {hasFace && (
                   <Button type="button" variant="outline" onClick={useInitials} className="gap-2 border-red-200 text-red-600 hover:bg-red-50">
-                    <Trash2 size={16} /> Use initials
+                    <Trash2 size={16} /> {t("p.useInitials")}
                   </Button>
                 )}
               </div>
@@ -174,8 +176,8 @@ export default function ProfilePage() {
 
           {/* Avatar picker */}
           <div className="mt-7">
-            <p className="text-sm font-semibold text-[#276a5a]">Or pick an avatar</p>
-            <p className="mt-1 text-xs text-gray-400">No photo needed. These are drawn for Mental Well, and one tap saves your choice.</p>
+            <p className="text-sm font-semibold text-[#276a5a]">{t("p.pickAvatar")}</p>
+            <p className="mt-1 text-xs text-gray-400">{t("p.avatarHint")}</p>
             <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-5">
               {AVATARS.map((a) => {
                 const active = !avatar && avatarId === a.id;
@@ -210,25 +212,25 @@ export default function ProfilePage() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2f7d6b]/12 text-sm font-bold text-[#1f3a33]">
                   {initialsOf(displayName === 'Guest' ? 'Mental Well' : displayName)}
                 </span>
-                <span className="text-[11px] font-medium text-gray-500">Initials</span>
+                <span className="text-[11px] font-medium text-gray-500">{t("p.initials")}</span>
               </button>
             </div>
           </div>
 
           <div className="mt-6 space-y-4">
             <div>
-              <label htmlFor="fullName" className="mb-1 block text-sm font-semibold text-[#276a5a]">Name</label>
+              <label htmlFor="fullName" className="mb-1 block text-sm font-semibold text-[#276a5a]">{t("p.name")}</label>
               <input
                 id="fullName"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
+                placeholder={t("p.namePh")}
                 className="h-12 w-full rounded-xl border bg-white px-4 text-gray-800 outline-none focus:border-[#2f7d6b]"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="mb-1 block text-sm font-semibold text-[#276a5a]">Email</label>
+              <label htmlFor="email" className="mb-1 block text-sm font-semibold text-[#276a5a]">{t("p.email")}</label>
               <input
                 id="email"
                 type="email"
@@ -237,47 +239,46 @@ export default function ProfilePage() {
                 placeholder="you@example.com"
                 className="h-12 w-full rounded-xl border bg-white px-4 text-gray-800 outline-none focus:border-[#2f7d6b]"
               />
-              <p className="mt-1 text-xs text-gray-400">Only shown on this page. Nothing is sent anywhere.</p>
+              <p className="mt-1 text-xs text-gray-400">{t("p.emailNote")}</p>
             </div>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button type="submit" disabled={busy} className="h-11 rounded-xl bg-[#2f7d6b] px-6 font-semibold text-white hover:bg-[#457a60]">
-              Save profile
+              {t("p.save")}
             </Button>
-            {profile.savedAt && <span className="text-xs text-gray-400">Saved {new Date(profile.savedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>}
+            {profile.savedAt && <span className="text-xs text-gray-400">{t("p.savedOn")} {new Date(profile.savedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>}
           </div>
         </form>
 
         {!session && (
           <div className="rounded-2xl border border-[#2f7d6b]/20 bg-[#2f7d6b]/8 p-5 text-sm text-[#1f3a33]">
-            <p className="font-semibold">Browsing without an account is fine.</p>
+            <p className="font-semibold">{t("p.guestStrong")}</p>
             <p className="mt-1 text-[#3d5a4d]">
-              Everything in Mental Well works without signing in. An account is only useful if you want your name on the report.
+              {t("p.guestBody")}
               {' '}
-              <Link href="/register" className="font-semibold underline underline-offset-4">Create one</Link> or
+              <Link href="/register" className="font-semibold underline underline-offset-4">{t("p.create")}</Link> {t("p.or")}
               {' '}
-              <Link href="/login" className="font-semibold underline underline-offset-4">sign in</Link>.
+              <Link href="/login" className="font-semibold underline underline-offset-4">{t("p.signIn")}</Link>.
             </p>
           </div>
         )}
 
         {/* Your data */}
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-red-100">
-          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-800"><UserRound size={18} /> Your data on this device</h2>
+          <h2 className="flex items-center gap-2 text-lg font-bold text-gray-800"><UserRound size={18} /> {t("p.dataTitle")}</h2>
           <p className="mt-2 text-sm text-gray-600">
-            Mental Well keeps your answers, results, mood check-ins, journal entries, streak and profile picture in this browser only.
-            Clearing deletes all of it from this device and cannot be undone. Your account stays.
+            {t("p.dataBody")}
           </p>
           {confirmClear ? (
             <div role="alertdialog" aria-label="Confirm clear data" className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-red-50 p-4">
-              <span className="text-sm font-medium text-red-800">Delete all saved results, check-ins and profile details?</span>
-              <Button variant="outline" onClick={() => setConfirmClear(false)}>Cancel</Button>
-              <Button className="bg-red-600 text-white hover:bg-red-700" onClick={clearMyData}>Yes, delete</Button>
+              <span className="text-sm font-medium text-red-800">{t("p.confirm")}</span>
+              <Button variant="outline" onClick={() => setConfirmClear(false)}>{t("p.cancel")}</Button>
+              <Button className="bg-red-600 text-white hover:bg-red-700" onClick={clearMyData}>{t("p.yesDelete")}</Button>
             </div>
           ) : (
             <Button variant="outline" className="mt-4 border-red-300 text-red-700 hover:bg-red-50" onClick={() => setConfirmClear(true)}>
-              Clear my data
+              {t("p.clear")}
             </Button>
           )}
         </div>

@@ -12,7 +12,19 @@ export const doctors = [
       "Provides personalized, evidence-based care in a supportive environment"
     ],
     languages: "Arabic, English",
-    availability: "Sat - Wed (10 AM - 5 PM)"
+    availability: "Sat - Wed (10 AM - 5 PM)",
+    ar: {
+      specialty: "أخصائي نفسي إكلينيكي",
+      experience: "خبرة 8 سنين",
+      bio: [
+        "أخصائي نفسي إكلينيكي بخبرة أكتر من 8 سنين",
+        "بيساعد الناس تتغلب على القلق والاكتئاب والضغط والتحديات النفسية",
+        "متخصص في العلاج المعرفي السلوكي (CBT)",
+        "بيقدم رعاية مبنية على الأدلة، وبشكل شخصي وفي بيئة داعمة"
+      ],
+      languages: "عربي، إنجليزي",
+      availability: "السبت - الأربعاء (10 ص - 5 م)"
+    }
   },
   {
     id: 2,
@@ -27,7 +39,19 @@ export const doctors = [
       "Focuses on holistic patient care"
     ],
     languages: "Arabic, English",
-    availability: "Sun - Thu (12 PM - 6 PM)"
+    availability: "Sun - Thu (12 PM - 6 PM)",
+    ar: {
+      specialty: "طبيبة نفسية",
+      experience: "خبرة 12 سنة",
+      bio: [
+        "طبيبة نفسية بخلفية قوية في رعاية الصحة النفسية والاضطرابات الوجدانية",
+        "خبرة في تشخيص الاضطراب ثنائي القطب ونوبات الهلع واضطرابات المزاج",
+        "بتضع خطط علاج شخصية بتجمع بين العلاج النفسي ومتابعة الدواء",
+        "بتهتم بالرعاية الشاملة للشخص مش الأعراض بس"
+      ],
+      languages: "عربي، إنجليزي",
+      availability: "الأحد - الخميس (12 م - 6 م)"
+    }
   },
   {
     id: 3,
@@ -43,6 +67,19 @@ export const doctors = [
       "Provides compassionate and personalized care"
     ],
     languages: "Arabic",
-    availability: "Mon - Fri (9 AM - 3 PM)"
+    availability: "Mon - Fri (9 AM - 3 PM)",
+    ar: {
+      specialty: "مرشدة صحة نفسية",
+      experience: "خبرة 6 سنين",
+      bio: [
+        "مرشدة صحة نفسية بخبرة أكتر من 6 سنين",
+        "بتتعامل مع القلق والاكتئاب والاضطرابات المرتبطة بالضغط",
+        "متخصصة في العلاج المعرفي السلوكي (CBT)",
+        "بتساعد الناس يبنيوا طرق صحية للتعامل مع الصعب",
+        "بتقدم رعاية شخصية وبكل تعاطف"
+      ],
+      languages: "عربي",
+      availability: "الاثنين - الجمعة (9 ص - 3 م)"
+    }
   }
 ];

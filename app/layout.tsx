@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/Providers";
 import { LangProvider } from "@/lib/i18n";
 import SiteFooter from "@/components/SiteFooter";
+import LanguageGate from "@/components/LanguageGate";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -27,7 +28,7 @@ export default function RootLayout({
         {/* Set the saved theme before the first paint so the page never flashes white. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}if(localStorage.getItem('textSize')==='large'){document.documentElement.style.fontSize='125%';}if(localStorage.getItem('lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}if(localStorage.getItem('textSize')==='large'){document.documentElement.style.fontSize='125%';}if(localStorage.getItem('lang')!=='en'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`,
           }}
         />
       </head>
@@ -36,6 +37,7 @@ export default function RootLayout({
         <Navbar />
         <Providers>{children}</Providers>
         <SiteFooter />
+        <LanguageGate />
       </LangProvider>
         <Toaster richColors position="top-center" />
       </body>

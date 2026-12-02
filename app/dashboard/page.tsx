@@ -11,6 +11,7 @@ import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
 import Companion from "@/components/Companion";
+import { useLang } from "@/lib/i18n";
 
 import {
   AreaChart,
@@ -23,6 +24,7 @@ import {
 } from "recharts";
 
 export default function Dashboard() {
+  const { t, lang } = useLang();
   const [history, setHistory] = useState<any[]>([]);
   const [randomTip, setRandomTip] = useState("");
   const [randomQuote, setRandomQuote] = useState("");
@@ -212,7 +214,7 @@ export default function Dashboard() {
   const lastMood =
     moodHistory.length > 0
       ? moodHistory[moodHistory.length - 1].mood
-      : "No mood yet";
+      : t("d.noMood");
   
 
 
@@ -221,7 +223,7 @@ export default function Dashboard() {
       ? Object.keys(moodCounts).reduce((a, b) =>
           moodCounts[a] > moodCounts[b] ? a : b
         )
-      : "No data";
+      : t("d.noData");
 
 
 
@@ -275,33 +277,33 @@ export default function Dashboard() {
 
       {/* TITLE */}
       <motion.h1 className="text-2xl font-bold mb-6">
-        Mental Health Dashboard
+        {t("d.title")}
       </motion.h1>
 
       {/* STREAK */}
       <div className="bg-[#2f7d6b1A] p-4 rounded-2xl shadow mb-6">
         <p className="font-bold">
-          Streak: {streak} {streak === 1 ? "day" : "days"}
+          {t("d.streak")}: {streak} {streak === 1 ? t("d.day") : t("d.days")}
         </p>
         <p className="text-sm text-gray-600">
-          A missed day does not undo anything
+          {t("d.noUndo")}
         </p>
       </div>
 
       {/* STATS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="bg-white p-4 rounded-xl shadow">
-          <p>Total Assessments</p>
+          <p>{t("d.total")}</p>
           <p className="text-2xl font-bold">{safeHistory.length}</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl shadow">
-          <p>Average mood score (PHQ-9, 0-27)</p>
+          <p>{t("d.avg")}</p>
           <p className="text-2xl font-bold">{avg.toFixed(1)}</p>
         </div>
 
         <div className="bg-white p-4 rounded-xl shadow">
-          <p>Latest mood score (PHQ-9, 0-27)</p>
+          <p>{t("d.latest")}</p>
           <p className="text-2xl font-bold">{ordered.length ? scoreOf(latest) : 0}</p>
         </div>
       </div>
@@ -319,7 +321,7 @@ export default function Dashboard() {
       {/*  DYNAMIC STATUS CARD */}
       {safeHistory.length === 0 ? (
         <div className="p-5 rounded-2xl shadow mb-6 border-l-4 border-[#2f7d6b] bg-white">
-          <h2 className="font-bold">No result yet</h2>
+          <h2 className="font-bold">{t("d.noResult")}</h2>
           <p className="text-sm text-gray-700 mt-1">
             Take the short check-in and your score, level and history will appear here.
           </p>
@@ -363,25 +365,25 @@ export default function Dashboard() {
       {/* QUOTE + TIP */}
       <div className="grid md:grid-cols-2 gap-4 mb-6">
         <div className="bg-white p-5 rounded-2xl shadow">
-          <h2>💬 Daily Quote</h2>
+          <h2>{t("d.quote")}</h2>
           <p className="italic text-gray-600">"{randomQuote}"</p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl shadow">
-          <h2> 💡Tip</h2>
+          <h2>{t("d.tip")}</h2>
           <p>{randomTip}</p>
         </div>
       </div>
 
       {/* BREATHING */}
       <div className="bg-white p-5 rounded-2xl shadow mb-6">
-        <h2>Relaxation Exercise</h2>
+        <h2>{t("d.relax")}</h2>
 
         <Link
           href="/breathing"
           className="inline-block mt-2 px-5 py-2 bg-[#2f7d6b] text-white rounded-xl"
         >
-          Start Breathing
+          {t("d.startBreathing")}
         </Link>
       </div>
 
@@ -405,7 +407,7 @@ export default function Dashboard() {
             : "border-gray-300 bg-gray-50 text-gray-700";
         return (
           <div className={`rounded-xl border-l-4 p-4 shadow ${tone}`}>
-            <p className="text-sm opacity-70">After your breathing session</p>
+            <p className="text-sm opacity-70">{t("d.afterBreathing")}</p>
             <div className="mt-1 flex items-center gap-2">
               <p className="text-2xl font-bold">{label}</p>
               {trend !== null && (
@@ -436,7 +438,7 @@ export default function Dashboard() {
       {/* INSIGHT */}
       {safeHistory.length > 1 && (
       <div className="bg-white p-5 rounded-2xl shadow mb-6">
-        <h2 className="text-lg font-semibold text-gray-700">Insight</h2>
+        <h2 className="text-lg font-semibold text-gray-700">{t("d.insight")}</h2>
         <p>{insight}</p>
       </div>
       )}
@@ -449,11 +451,11 @@ export default function Dashboard() {
 {/* Anxiety Over Time */}
 <div className="bg-white p-6 rounded-[30px] shadow-md">
   <h2 className="text-xl font-semibold mb-4 text-gray-700">
-    Mood and anxiety over time
+    {t("d.chartScore")}
   </h2>
 
   {safeHistory.length === 0 ? (
-    <EmptyChart text="No check-ins yet. Take the assessment and your scores will show up here." />
+    <EmptyChart text={t("d.emptyScores")} />
   ) : (
   <ResponsiveContainer width="100%" height={280}>
     <AreaChart data={ordered}>
@@ -478,7 +480,7 @@ export default function Dashboard() {
       <Area
         type="monotone"
         dataKey="phq"
-        name="Mood (PHQ-9)"
+        name={t("d.phq")}
         stroke="#2f7d6b"
         strokeWidth={3}
         fill="url(#energyGradient)"
@@ -486,7 +488,7 @@ export default function Dashboard() {
       <Area
         type="monotone"
         dataKey="gad"
-        name="Anxiety (GAD-7)"
+        name={t("d.gad")}
         stroke="#6b8ccf"
         strokeWidth={3}
         fillOpacity={0}
@@ -508,11 +510,11 @@ export default function Dashboard() {
 <div className="bg-white p-6 rounded-[30px] shadow-md mt-6">
 
   <h2 className="text-xl font-semibold mb-4 text-gray-700">
-    Mood Journey 😊
+    {t("d.chartMood")}
   </h2>
 
   {moodChartData.length === 0 ? (
-    <EmptyChart text="No moods logged yet. Use the check-in below to record how you feel today." />
+    <EmptyChart text={t("d.emptyMoods")} />
   ) : (
   <ResponsiveContainer width="100%" height={280}>
     <AreaChart data={moodChartData}>
@@ -554,7 +556,7 @@ export default function Dashboard() {
       transition={{ type: "spring", stiffness: 200 }}
       className={`p-4 rounded-xl shadow bg-white ${currentMoodColor}`}
     >
-      <p className="text-sm opacity-70">Last Mood</p>
+      <p className="text-sm opacity-70">{t("d.lastMood")}</p>
       <p className="font-bold text-lg flex items-center gap-2">
         {moodEmoji[lastMood]} {lastMood}
       </p>
@@ -566,7 +568,7 @@ export default function Dashboard() {
       transition={{ type: "spring", stiffness: 200 }}
       className="p-4 rounded-xl shadow bg-white"
     >
-      <p className="text-sm text-gray-500">Most Common Mood</p>
+      <p className="text-sm text-gray-500">{t("d.commonMood")}</p>
       <p className="font-bold text-lg flex items-center gap-2">
         {moodEmoji[mostCommonMood]} {mostCommonMood}
       </p>
@@ -583,16 +585,16 @@ export default function Dashboard() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-700">
-              <Lock size={16} /> Private journal
+              <Lock size={16} /> {t("d.journalTitle")}
             </h2>
             <p className="mt-1 text-sm text-gray-500">
               {journalCount > 0
-                ? `${journalCount} ${journalCount === 1 ? "entry" : "entries"} saved on this device. Only you can read it.`
-                : "A quiet place to write the day down. Saved on this device only, never shared."}
+                ? `${journalCount} ${lang === "ar" ? t("j.many") : journalCount === 1 ? "entry" : "entries"} ${lang === "ar" ? "" : "saved on this device. Only you can read it."}`
+                : t("d.journalEmpty")}
             </p>
           </div>
           <Link href="/journal" className="rounded-xl bg-[#2f7d6b] px-5 py-2 text-sm font-semibold text-white hover:bg-[#457a60]">
-            {journalCount > 0 ? "Open journal" : "Write an entry"}
+            {journalCount > 0 ? t("d.journalOpen") : t("d.journalWrite")}
           </Link>
         </div>
       </div>

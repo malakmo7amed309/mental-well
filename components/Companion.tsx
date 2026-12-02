@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useLang } from "@/lib/i18n";
 
 /**
  * A small plant that grows with the care someone has already given themselves.
@@ -11,12 +12,12 @@ import { motion } from "framer-motion";
  */
 
 const STAGES = [
-  { name: "A seed", line: "It is waiting in the soil. One check-in is enough to start it." },
-  { name: "First leaves", line: "It came up. That is all it had to do today." },
-  { name: "A small plant", line: "Growing quietly, at its own pace." },
-  { name: "A young plant", line: "It does not count the days you were away." },
-  { name: "In flower", line: "Still here, still slow. Nothing is expected of you." },
-];
+  { name: "c.stage0", line: "c.line0" },
+  { name: "c.stage1", line: "c.line1" },
+  { name: "c.stage2", line: "c.line2" },
+  { name: "c.stage3", line: "c.line3" },
+  { name: "c.stage4", line: "c.line4" },
+] as const;
 
 function readCount(key: string) {
   try {
@@ -64,6 +65,7 @@ function stageFor(n: number) {
 }
 
 export default function Companion() {
+  const { t } = useLang();
   const [count, setCount] = useState(0);
   const [last, setLast] = useState<Date | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -90,7 +92,7 @@ export default function Companion() {
     >
       <div className="flex items-center gap-4">
         <div className="shrink-0">
-          <svg width="96" height="112" viewBox="0 0 96 112" role="img" aria-label={`Your plant: ${info.name.toLowerCase()}`}>
+          <svg width="96" height="112" viewBox="0 0 96 112" role="img" aria-label={t(info.name)}>
             <ellipse cx="48" cy="104" rx="26" ry="4" className="fill-black/10 dark:fill-black/30" />
             <path d="M26 80h44l-6 22H32z" className="fill-[#c98f6f] dark:fill-[#a9714f]" />
             <rect x="22" y="73" width="52" height="10" rx="3.5" className="fill-[#dda98c] dark:fill-[#bd8158]" />
@@ -151,9 +153,9 @@ export default function Companion() {
 
         <div className="min-w-0">
           <p className="text-sm font-semibold text-gray-700" data-testid="companion-stage">
-            {info.name}
+            {t(info.name)}
           </p>
-          <p className="mt-1 text-sm leading-relaxed text-gray-600">{info.line}</p>
+          <p className="mt-1 text-sm leading-relaxed text-gray-600">{t(info.line)}</p>
           <p className="mt-1.5 text-xs text-gray-400">
             {count === 0
               ? "Nothing counted yet. There is no rush."
@@ -165,9 +167,9 @@ export default function Companion() {
 
       {stage < 4 && (
         <p className="mt-3 border-t border-black/5 pt-3 text-xs text-gray-400">
-          It grows with check-ins, moods and journal entries, and it never wilts.{" "}
+          {t("c.hint")}{" "}
           <Link href="/assessment" className="font-semibold text-[#2f7d6b] underline underline-offset-4">
-            Take a check-in
+            {t("c.cta")}
           </Link>
         </p>
       )}
