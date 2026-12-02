@@ -9,6 +9,7 @@ import { Download, Phone, Wind, Stethoscope, BookOpen } from "lucide-react";
 import { calculatePhq, calculateGad, phqLevel, gadLevel, levelColor, overallIndex, needsCrisisNotice, isComplete } from "@/utils/score";
 import { getInsights } from "@/utils/ailnsights";
 import { generateReport } from "@/utils/generateReport";
+import { getSession } from "@/lib/auth";
 
 type Result = { phq: number; gad: number; crisis: boolean };
 
@@ -136,7 +137,7 @@ export default function ResultPage() {
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
-              onClick={() => generateReport({ phq: res.phq, gad: res.gad, phqLevel: pl, gadLevel: gl, recommendation: ins.action })}
+              onClick={() => generateReport({ phq: res.phq, gad: res.gad, phqLevel: pl, gadLevel: gl, recommendation: ins.action, name: getSession()?.name })}
               className="inline-flex items-center gap-2 rounded-xl bg-[#518D70] px-6 py-3 font-semibold text-white shadow transition hover:bg-[#447a60]"
             >
               <Download size={18} /> Download PDF report
