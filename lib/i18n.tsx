@@ -340,7 +340,8 @@ const DICT = {
 
   // assessment test
   "ts.title": { en: "Mental Health Check-in", ar: "فحص الصحة النفسية" },
-  "ts.prompt": { en: "Over the last 2 weeks, how often have you been bothered by the following?", ar: "خلال الأسبوعين اللي فاتوا، قد إيه اتضايقت من الحاجات دي؟" },
+  "ts.prompt": { en: "Over the last 2 weeks, how often have you been bothered by any of the following problems?", ar: "على مدار الأسبوعين الماضيين، كم مرة أزعجتك أي من المشاكل التالية؟" },
+  "ts.source": { en: "Questions and answers follow the published Arabic translations of both questionnaires.", ar: "الأسئلة والإجابات على الترجمة العربية المنشورة للاستبيانين." },
   "ts.part1": { en: "Part 1 of 2: Mood (PHQ-9)", ar: "الجزء 1 من 2: المزاج (PHQ-9)" },
   "ts.part2": { en: "Part 2 of 2: Worry and anxiety (GAD-7)", ar: "الجزء 2 من 2: القلق والتوتر (GAD-7)" },
   "ts.question": { en: "Question", ar: "سؤال" },

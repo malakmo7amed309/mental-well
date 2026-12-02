@@ -9,7 +9,7 @@ import { useLang } from "@/lib/i18n";
 
 export default function ReviewPage() {
   const router = useRouter();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [answers, setAnswers] = useState<Record<number, string>>({});
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function ReviewPage() {
               onClick={() => router.push(`/assessment/test?go=${index}`)}
               className={`w-full rounded-xl border p-4 text-start transition hover:shadow ${answers[q.id] ? "border-gray-200 bg-white dark:border-white/10 dark:bg-[#16211d]" : "border-red-400 bg-red-50 dark:bg-red-500/10"}`}
             >
-              <p dir="auto" className="text-sm font-semibold text-gray-800 dark:text-gray-100">{index + 1}. {q.question}</p>
+              <p dir="auto" className="text-sm font-semibold text-gray-800 dark:text-gray-100">{index + 1}. {lang === "ar" ? q.ar : q.question}</p>
               <p dir="auto" className={`mt-1 text-sm ${answers[q.id] ? "text-[#276a5a] dark:text-[#8fd0b8]" : "text-red-500"}`}>
                 {answers[q.id] || t("rv.notAnswered")}
               </p>

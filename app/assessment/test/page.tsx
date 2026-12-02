@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/lib/i18n";
 
 import { allQuestions } from "@/data/questions";
-import { options } from "@/data/options";
+import { options, OPTION_AR } from "@/data/options";
 import ProgressBar from "@/components/ProgressBar";
 import OptionButton from "@/components/OptionButton";
 
@@ -27,7 +27,7 @@ const OPTION_KEY: Record<string, string> = {
 
 export default function TestPage() {
   const router = useRouter();
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -96,6 +96,7 @@ export default function TestPage() {
         <div className="mb-5 text-center">
           <h1 className="text-2xl font-extrabold text-gray-800">{t("ts.title")}</h1>
           <p className="mt-1 text-sm text-gray-500">{t("ts.prompt")}</p>
+          <p className="mt-1 text-[11px] text-gray-400">{t("ts.source")}</p>
         </div>
 
         <ProgressBar value={((current + 1) / total) * 100} />
@@ -114,10 +115,10 @@ export default function TestPage() {
               exit={{ opacity: 0, x: -24 }}
               transition={{ duration: 0.2 }}
             >
-              <h2 dir="auto" className="text-xl font-bold leading-snug text-gray-800">{q.question}</h2>
+              <h2 dir="auto" className="text-xl font-bold leading-snug text-gray-800">{lang === "ar" ? q.ar : q.question}</h2>
               <div className="mt-6 space-y-3">
                 {options.map((opt) => (
-                  <OptionButton key={opt} text={t(OPTION_KEY[opt] as "ts.opt1")} onClick={() => handleAnswer(opt)} selected={answers[q.id] === opt} />
+                  <OptionButton key={opt} text={lang === "ar" ? OPTION_AR[opt] : opt} onClick={() => handleAnswer(opt)} selected={answers[q.id] === opt} />
                 ))}
               </div>
             </motion.div>
