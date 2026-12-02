@@ -48,7 +48,7 @@ export const RESOURCES: Record<"stable" | "mild" | "moderate" | "severe", Level>
         title: { en: "The How of Happiness", ar: "The How of Happiness" },
         desc: {
           en: "Sonja Lyubomirsky, a research psychologist, on what the evidence says actually raises happiness, and the habits that do it.",
-          ar: "سونيا ليوبوميرسكي، باحثة في علم النفس، عن اللي الأدلة بتقوله إنه فعلاً بيرفع السعادة، والعادات اللي بتعمل كده.",
+          ar: "سونيا ليوبوميرسكي، باحثة في علم النفس، بتشرح الأدلة بتقول إيه عن اللي بيرفع السعادة فعلاً، والعادات اللي بتعمل كده.",
         },
         link: "https://www.penguinrandomhouse.com/books/298918/the-how-of-happiness-by-sonja-lyubomirsky/",
         source: "Penguin Random House",
@@ -77,13 +77,13 @@ export const RESOURCES: Record<"stable" | "mild" | "moderate" | "severe", Level>
   },
 
   mild: {
-    title: { en: "You're improving. Keep going 🌱", ar: "انت بتتحسن. كمّل 🌱" },
+    title: { en: "You're improving. Keep going 🌱", ar: "انت بتتحسن. خليك كده 🌱" },
     articles: [
       {
         title: { en: "Stress management: techniques and strategies", ar: "التعامل مع الضغط: طرق واستراتيجيات" },
         desc: {
           en: "Practical, evidence-informed ways to lower everyday stress and keep it lower.",
-          ar: "طرق عملية مبنية على أدلة لتقليل ضغط اليوم وتخليه أقل.",
+          ar: "طرق عملية مبنية على أدلة تقلل ضغط اليوم وتخليه أخف.",
         },
         link: "https://www.helpguide.org/mental-health/stress-management",
         source: "HelpGuide",
@@ -113,7 +113,7 @@ export const RESOURCES: Record<"stable" | "mild" | "moderate" | "severe", Level>
       title: { en: "Vinyasa flow yoga", ar: "يوغا فينياسا" },
       desc: {
         en: "A gentle NHS yoga video you can follow at home. Move at your own pace and stop whenever you like.",
-        ar: "فيديو يوغا هادي من NHS تقدر تمشي عليه في البيت. اتحرك على مهلك واقف وقت ما تحب.",
+        ar: "فيديو يوغا هادي من NHS تقدر تمشي عليه في البيت. اتحرك على مهلك، ولو حسّيت إنك تعبت اقف.",
       },
       link: "https://www.nhs.uk/live-well/exercise/pilates-and-yoga/yoga-with-lj/",
       source: "NHS",
@@ -233,7 +233,7 @@ export const RESOURCES: Record<"stable" | "mild" | "moderate" | "severe", Level>
         title: { en: "Mental wellbeing audio guides", ar: "أدلة صوتية للصحة النفسية" },
         desc: {
           en: "NHS audio guides on low mood, anxiety, sleep and more. Listen with headphones.",
-          ar: "أدلة صوتية من NHS عن المزاج المنخفض والقلق والنوم وغيرهم. اسمع بالسماعات.",
+          ar: "أدلة صوتية من NHS عن المزاج المنخفض والقلق والنوم وغيرها. اسمع بالسماعات.",
         },
         link: "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/mental-wellbeing-audio-guides/",
         source: "NHS",

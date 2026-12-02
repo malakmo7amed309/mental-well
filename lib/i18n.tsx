@@ -284,6 +284,33 @@ const DICT = {
   "b.startOver": { en: "Start over", ar: "من الأول" },
 
 
+
+  // result page
+  "r.title": { en: "Your results", ar: "نتيجتك" },
+  "r.basedOn": { en: "Based on your answers for the last 2 weeks", ar: "على حسب إجاباتك في الأسبوعين اللي فاتوا" },
+  "r.outOf": { en: "out of", ar: "من" },
+  "r.depression": { en: "Depression (PHQ-9)", ar: "الإحباط (PHQ-9)" },
+  "r.anxiety": { en: "Anxiety (GAD-7)", ar: "القلق (GAD-7)" },
+  "r.crisisTitle": { en: "You do not have to handle this alone", ar: "إنت مش لازم تعدي ده لوحدك" },
+  "r.crisisBody": { en: "Some of your answers show you may be going through a hard time. If you are thinking about hurting yourself or feel unsafe, please contact emergency services now (in Egypt: ambulance 123) or the mental health hotline 16328, or tell someone you trust right away.", ar: "بعض إجاباتك بتوضّح إنك ممكن تكون في فترة صعبة. لو بتفكر تأذي نفسك أو حاسس إنك مش في أمان، كلّم الطوارئ دلوقتي (في مصر: الإسعاف 123) أو الخط الساخن للصحة النفسية 16328، أو قول لحد بتثق فيه على طول." },
+  "r.chatSupport": { en: "Chat with the support guide", ar: "اتكلم مع دليل الدعم" },
+  "r.call": { en: "Call 16328", ar: "كلّم 16328" },
+  "r.emergency": { en: "Emergency 123", ar: "الإسعاف 123" },
+  "r.supportA": { en: "Support is here if you want it:", ar: "الدعم موجود لو حبيت:" },
+  "r.supportB": { en: ", or call the mental health hotline", ar: "، أو كلّم الخط الساخن للصحة النفسية" },
+  "r.supportC": { en: "any time.", ar: "في أي وقت." },
+  "r.nextSteps": { en: "Your next steps", ar: "خطواتك الجاية" },
+  "r.liftTitle": { en: "A little something for today", ar: "حاجة صغيرة للنهاردة" },
+  "r.habits": { en: "Small habits to try", ar: "عادات صغيرة تجربها" },
+  "r.ideas": { en: "Ideas to brighten the week", ar: "أفكار تفرّح الأسبوع" },
+  "r.liftNote": { en: "Gentle ideas, not treatment or medical advice.", ar: "أفكار لطيفة، مش علاج ولا نصيحة طبية." },
+  "r.pdf": { en: "Download PDF report", ar: "نزّل التقرير PDF" },
+  "r.history": { en: "See history", ar: "شوف تاريخك" },
+  "r.disclaimer": { en: "This is a screening aid, not a medical diagnosis. Only a qualified professional can diagnose a condition.", ar: "ده فحص مبدئي، مش تشخيص طبي. التشخيص بيعمله متخصص مؤهل بس." },
+  "r.noResults": { en: "No results yet", ar: "لسه مفيش نتيجة" },
+  "r.noResultsBody": { en: "Take the short check-in first and your results will appear here.", ar: "اعمل الفحص القصير الأول وهتلاقي نتيجتك هنا." },
+  "r.startAssessment": { en: "Start assessment", ar: "ابدأ الاختبار" },
+
   // resources
   "res.articles": { en: "📚 Articles", ar: "📚 مقالات" },
   "res.books": { en: "📖 Books", ar: "📖 كتب" },
