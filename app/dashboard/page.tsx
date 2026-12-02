@@ -9,6 +9,7 @@ import { moodTrendLine, scoreTrendLine } from "@/utils/trendLine";
 import Link from "next/link";
 import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
+import { Lock } from "lucide-react";
 
 import {
   AreaChart,
@@ -33,6 +34,7 @@ export default function Dashboard() {
   const [aiInsight, setAiInsight] = useState<any>(null);
   const [moodHistory,setMoodHistory] = useState<any[]>([]);
   const [hasMood,setHasMood] = useState<boolean>(false);
+  const [journalCount, setJournalCount] = useState(0);
 
 
  
@@ -54,6 +56,12 @@ export default function Dashboard() {
     if (savedMoodHistory) {
     setMoodHistory(JSON.parse(savedMoodHistory));
     }
+
+    try {
+      const rawJournal = localStorage.getItem("journal");
+      const list = rawJournal ? JSON.parse(rawJournal) : [];
+      setJournalCount(Array.isArray(list) ? list.length : 0);
+    } catch { setJournalCount(0); }
     
 
     // LOAD DATA
@@ -565,6 +573,24 @@ export default function Dashboard() {
 <br></br>
 
 </div>
+      <div className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5" data-testid="journal-card">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-700">
+              <Lock size={16} /> Private journal
+            </h2>
+            <p className="mt-1 text-sm text-gray-500">
+              {journalCount > 0
+                ? `${journalCount} ${journalCount === 1 ? "entry" : "entries"} saved on this device. Only you can read it.`
+                : "A quiet place to write the day down. Saved on this device only, never shared."}
+            </p>
+          </div>
+          <Link href="/journal" className="rounded-xl bg-[#2f7d6b] px-5 py-2 text-sm font-semibold text-white hover:bg-[#457a60]">
+            {journalCount > 0 ? "Open journal" : "Write an entry"}
+          </Link>
+        </div>
+      </div>
+
       <MoodTracker />
       </div>
     </div>

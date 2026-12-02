@@ -12,6 +12,7 @@ import { Menu, UserRound, X } from "lucide-react"
 const links = [
   { path: "/assessment", label: "Assessment" },
   { path: "/dashboard", label: "Dashboard" },
+  { path: "/journal", label: "Journal" },
   { path: "/doctors", label: "Doctors" },
   { path: "/resources", label: "Resources" },
   { path: "/support", label: "Support" },

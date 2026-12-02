@@ -21,6 +21,7 @@ import { Button } from '@/components/ui/button';
 const LOCAL_DATA_KEYS = [
   'answers', 'lastSavedAnswers', 'history', 'moodHistory', 'todayMood',
   'streak', 'lastVisit', 'visitedBreathing', 'visitedResources', 'lastBreathingMood', 'profile',
+  'journal', 'journalDraft',
 ];
 
 export default function ProfilePage() {
@@ -265,7 +266,7 @@ export default function ProfilePage() {
         <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-red-100">
           <h2 className="flex items-center gap-2 text-lg font-bold text-gray-800"><UserRound size={18} /> Your data on this device</h2>
           <p className="mt-2 text-sm text-gray-600">
-            Mental Well keeps your answers, results, mood check-ins, streak and profile picture in this browser only.
+            Mental Well keeps your answers, results, mood check-ins, journal entries, streak and profile picture in this browser only.
             Clearing deletes all of it from this device and cannot be undone. Your account stays.
           </p>
           {confirmClear ? (
