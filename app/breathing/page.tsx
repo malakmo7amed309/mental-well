@@ -1,10 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLang } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 
 export default function BreathingPage() {
+  const { t } = useLang();
   const [phase, setPhase] = useState<"Inhale" | "Exhale">("Inhale");
   const [count, setCount] = useState(4);
   const [minutes, setMinutes] = useState(1);
@@ -12,35 +14,19 @@ export default function BreathingPage() {
   const total = minutes * 60;
 
   const [running, setRunning] = useState(true);
-  const [voiceOn, setVoiceOn] = useState(false);
 
   const [afterMood, setAfterMood] = useState<string | null>(null);
   const [showMood, setShowMood] = useState(false);
 
 
-  const messages = [
-    "You are safe right now 🌿",
-    "Let your shoulders relax",
-    "Nothing to fix in this moment",
-    "You are doing enough 💙",
-    "Just follow your breath",
-  ];
+const MESSAGE_KEYS = ["b.m1", "b.m2", "b.m3", "b.m4", "b.m5"] as const;
 
-  const [msg, setMsg] = useState(messages[0]);
+  const [msg, setMsg] = useState("");
 
   // MARK VISIT
   useEffect(() => {
     localStorage.setItem("visitedBreathing", "true");
   }, []);
-
-  // VOICE GUIDE
-  const speak = (text: string) => {
-    if (!voiceOn || typeof window === "undefined") return;
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-  };
 
   // BREATH LOOP
   useEffect(() => {
@@ -83,15 +69,10 @@ export default function BreathingPage() {
 
   // MESSAGE + VOICE
   useEffect(() => {
-    const random = Math.floor(Math.random() * messages.length);
-    setMsg(messages[random]);
+    const random = Math.floor(Math.random() * MESSAGE_KEYS.length);
+    setMsg(t(MESSAGE_KEYS[random]));
 
-    if (phase === "Inhale") {
-      speak("Inhale slowly through your nose");
-    } else {
-      speak("Exhale gently through your mouth");
-    }
-  }, [phase, voiceOn]);
+  }, [phase]);
 
   // SHOW AFTER MOOD
   useEffect(() => {
@@ -145,16 +126,16 @@ export default function BreathingPage() {
 
       {/* HEADER */}
       <h1 className="text-3xl font-bold mb-1 z-10">
-        Breathing Exercise
+        {t("b.title")}
       </h1>
 
       <p className="text-gray-500 mb-3 z-10">
-        Follow the rhythm. No pressure.
+        {t("b.sub")}
       </p>
 
       {/* LENGTH */}
       <div className="z-10 mb-4 flex items-center gap-2 rounded-2xl bg-white/70 px-3 py-2 shadow-sm backdrop-blur-md">
-        <span className="px-1 text-xs font-semibold uppercase tracking-wide text-gray-400">Length</span>
+        <span className="px-1 text-xs font-semibold uppercase tracking-wide text-gray-400">{t("b.length")}</span>
         {[1, 2, 3].map((m) => (
           <button
             key={m}
@@ -164,7 +145,7 @@ export default function BreathingPage() {
               minutes === m ? "bg-[#518d70] text-white shadow" : "text-[#3d5a4d] hover:bg-white"
             }`}
           >
-            {m} min
+            {m} {t("b.min")}
           </button>
         ))}
       </div>
@@ -172,7 +153,7 @@ export default function BreathingPage() {
       {/* SESSION */}
       <div className="mb-5 bg-white/70 backdrop-blur-md px-5 py-3 rounded-2xl shadow-md z-10">
       <p className="text-sm font-medium text-gray-400">
-        Session Time
+        {t("b.sessionTime")}
       </p>
 
       <p className="text-lg font-bold text-[#518d70]">
@@ -229,7 +210,7 @@ export default function BreathingPage() {
           transition={{ duration: running ? 4 : 0.6, ease: [0.45,0,0.55,1] }}
           className="w-52 h-52 rounded-full shadow-xl flex items-center justify-center text-xl font-semibold bg-gradient-to-r from-green-400 to-blue-500 text-white"
         >
-          {running ? phase : "Done"}
+          {running ? (phase === "Inhale" ? t("b.inhale") : t("b.exhale")) : t("b.done")}
         </motion.div>
       </div>
 
@@ -277,10 +258,10 @@ export default function BreathingPage() {
       {/* INSTRUCTION */}
       <p className="mt-3 text-gray-600 z-10">
         {!running
-          ? "Session complete. Well done for taking the time."
+          ? t("b.complete")
           : phase === "Inhale"
-            ? "Inhale slowly through your nose"
-            : "Exhale gently through your mouth"}
+            ? t("b.inhale")
+            : t("b.exhale")}
       </p>
 
       {/* AFTER MOOD */}
@@ -291,14 +272,14 @@ export default function BreathingPage() {
           className="mt-8 z-10 bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-md ring-1 ring-black/5"
         >
           <p className="text-sm text-gray-800 mb-3 font-semibold">
-            How do you feel now?
+            {t("b.howNow")}
           </p>
 
           <div className="flex gap-3 justify-center">
             {[
-              { label: "Better 😊", value: "better" },
-              { label: "Same 😐", value: "same" },
-              { label: "Worse 😔", value: "worse" },
+              { label: t("b.better"), value: "better" },
+              { label: t("b.same"), value: "same" },
+              { label: t("b.worse"), value: "worse" },
             ].map((m) => (
               <button
                 key={m.value}
@@ -325,14 +306,14 @@ export default function BreathingPage() {
 
           {afterMood && (
             <p className="mt-3 text-xs text-gray-500">
-              Thank you for checking in 💙
+              {t("b.thanks")}
             </p>
           )}
         </motion.div>
       )}
 
       <p className="mt-6 text-xs text-gray-400 z-10">
-        Just stay with your breath 💙
+        {t("b.stay")}
       </p>
     </div>
   );

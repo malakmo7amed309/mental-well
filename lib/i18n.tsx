@@ -259,6 +259,44 @@ const DICT = {
   "p.badPhoto": { en: "That photo could not be read. Try a different one.", ar: "الصورة دي مقريتش. جرّب صورة تانية." },
 
   "d.breathingLink": { en: "Start breathing exercise", ar: "ابدأ تمرين التنفّس" },
+
+  // breathing
+  "b.title": { en: "Breathing Exercise", ar: "تمرين التنفّس" },
+  "b.sub": { en: "Follow the rhythm. No pressure.", ar: "اتبع الإيقاع. من غير أي ضغط." },
+  "b.length": { en: "Length", ar: "المدة" },
+  "b.min": { en: "min", ar: "دقيقة" },
+  "b.sessionTime": { en: "Session Time", ar: "وقت الجلسة" },
+  "b.done": { en: "Done", ar: "خلص" },
+  "b.complete": { en: "Session complete. Well done for taking the time.", ar: "خلصت الجلسة. تحية إنك خدت وقتك." },
+  "b.inhale": { en: "Inhale slowly through your nose", ar: "خد نفس ببطء من أنفك" },
+  "b.exhale": { en: "Exhale gently through your mouth", ar: "طلّع النفس بهدوء من بقك" },
+  "b.howNow": { en: "How do you feel now?", ar: "حاسس بإيه دلوقتي؟" },
+  "b.better": { en: "Better 😊", ar: "أحسن 😊" },
+  "b.same": { en: "Same 😐", ar: "زي ما هو 😐" },
+  "b.worse": { en: "Worse 😔", ar: "أوحش 😔" },
+  "b.thanks": { en: "Thank you for checking in 💙", ar: "شكراً إنك سجلت حالتك 💙" },
+  "b.stay": { en: "Just stay with your breath 💙", ar: "خليك مع نفسك بس 💙" },
+  "b.m1": { en: "You are safe right now 🌿", ar: "انت في أمان دلوقتي 🌿" },
+  "b.m2": { en: "Let your shoulders relax", ar: "سيب كتفيك يرتاحوا" },
+  "b.m3": { en: "Nothing to fix in this moment", ar: "مفيش حاجة لازم تتصلح في اللحظة دي" },
+  "b.m4": { en: "You are doing enough 💙", ar: "انت عامل اللي عليك 💙" },
+  "b.m5": { en: "Just follow your breath", ar: "امشي مع نفسك بس" },
+  "b.startOver": { en: "Start over", ar: "من الأول" },
+
+  // support guide
+  "sup.title": { en: "Support guide", ar: "دليل الدعم" },
+  "sup.safety": { en: "If you feel you might hurt yourself or you are in danger, call the ambulance on 123 or the mental health hotline on 16328 now, or tell someone near you.", ar: "لو حسّيت إنك ممكن تأذي نفسك أو إنك في خطر، كلّم الإسعاف 123 أو الخط الساخن للصحة النفسية 16328 دلوقتي، أو قول لحد قريب منك." },
+  "sup.emergency": { en: "Emergency 123", ar: "الإسعاف 123" },
+  "sup.hotline": { en: "Hotline 16328", ar: "الخط الساخن 16328" },
+  "sup.unsafe": { en: "I feel unsafe right now", ar: "حاسس إني مش في أمان دلوقتي" },
+  "sup.unsafeMe": { en: "I feel unsafe right now", ar: "حاسس إني مش في أمان دلوقتي" },
+  "sup.stepsIntro": { en: "Here are a few small things you can try:", ar: "دي شوية حاجات صغيرة تقدر تجربها:" },
+  "sup.talk": { en: "Talk to someone: 16328", ar: "اتكلم مع حد: 16328" },
+  "sup.breathing": { en: "Breathing exercise", ar: "تمرين تنفّس" },
+  "sup.another": { en: "Another topic", ar: "موضوع تاني" },
+  "sup.startOver": { en: "Start over", ar: "من الأول" },
+  "sup.disclaimer": { en: "This guide uses pre-written replies. It is not a replacement for a professional and it cannot diagnose anything.", ar: "الدليل ده ردود مكتوبة مسبقاً. مش بديل عن متخصص ومش بيشخّص أي حاجة." },
+  "sup.typing": { en: "Guide is writing", ar: "الدليل بيكتب" },
 } as const;
 
 export type DictKey = keyof typeof DICT;
