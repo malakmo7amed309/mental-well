@@ -23,7 +23,7 @@ export default function RootLayout({
         {/* Set the saved theme before the first paint so the page never flashes white. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}if(localStorage.getItem('textSize')==='large'){document.documentElement.style.fontSize='125%';}}catch(e){}})();`,
           }}
         />
       </head>

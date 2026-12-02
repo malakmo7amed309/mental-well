@@ -6,7 +6,7 @@ import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
 import { getSession, endSession, getProfile, type Session } from "@/lib/auth"
 import { AvatarView } from "@/lib/avatars"
-import { ThemeToggle } from "@/lib/theme"
+import { ThemeToggle, TextSizeToggle } from "@/lib/theme"
 import { Menu, UserRound, X } from "lucide-react"
 
 const links = [
@@ -96,14 +96,15 @@ export function Navbar() {
           <span className="text-lg font-extrabold tracking-tight">MentalWell</span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">{links.map(item)}</div>
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 xl:flex">{links.map(item)}</div>
+        <div className="hidden items-center gap-1 xl:flex">
+          <TextSizeToggle />
           <ThemeToggle />
           {authItems}
         </div>
 
         <button
-          className="rounded-md p-2 hover:bg-white/15 md:hidden"
+          className="rounded-md p-2 hover:bg-white/15 xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
@@ -113,9 +114,10 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="flex flex-col gap-1 border-t border-white/20 px-4 pb-4 pt-2 md:hidden">
+        <div className="flex flex-col gap-1 border-t border-white/20 px-4 pb-4 pt-2 xl:hidden">
           {links.map(item)}
           <div className="my-1 h-px bg-white/20" />
+          <TextSizeToggle className="justify-start" />
           <ThemeToggle className="justify-start" />
           {authItems}
         </div>
