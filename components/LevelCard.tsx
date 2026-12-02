@@ -4,6 +4,8 @@ type LevelCardProps = {
     bestFor: string;
     description: string[];
     delay?: number;
+    bestForLabel?: string;
+    descLabel?: string;
   };
   
   export default function LevelCard({
@@ -12,6 +14,8 @@ type LevelCardProps = {
     bestFor,
     description,
     delay = 0,
+    bestForLabel = "Best for:",
+    descLabel = "Description:",
   }: LevelCardProps) {
     return (
       <div
@@ -25,10 +29,10 @@ type LevelCardProps = {
             </h2>
   
             <p className="best-for">
-              <strong>Best for:</strong> {bestFor}
+              <strong>{bestForLabel}</strong> {bestFor}
             </p>
   
-            <h3>Description:</h3>
+            <h3>{descLabel}</h3>
   
             <ul>
               {description.map((item, index) => (
