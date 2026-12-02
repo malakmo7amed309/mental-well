@@ -5,6 +5,7 @@ import { mentalHealthTips } from "@/data/tips";
 import { motivationalQuotes } from "@/data/quotes";
 import { getDashboardInsight } from "@/utils/dashboardInsights";
 import { getAIDashboardInsight } from "../../utils/aiDashboard";
+import { moodTrendLine, scoreTrendLine } from "@/utils/trendLine";
 import Link from "next/link";
 import confetti from "canvas-confetti";
 import { motion } from "framer-motion";
@@ -194,6 +195,9 @@ export default function Dashboard() {
     date: item.date,
     mood: moodValueMap[item.mood] || 3,
   }));
+
+  const moodLine = moodTrendLine(moodChartData.map((d: any) => d.mood));
+  const scoreLine = scoreTrendLine(history.map((h: any) => h.phq));
 
   
   const lastMood =
@@ -476,6 +480,12 @@ export default function Dashboard() {
     </AreaChart>
   </ResponsiveContainer>
   )}
+
+  {scoreLine && (
+    <p className="mt-4 rounded-xl bg-[#2f7d6b]/10 px-4 py-3 text-sm text-gray-700 dark:text-[#e6f0ec]" data-testid="score-insight">
+      {scoreLine}
+    </p>
+  )}
 </div>
 
 
@@ -513,6 +523,12 @@ export default function Dashboard() {
       />
     </AreaChart>
   </ResponsiveContainer>
+  )}
+
+  {moodLine && (
+    <p className="mt-4 rounded-xl bg-[#2f7d6b]/10 px-4 py-3 text-sm text-gray-700 dark:text-[#e6f0ec]" data-testid="mood-insight">
+      {moodLine}
+    </p>
   )}
 
   {/* CARDS ONLY (CLEAN INSIGHT) */}

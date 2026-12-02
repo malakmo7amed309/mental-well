@@ -257,3 +257,8 @@
 .dark .moment-panel .bg-white { background-color: #26352d !important; }
 .dark [data-testid="moment-btn"] { background-color: #2f7d6b; }
 .dark circle[stroke="#e5e7eb"] { stroke: #2c3d34; }
+
+/* charts in dark mode */
+.dark .recharts-cartesian-grid line { stroke: #2a3a32 !important; }
+.dark .recharts-cartesian-axis-tick text, .dark .recharts-text { fill: #b9cfc5 !important; }
+.dark .recharts-default-tooltip { background-color: #16201b !important; border-color: #2a3a32 !important; color: #e6f0ec !important; }
