@@ -17,16 +17,27 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
-import { apiPost, startSession } from '@/lib/auth';
-import { useState } from "react";
+import { apiPost, startSession, getSession } from '@/lib/auth';
+import { useEffect, useState } from "react";
 import { Eye, EyeOff, Lock } from 'lucide-react';
 
 export default function Login() {
 
 const [showPassword, setShowPassword] = useState(false);
 const [remember, setRemember] = useState(false);
+const [alreadyIn, setAlreadyIn] = useState(false);
 
 const Route = useRouter()
+
+// Someone who is already signed in has no business on the sign-in form.
+useEffect(() => {
+    const s = getSession();
+    if (s) {
+        setAlreadyIn(true);
+        const t = setTimeout(() => Route.replace("/"), 1200);
+        return () => clearTimeout(t);
+    }
+}, [Route])
 
 const LoginSchema = z.object({
     email : z.email().nonempty("Email Required"),
@@ -58,6 +69,11 @@ const LoginSchema = z.object({
             <Image className='h-16 w-16 mix-blend-multiply' src={"/logo/icon.jpeg"} alt="Mental Well logo" width={100} height={100}/>
         </div>
 
+        {alreadyIn && (
+            <div className='w-full max-w-md rounded-2xl border border-[#518D70]/30 bg-white/90 p-4 text-center text-sm text-[#2f6048] shadow'>
+                You are already signed in. Taking you to the dashboard.
+            </div>
+        )}
         <div className='text-center'>
             <h2 className='text-3xl font-extrabold text-[#518D70]'>Sign In</h2>
             <p className='mt-2 text-sm text-[#42534e]'>Welcome back. Signing in puts your name on your reports.</p>
